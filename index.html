@@ -119,6 +119,7 @@
 .sw2{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer}
 .sw2[aria-pressed="true"]{border-color:#333;box-shadow:0 0 0 2px #fff inset}
 .pal{width:34px;height:34px;border-radius:7px;border:1px solid var(--edge);background:var(--sunk);font-size:18px;cursor:pointer;color:#8a6a10}
+.dpv{position:relative;width:100%;aspect-ratio:4/3;margin-top:4px;border:2px solid var(--edge);border-radius:4px;background:linear-gradient(135deg,#f3d8ff,#c9ecff 60%,#fff4c9);overflow:hidden;pointer-events:none}
 </style></head><body>
 <title>로그 보관함</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2005,22 +2006,30 @@ function openPhotoDeco(wid){
   const m=document.createElement('div');m.className='modal';
   const sw=['#ff7ad9','#4fe6ff','#ffe27a','#9fffd0','#c9b6ff'].map(c=>`<button type="button" class="sw2" data-dcol="${c}" style="background:${c}" aria-pressed="${d.color===c}" aria-label="${c}"></button>`).join('');
   const lay=DK_LAYERS.map(([k,t])=>`<label class="opt"><input type="checkbox" data-dl="${k}"${d.layers[k]?' checked':''}>${t}</label>`).join('');
-  const pal=['✦','✧','♡','★','☆','⚡','◆','◇','✚','☾'].map(ch=>`<button type="button" class="pal" data-dpal="${ch}">${ch}</button>`).join('');
+  const PAL_ROWS=[['✦','✧','✶','✹','★','☆','✺','✸'],['♡','♥','❤','❀','✿','❁','♪','♫'],['◆','◇','◈','◉','○','●','▲','▼'],['⚡','☾','☁','☄','✚','✕','∞','⊕'],['⬡','⬢','⚑','⌬','⧗','⏣','⊗','◐']];
+  const pal=PAL_ROWS.map(r=>`<div style="display:flex;gap:4px;flex-wrap:wrap">${r.map(ch=>`<button type="button" class="pal" data-dpal="${ch}">${ch}</button>`).join('')}</div>`).join('');
   m.innerHTML=`<div class="win raised" role="dialog" aria-label="사진 꾸미기" style="width:min(460px,100%)"><div class="tb"><div class="ti"><span>사진 꾸미기 · ${esc(w.title||'사진')}</span></div></div><div class="bd" style="max-height:76vh;overflow:auto">`+
     `<label class="opt"><input type="checkbox" id="dOn"${d.on?' checked':''}>이 사진 꾸미기 켜기</label>`+
     `<label style="display:grid;gap:3px">문구<input type="text" id="dTxt" value="${esc(d.text||'')}" maxlength="24" placeholder="비워 두면 문구 없음"></label>`+
     `<div><b style="font:12px var(--pixel)">네온 색</b><div style="display:flex;gap:6px;margin-top:4px">${sw}</div></div>`+
     `<label style="display:grid;gap:3px">움직임 속도 <span id="dSpdT">${(+d.spd).toFixed(2)}배</span><input type="range" id="dSpd" min="0.25" max="2.5" step="0.05" value="${+d.spd||1}"></label>`+
     `<div><b style="font:12px var(--pixel)">레이어 켜기 / 끄기</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:4px">${lay}</div></div>`+
-    `<div><b style="font:12px var(--pixel)">스티커 (누르면 무작위 위치에 붙어요 · 사진 위에서 끌어서 옮겨요)</b><div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px">${pal}</div><div class="act" style="justify-content:flex-start;margin-top:6px"><button class="btn sm" type="button" data-dclr="1">스티커 모두 지우기</button></div></div>`+
+    `<div><b style="font:12px var(--pixel)">스티커 (누르면 무작위 위치에 붙어요 · 사진 위에서 끌어서 옮겨요)</b><div style="display:grid;gap:4px;margin-top:4px">${pal}</div><div style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="text" id="dStkTxt" maxlength="6" placeholder="글자 스티커 (6자 이내)" style="flex:1;min-width:0"><button class="btn sm" type="button" data-dtxt="1">붙이기</button></div><div class="act" style="justify-content:flex-start;margin-top:6px"><button class="btn sm" type="button" data-dundo="1">마지막 스티커 지우기</button><button class="btn sm" type="button" data-dclr="1">스티커 모두 지우기</button></div></div>`+
+    `<div><b style="font:12px var(--pixel)">미리보기</b><div class="dpv" id="dPv"></div></div>`+
     `<div class="act"><button class="btn" type="button" data-dx="no">취소</button><button class="btn pink" type="button" data-dx="ok">적용</button></div></div></div>`;
   document.body.appendChild(m);
+  const draftDeco=()=>({on:true,color:d.color,text:m.querySelector('#dTxt').value.trim().slice(0,24),spd:+m.querySelector('#dSpd').value,layers:Object.fromEntries([...m.querySelectorAll('[data-dl]')].map(c=>[c.dataset.dl,c.checked])),stk});
+  const refresh=()=>{const pv=m.querySelector('#dPv');if(pv)pv.innerHTML=decoHTML({deco:draftDeco()})};
+  m.addEventListener('input',refresh);m.addEventListener('change',refresh);refresh();
   m.querySelector('#dSpd').addEventListener('input',e=>{m.querySelector('#dSpdT').textContent=(+e.target.value).toFixed(2)+'배'});
   m.addEventListener('click',async e=>{
     const t=e.target;
+    setTimeout(refresh,0);
     const col=t.closest('[data-dcol]');if(col){d.color=col.dataset.dcol;m.querySelectorAll('[data-dcol]').forEach(b=>b.setAttribute('aria-pressed',String(b===col)));return}
     const pa=t.closest('[data-dpal]');if(pa){stk.push({id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),ch:pa.dataset.dpal,x:Math.round(20+Math.random()*60),y:Math.round(20+Math.random()*55),sz:24});toast('스티커를 붙였어요 · 적용하면 사진에 나와요');return}
     if(t.closest('[data-dclr]')){stk=[];toast('스티커를 모두 지웠어요');return}
+    if(t.closest('[data-dundo]')){if(!stk.length){toast('지울 스티커가 없어요');return}stk.pop();toast('마지막 스티커를 지웠어요');return}
+    if(t.closest('[data-dtxt]')){const v=m.querySelector('#dStkTxt').value.trim().slice(0,6);if(!v){toast('글자를 먼저 적어 주세요');return}stk.push({id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),ch:v,x:Math.round(25+Math.random()*50),y:Math.round(25+Math.random()*45),sz:16});m.querySelector('#dStkTxt').value='';toast('글자 스티커를 붙였어요');return}
     const x=t.closest('[data-dx]');if(!x)return;
     if(x.dataset.dx==='no'){m.remove();return}
     const out=Object.assign({},d,{on:m.querySelector('#dOn').checked,text:m.querySelector('#dTxt').value.trim().slice(0,24),spd:+m.querySelector('#dSpd').value,layers:Object.fromEntries([...m.querySelectorAll('[data-dl]')].map(c=>[c.dataset.dl,c.checked])),stk});
