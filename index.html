@@ -1688,7 +1688,7 @@ function showCtx(x,y,k,wid){wgCtx=wid||null;
     if((look.iconOver||{})[k])h+=`<button data-c="reset">원래 아이콘으로</button>`;
     if(k.startsWith('l:'))h+=`<hr><button data-c="unpin">바탕화면에서 빼기</button>`;
     if(k.startsWith('d:'))h+=`<hr><button data-c="unstar">바탕화면에서 빼기 (즐겨찾기 해제)</button><button data-c="trash">휴지통으로</button>`;
-  }else if(wgCtx){const w=widgets.get(wgCtx);h=`<button data-c="wfront">맨 앞으로</button><button data-c="wback">맨 뒤로</button>`+(w&&w.type==='sticker'?`<hr><button data-c="wbig">크게</button><button data-c="wsmall">작게</button><button data-c="wrot">살짝 돌리기</button><button data-c="wflip">좌우 뒤집기</button>`:'')+(w&&(w.type==='photo'||w.type==='frame')?`<button data-c="wtitle">제목 바꾸기…</button>`:'')+(w&&w.type==='photo'?'<button data-c="wdeco">사진 꾸미기…</button>':'')+(w&&w.type==='frame'?'<hr><button data-c="wfart:">'+(!w.artist?'✓ ':'')+'모든 작가</button>'+[...new Set([...coll.images.values()].map(x=>(x.artist||'').trim()).filter(Boolean))].slice(0,12).map(a=>`<button data-c="wfart:${esc(a)}">${w.artist===a?'✓ ':''}© ${esc(a)}</button>`).join(''):'')+(w&&(w.type==='clock'||w.type==='cal')?'<hr>'+(w.type==='clock'?CLKS:CALS).map(([k,t])=>`<button data-c="wsk:${k}">${(w.sk||(w.type==='clock'?'lcd':'win'))===k?'✓ ':''}${t}</button>`).join(''):'')+`<hr><button data-c="wdel">떼어 내기</button>`}
+  }else if(wgCtx){const w=widgets.get(wgCtx);h=`<button data-c="wfront">맨 앞으로</button><button data-c="wback">맨 뒤로</button>`+(w&&w.type==='sticker'?`<hr><button data-c="wbig">크게</button><button data-c="wsmall">작게</button><button data-c="wrot">살짝 돌리기</button><button data-c="wflip">좌우 뒤집기</button>`:'')+(w&&(w.type==='photo'||w.type==='frame')?`<button data-c="wtitle">제목 바꾸기…</button>`:'')+(w&&w.type==='photo'?'<button data-c="wdeco">사진 꾸미기…</button>'+(w.deco&&w.deco.on?'<button data-c="wdecoOff">꾸미기 제거</button>':''):'')+(w&&w.type==='frame'?'<hr><button data-c="wfart:">'+(!w.artist?'✓ ':'')+'모든 작가</button>'+[...new Set([...coll.images.values()].map(x=>(x.artist||'').trim()).filter(Boolean))].slice(0,12).map(a=>`<button data-c="wfart:${esc(a)}">${w.artist===a?'✓ ':''}© ${esc(a)}</button>`).join(''):'')+(w&&(w.type==='clock'||w.type==='cal')?'<hr>'+(w.type==='clock'?CLKS:CALS).map(([k,t])=>`<button data-c="wsk:${k}">${(w.sk||(w.type==='clock'?'lcd':'win'))===k?'✓ ':''}${t}</button>`).join(''):'')+`<hr><button data-c="wdel">떼어 내기</button>`}
   else h=`<button data-c="arrange">아이콘 자동 정렬</button><button data-c="newlink">새 링크 바로가기…</button><hr><button data-c="addphoto">🖼 사진 창 붙이기</button><button data-c="addsticker">✿ 스티커 붙이기</button><button data-c="addquote">✦ 명대사</button><button data-c="addframe">🖼 액자</button><button data-c="addtimer">⏱ 세션 타이머</button><button data-c="addclock">⏰ 시계</button><button data-c="addcal">📅 달력</button><button data-c="adddice">🎲 주사위</button>${window.__music?'<button data-c="addmusic">🎵 뮤직 플레이어</button>':''}<hr><button data-c="deco">꾸미기…</button>`;
   ctx.innerHTML=h;ctx.dataset.k=k||'';ctx.hidden=false;const r=ctx.getBoundingClientRect();ctx.style.left=Math.min(x,innerWidth-r.width-6)+'px';ctx.style.top=Math.min(y,innerHeight-r.height-50)+'px';
 }
@@ -1709,7 +1709,7 @@ ctx.addEventListener('click',async e=>{const b=e.target.closest('[data-c]');if(!
   else if(c.startsWith('w')&&wgCtx){const w=widgets.get(wgCtx);if(!w)return;const zs=[...widgets.values()].map(x=>x.z||0);
     if(c==='wfront')await S.updWidget(w.id,{z:Math.max(0,...zs)+1});else if(c==='wback')await S.updWidget(w.id,{z:Math.min(0,...zs)-1});
     else if(c==='wbig')await S.updWidget(w.id,{size:Math.min(360,Math.round((w.size||96)*1.25))});else if(c==='wsmall')await S.updWidget(w.id,{size:Math.max(32,Math.round((w.size||96)*.8))});
-    else if(c==='wrot')await S.updWidget(w.id,{rot:(((w.rot||0)+15+180)%360)-180});else if(c==='wflip')await S.updWidget(w.id,{flip:!w.flip});else if(c==='wdeco')openPhotoDeco(w.id);
+    else if(c==='wrot')await S.updWidget(w.id,{rot:(((w.rot||0)+15+180)%360)-180});else if(c==='wflip')await S.updWidget(w.id,{flip:!w.flip});else if(c==='wdeco')openPhotoDeco(w.id);else if(c==='wdecoOff'){await S.updWidget(w.id,{deco:null});toast('사진 꾸미기를 지웠어요')}
     else if(c==='wtitle'){const r=await dialog('제목 바꾸기',`<input type="text" value="${esc(w.title||'')}" maxlength="40" aria-label="제목">`,'바꾸기');if(r&&r.text!=null)await S.updWidget(w.id,{title:r.text.trim().slice(0,40)})}
     else if(c.startsWith('wfart:')){frameIdx[w.id]=0;await S.updWidget(w.id,{artist:c.slice(6)})}
     else if(c.startsWith('wsk:')){await S.updWidget(w.id,{sk:c.slice(4)});if(w.type==='cal'){look.calSk=c.slice(4);saveLook();if(isOpen('sch'))renderSch()}}
@@ -2239,7 +2239,8 @@ let S0=null; /* open editor state */
 function open(wid){
   const w=widgets.get(wid);if(!w)return;
   const d=decoOrNew(w.deco);
-  const st={wid,title:w.title||'사진',src:wgSrc(w),at:Date.now(),
+  /* the stage takes the photo box's own shape, so tall or wide photos are not cropped in the preview */
+  const st={wid,title:w.title||'사진',src:wgSrc(w),rw:Math.max(1,w.w||300),rh:Math.max(1,w.h||240),at:Date.now(),
     fx:mergeFx(d),color:d.color||'#ff7ad9',caption:d.text||'',capStyle:d.capStyle||'pixel',capGlitch:d.capGlitch!==false,
     stk:JSON.parse(JSON.stringify(d.stk||[])),sel:null,selW:null,tab:'st',open:{},so:{},pend:{}};
   const hist=[],redo=[];let last='';
@@ -2250,7 +2251,7 @@ function open(wid){
     <header class="tb"><button class="btn sm" data-x="cancel">취소</button><span class="ti">사진 꾸미기 · ${esc(st.title)}</span><button class="btn pink sm" data-x="done">적용</button></header>
     <div class="work">
       <section class="stagecol" aria-label="미리보기">
-        <div class="stagewrap"><div class="stage" id="dq-stage" style="background-image:url('${esc(st.src)}')">
+        <div class="stagewrap"><div class="stage" id="dq-stage" style="background-image:url('${esc(st.src)}');aspect-ratio:${st.rw} / ${st.rh};width:min(100%,calc(62vh * ${st.rw} / ${st.rh}))">
           <div id="dq-layers"></div><div id="dq-guides"></div><div id="dq-caption"></div><div id="dq-stickers"></div>
           <div class="empty-hint" id="dq-hint">스티커와 위젯을 끌어서 옮겨 보세요</div></div></div>
         <div class="stagebar"><div class="histbtns"><button class="btn sm" data-x="undo">↶ 실행 취소</button><button class="btn sm" data-x="redo">↷ 다시 실행</button></div><button class="btn sm" data-x="hold">길게 눌러 원본 보기</button><button class="btn sm" data-x="reset">초기화</button></div>
