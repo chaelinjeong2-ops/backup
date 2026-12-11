@@ -130,6 +130,8 @@
 /* --- 사진 꾸미기 v2 추가 스타일 --- */
 .dq.dqed{--switch:#e07aae;--sky:#a9d6ff}
 .dq.dqed .stage{background-size:cover;background-position:center}
+/* square widgets: the drawing fills the box, and the box keeps its aspect */
+.dq .wgt.sq>svg{position:absolute;inset:0}
 .dq.ro .wgt{pointer-events:none!important;cursor:default}
 .dq.ro .wgt:hover{outline:none}
 .dq .hbar{position:absolute;inset:0;border:2px solid currentColor;background:color-mix(in srgb,currentColor 14%,rgba(8,14,36,.45));box-shadow:0 0 6px currentColor,inset 0 0 8px color-mix(in srgb,currentColor 35%,transparent);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%);animation:dqhglow calc(4s / var(--sp,1)) ease-in-out infinite alternate}
@@ -2076,6 +2078,9 @@ const CATS=[
 ];
 const EFFECTS=CATS.flatMap(([,a])=>a);
 const byKey=Object.fromEntries(EFFECTS.map(e=>[e.k,e]));
+/* widgets that must stay round or square: height follows width (CSS aspect-ratio) */
+const SQ=new Set(['cross','scope','lock','rings','ret','radar','hring','cloader','dial','xbox','qr']);
+const photoAr=w=>(w&&w.w&&w.h)?w.w/w.h:4/3;
 const removedKeys=()=>(look.decoOff||[]);
 const isLive=e=>!removedKeys().includes(e.k);
 const visibleCats=()=>CATS.map(([n,a])=>[n,a.filter(isLive)]).filter(([,a])=>a.length);
@@ -2209,16 +2214,18 @@ function widgetInner(k,f,at){
   }
   return '';
 }
-function wbox(k,f){const e=byKey[k],s=f.sc||1;return{w:e.w[2]*s,h:e.w[3]*s}}
-function widgetHTML(k,f,at,ed){
-  const e=byKey[k],b=wbox(k,f);
+/* box size in % of the photo; ar = photo width / height in px */
+function wbox(k,f,ar){const e=byKey[k],s=f.sc||1,w=e.w[2]*s;return{w,h:SQ.has(k)?w*(ar||4/3):e.w[3]*s}}
+function widgetHTML(k,f,at,ed,ar){
+  const e=byKey[k],b=wbox(k,f,ar);
   const x=clamp(f.x,b.w/2,100-b.w/2),y=clamp(f.y,b.h/2,100-b.h/2);
   const fixed=e.md&&f.m==='value';
-  return `<div class="wgt w-${k}${fixed?' is-val':''}" data-w="${k}" style="left:${x}%;top:${y}%;width:${b.w}%;height:${b.h}%;opacity:${f.k.toFixed(2)};--sp:${f.sp}">${widgetInner(k,f,at)}</div>`;
+  const size=SQ.has(k)?`width:${b.w}%;height:auto;aspect-ratio:1`:`width:${b.w}%;height:${b.h}%`;
+  return `<div class="wgt w-${k}${SQ.has(k)?' sq':''}${fixed?' is-val':''}" data-w="${k}" style="left:${x}%;top:${y}%;${size};opacity:${f.k.toFixed(2)};--sp:${f.sp}">${widgetInner(k,f,at)}</div>`;
 }
 /* all visible effects, in catalogue order (shared by the editor stage and the photo) */
-function layersHTML(fx,ed,at){
-  return EFFECTS.filter(e=>isLive(e)&&fx[e.k].on).map(e=>{const f=fx[e.k];return e.full?fullHTML(e.k,`opacity:${f.k.toFixed(2)};--sp:${f.sp}`):widgetHTML(e.k,f,at,ed)}).join('');
+function layersHTML(fx,ed,at,ar){
+  return EFFECTS.filter(e=>isLive(e)&&fx[e.k].on).map(e=>{const f=fx[e.k];return e.full?fullHTML(e.k,`opacity:${f.k.toFixed(2)};--sp:${f.sp}`):widgetHTML(e.k,f,at,ed,ar)}).join('');
 }
 function capHTML(d){
   if(!d.text)return '';
@@ -2231,7 +2238,7 @@ function photoHTML(w){
   const d=normDeco(w.deco);if(!d||!d.on)return '';
   const fx=mergeFx(d),c=d.color||'#ff7ad9';
   const stk=(d.stk||[]).map(s=>`<span class="dk" data-dk="${esc(s.id)}" style="left:${s.x}%;top:${s.y}%;font-size:${s.sz||22}px;--c:${esc(s.c||c)}"><span style="display:inline-block;transform:rotate(${s.rot||0}deg)">${esc(s.ch)}</span></span>`).join('');
-  return `<div class="deco dq ro" style="--neon:${esc(c)}">${layersHTML(fx,false,d.at)}${capHTML(d)}${stk}</div>`;
+  return `<div class="deco dq ro" style="--neon:${esc(c)}">${layersHTML(fx,false,d.at,photoAr(w))}${capHTML(d)}${stk}</div>`;
 }
 
 /* ---------- editor ---------- */
@@ -2239,8 +2246,7 @@ let S0=null; /* open editor state */
 function open(wid){
   const w=widgets.get(wid);if(!w)return;
   const d=decoOrNew(w.deco);
-  /* the stage takes the photo box's own shape, so tall or wide photos are not cropped in the preview */
-  const st={wid,title:w.title||'사진',src:wgSrc(w),rw:Math.max(1,w.w||300),rh:Math.max(1,w.h||240),at:Date.now(),
+  const st={wid,title:w.title||'사진',src:wgSrc(w),at:Date.now(),ar:photoAr(w),
     fx:mergeFx(d),color:d.color||'#ff7ad9',caption:d.text||'',capStyle:d.capStyle||'pixel',capGlitch:d.capGlitch!==false,
     stk:JSON.parse(JSON.stringify(d.stk||[])),sel:null,selW:null,tab:'st',open:{},so:{},pend:{}};
   const hist=[],redo=[];let last='';
@@ -2251,7 +2257,7 @@ function open(wid){
     <header class="tb"><button class="btn sm" data-x="cancel">취소</button><span class="ti">사진 꾸미기 · ${esc(st.title)}</span><button class="btn pink sm" data-x="done">적용</button></header>
     <div class="work">
       <section class="stagecol" aria-label="미리보기">
-        <div class="stagewrap"><div class="stage" id="dq-stage" style="background-image:url('${esc(st.src)}');aspect-ratio:${st.rw} / ${st.rh};width:min(100%,calc(62vh * ${st.rw} / ${st.rh}))">
+        <div class="stagewrap"><div class="stage" id="dq-stage" style="background-image:url('${esc(st.src)}')">
           <div id="dq-layers"></div><div id="dq-guides"></div><div id="dq-caption"></div><div id="dq-stickers"></div>
           <div class="empty-hint" id="dq-hint">스티커와 위젯을 끌어서 옮겨 보세요</div></div></div>
         <div class="stagebar"><div class="histbtns"><button class="btn sm" data-x="undo">↶ 실행 취소</button><button class="btn sm" data-x="redo">↷ 다시 실행</button></div><button class="btn sm" data-x="hold">길게 눌러 원본 보기</button><button class="btn sm" data-x="reset">초기화</button></div>
@@ -2263,6 +2269,15 @@ function open(wid){
     </div></div>`;
   document.body.appendChild(R);
   const q=s=>R.querySelector(s);
+  const stageEl=q('#dq-stage');
+  /* stage takes the photo's own proportions, so a tall photo shows whole */
+  function fitStage(){
+    const maxW=Math.min(544,window.innerWidth-64),maxH=Math.round(window.innerHeight*0.62);
+    let W=maxW,H=W/st.ar;if(H>maxH){H=maxH;W=H*st.ar}
+    stageEl.style.width=Math.round(W)+'px';stageEl.style.height=Math.round(H)+'px';
+  }
+  fitStage();
+  window.addEventListener('resize',fitStage);
 
   const updHist=()=>{q('[data-x=undo]').disabled=!hist.length;q('[data-x=redo]').disabled=!redo.length};
   const commit=()=>{const cur=snap();if(cur===last)return;hist.push(last);if(hist.length>60)hist.shift();redo.length=0;last=cur;updHist()};
@@ -2272,7 +2287,7 @@ function open(wid){
 
   /* stage */
   function renderStage(){
-    q('#dq-layers').innerHTML=layersHTML(st.fx,true,st.at);
+    q('#dq-layers').innerHTML=layersHTML(st.fx,true,st.at,st.ar);
     if(st.selW)selectW(st.selW);
     q('#dq-stage').style.setProperty('--neon',st.color);
     q('#dq-caption').innerHTML=capHTML({text:st.caption,capStyle:st.capStyle,capGlitch:st.capGlitch});
@@ -2289,8 +2304,8 @@ function open(wid){
     });
   }
   function applySize(k){
-    const el=R.querySelector(`#dq-layers .wgt[data-w="${k}"]`);const b=wbox(k,st.fx[k]);
-    if(el){el.style.width=b.w+'%';el.style.height=b.h+'%'}
+    const el=R.querySelector(`#dq-layers .wgt[data-w="${k}"]`);const b=wbox(k,st.fx[k],st.ar);
+    if(el){el.style.width=b.w+'%';el.style.height=SQ.has(k)?'auto':b.h+'%'}
     refreshCard(k);
   }
   function renderPaneSel(){
@@ -2302,7 +2317,6 @@ function open(wid){
 
   /* drag stickers and widgets, resize handles */
   let drag=null;
-  const stageEl=q('#dq-stage');
   const onDown=(e)=>{
     const rh=e.target.closest('.rh');
     if(rh){const b=rh.parentElement;drag={kind:'rsz',id:b.dataset.w,el:b,r:stageEl.getBoundingClientRect(),sx:e.clientX,sy:e.clientY,moved:false};b.setPointerCapture(e.pointerId);e.preventDefault();return}
@@ -2321,8 +2335,8 @@ function open(wid){
     if(drag.kind==='stk'){const s=st.stk.find(x=>x.id===drag.id);if(!s)return;s.x=+px.toFixed(1);s.y=+py.toFixed(1);const el=R.querySelector('.stk[data-id="'+drag.id+'"]');if(el){el.style.left=s.x+'%';el.style.top=s.y+'%'}return}
     const f=st.fx[drag.id];
     if(drag.kind==='rsz'){const half=Math.abs(px-f.x);f.sc=+clamp(half*2/byKey[drag.id].w[2],.4,3).toFixed(2);applySize(drag.id);return}
-    const b=wbox(drag.id,f),hw=b.w/2,hh=b.h/2;
-    const others=EFFECTS.filter(o=>!o.full&&o.k!==drag.id&&isLive(o)&&st.fx[o.k].on).map(o=>{const ob=wbox(o.k,st.fx[o.k]);return {x:st.fx[o.k].x,y:st.fx[o.k].y,w:ob.w,h:ob.h}});
+    const b=wbox(drag.id,f,st.ar),hw=b.w/2,hh=b.h/2;
+    const others=EFFECTS.filter(o=>!o.full&&o.k!==drag.id&&isLive(o)&&st.fx[o.k].on).map(o=>{const ob=wbox(o.k,st.fx[o.k],st.ar);return {x:st.fx[o.k].x,y:st.fx[o.k].y,w:ob.w,h:ob.h}});
     const sx=snapAxis(px,hw,[0,100/3,50,200/3,100,...others.flatMap(o=>[o.x,o.x-o.w/2,o.x+o.w/2])]);
     const sy=snapAxis(py,hh,[0,100/3,50,200/3,100,...others.flatMap(o=>[o.y,o.y-o.h/2,o.y+o.h/2])]);
     f.x=+clamp(sx.v,hw,100-hw).toFixed(1);f.y=+clamp(sy.v,hh,100-hh).toFixed(1);
@@ -2476,7 +2490,7 @@ function open(wid){
   });
   R.querySelectorAll('.tabs [role=tab]').forEach(b=>b.addEventListener('click',()=>{st.tab=b.dataset.tab;renderPane()}));
 
-  const close=()=>{document.removeEventListener('keydown',keyFn);R.remove()};
+  const close=()=>{document.removeEventListener('keydown',keyFn);window.removeEventListener('resize',fitStage);R.remove()};
   R.addEventListener('click',async e=>{
     const x=e.target.closest('[data-x]');if(!x)return;
     const a=x.dataset.x;
