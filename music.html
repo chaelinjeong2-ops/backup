@@ -50,7 +50,7 @@ h1{font-size:32px;margin:14px 0 2px;letter-spacing:-.5px;line-height:1.1}
 .bar{display:flex;justify-content:space-between;align-items:center;margin:8px 0;font-size:13px;color:var(--mut)}
 .bar b{color:#fff;font-size:16px}
 /* 곡 목록 */
-.thead,.row{display:grid;grid-template-columns:52px minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.3fr) 56px 76px;align-items:center;gap:12px;padding:0 10px}
+.thead,.row{display:grid;grid-template-columns:52px minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.3fr) 56px 112px;align-items:center;gap:12px;padding:0 10px}
 .thead{font-size:12px;color:var(--mut);height:32px;border-bottom:1px solid var(--line)}
 .row{min-height:64px;border-radius:10px;cursor:pointer;padding-block:6px}
 .row:hover{background:rgba(255,255,255,.04)}
@@ -95,6 +95,20 @@ h1{font-size:32px;margin:14px 0 2px;letter-spacing:-.5px;line-height:1.1}
 .simrow:hover{background:var(--hi)}.simrow .cov{width:40px;height:40px}
 .simrow small{display:block;color:var(--mut);font-size:12px}
 .src{font-size:12px;color:var(--mut)}
+.pbar{display:flex;gap:8px;flex-wrap:wrap}
+.acts .pv.on{color:var(--acc)}
+.pvbig{min-height:42px;border-radius:21px;border:1px solid var(--line);background:var(--hi);font-weight:700}.pvbig.on{background:#2a1c40;border-color:var(--acc)}.pa{min-height:38px;padding:0 14px;border-radius:19px;border:none;background:var(--acc);color:#fff;font-weight:800;font-size:13px}.pa.ghost2{background:var(--hi);color:var(--ink)}
+.ac{display:grid;gap:4px;max-height:260px;overflow-y:auto}.aci{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:8px;background:var(--hi);border:none;text-align:left;font-size:13px;color:var(--ink)}
+.aci img{width:36px;height:36px;border-radius:6px;flex:none}.aci small{display:block;color:var(--mut)}.aci.have{background:#3a2a1a;color:#ffd9a8}.aci.hint{background:none;color:var(--mut)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0b0f1f;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.4)}
+.dbar{display:flex;align-items:center;gap:12px;padding:8px 14px}.dv{width:160px;height:90px;flex:none;border-radius:8px;overflow:hidden;background:#000}.dv iframe{width:100%;height:100%}
+.dinfo{flex:1;min-width:0}.dinfo b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:"Noto Sans JP",sans-serif}.dinfo span{font-size:12px;color:var(--mut)}
+.dctl{display:flex;gap:4px}.dctl button{width:44px;height:44px;border-radius:22px;border:none;background:var(--hi);font-size:16px}.dctl .main{background:var(--acc);color:#fff}
+.dlist{display:none;max-height:40vh;overflow-y:auto;padding:8px 14px;border-bottom:1px solid var(--line)}.dock.open .dlist{display:grid;gap:4px}
+.qi{display:flex;gap:10px;align-items:center;background:none;border:none;text-align:left;padding:6px;border-radius:8px}.qi:hover{background:var(--hi)}.qi.on{background:var(--hi);outline:2px solid var(--acc)}.qi img{width:48px;height:27px;object-fit:cover;border-radius:4px}.qi small{display:block;color:var(--mut);font-size:12px}
+body.docked .main{padding-bottom:140px}body.docked .detail{padding-bottom:130px}
+.radio{min-height:42px;border-radius:21px;border:1px solid var(--line);background:var(--hi);font-weight:700}
+@media (max-width:760px){.dv{width:96px;height:54px}.dctl button{width:40px;height:40px}.dctl #dQueue{display:none}.pbar{flex:none}}
 .hint{color:var(--mut);font-size:13px}
 /* 시트/대화창 */
 dialog{border:none;border-radius:18px;padding:0;background:var(--card);color:var(--ink);width:min(560px,94vw);max-height:88vh}
@@ -160,7 +174,7 @@ dialog::backdrop{background:rgba(5,7,15,.6)}
     <div class="sub" id="subt">타일을 누르면 바로 걸러져요 · 자세한 조건은 ‘필터’에서</div>
     <div class="tiles" id="tiles"></div>
     <div class="pills" id="pills"></div>
-    <div class="bar"><span id="count"></span><span class="hint">곡을 누르면 자세히 보고 바로 들을 수 있어요</span></div>
+    <div class="bar"><span id="count"></span><span class="pbar"><button type="button" class="pa" id="playAll">▶ 전체 재생</button><button type="button" class="pa ghost2" id="shuf">🔀 셔플</button><button type="button" class="pa ghost2" id="skim" title="목록의 곡을 15초씩 이어서 미리 들어요">🎧 훑어 듣기</button></span></div>
     <div class="thead" aria-hidden="true"><div></div><div>곡</div><div>가수</div><div>태그</div><div style="text-align:right">BPM</div><div></div></div>
     <div id="list" role="list"></div>
     <div class="disc" id="disc" hidden></div>
@@ -185,7 +199,8 @@ dialog::backdrop{background:rgba(5,7,15,.6)}
 
 <dialog id="edlg" aria-labelledby="eT"><form class="dw form" id="eForm" method="dialog">
   <div class="dh"><h3 id="eT">정보 수정</h3></div>
-  <label>곡명<input id="eTi" required></label>
+  <label>곡명<input id="eTi" required autocomplete="off" placeholder="곡명을 입력하면 후보가 떠요"></label>
+  <div class="ac" id="ac" hidden></div><p class="hint" id="acNote" style="margin:-4px 0 0"></p>
   <label>가수<input id="eA" required></label>
   <label>화면<select id="eS"><option value="wa">와풍</option><option value="cn">차이나풍</option></select></label>
   <label>태그 (쉼표로 구분)<input id="eG" placeholder="예: 샤미센, EDM·전자음"></label>
@@ -201,6 +216,11 @@ dialog::backdrop{background:rgba(5,7,15,.6)}
   <div class="row2" style="justify-content:flex-start"><button type="button" class="apply" style="padding:0 18px" id="bExport">백업 파일 내려받기</button><label class="ghost" style="display:inline-flex;align-items:center;cursor:pointer">가져오기<input type="file" id="bImport" accept="application/json,.json" hidden></label><button type="button" class="ghost" id="bClose">닫기</button></div>
 </div></dialog>
 
+<div class="dock" id="dock" hidden>
+  <div class="dlist" id="dockList"></div>
+  <div class="dbar"><div class="dv"><div id="dockVideo"></div></div><div class="dinfo" id="dockInfo"></div>
+  <div class="dctl"><button type="button" id="dPrev" aria-label="이전 곡">⏮</button><button type="button" id="dPlay" class="main" aria-label="재생">▶</button><button type="button" id="dNext" aria-label="다음 곡">⏭</button><button type="button" id="dQueue" aria-label="재생 목록">☰</button><button type="button" id="dClose" aria-label="플레이어 닫기">✕</button></div></div>
+</div>
 <div class="toast" id="toast" hidden role="status"><span id="toastMsg"></span><button type="button" id="toastUndo">되돌리기</button></div>
 
 <script>
@@ -428,6 +448,8 @@ const HIDDEN=new Set(["木蘭の涙","虹色の花","Umbrella","海蛍","全部�
 for(let i=SONGS.length-1;i>=0;i--)if(HIDDEN.has(SONGS[i].t))SONGS.splice(i,1);
 SONGS.push({t:'大江戸ジュリアナイト',a:'初音ミク、KAITO',g:['보카로','EDM·전자음','댄스','축제'],bpm:144,n:'에도 시대 분위기에 줄리아나 디스코를 섞은 보컬로이드 댄스곡.'},
 {st:'cn',t:'許婚っきゅん',a:'ano',g:['J-POP','팝','애니·영화'],bpm:147,n:'2024년 애니 『らんま1/2』 오프닝곡. 발랄한 분위기.'});
+const YT={"雪影ぼうし": ["nkhkRDUcxy0"], "細雪": ["UH-99ICQIKA"], "月下美人": ["AoY5f979VtM"], "愛に誉れ": ["veNpkVWnbYE"], "起死回生": ["mqw4KuZ_cLo"], "Perfect Blue": ["Dyjn4NxnVZ8"], "Valkyrie-戦乙女-": ["81xOowkrs3E"], "日輪": ["wr7oHjMXpgs"], "生命のアリア": ["qum43l6UZW0"], "神代夜想曲": ["VW8jgOk3NmE"], "ウワバミ": ["XLVJNwyULHg"], "百鬼祭": ["Fk4FLklyPWk"], "傾奇浄瑠璃": ["WsbJCtVjFbo"], "人間モドキ": ["RyxVIhTR8ag"], "オトノケ": ["tRwHpyOq4P4"], "鎌倉STYLE": ["ikzBo9_Qdnk"], "あんたにあっかんべ": ["cIJmxkohX3Q"], "魔性の女A": ["d0QFalAKRNM"], "大江戸コントローラー": ["UKXzq37aybA"], "極楽浄土": ["yv32__UWhVs"], "忍びのすゝめ": ["tASF0Vj_-QE"], "ウツシヨノユメ": ["uoEx-TXRnos"], "Paradise Has No Border": ["CxViQAw_3_E"], "メギツネ": ["cK3NMZAUKGw"], "絆ノ奇跡": ["Jb6Zlg30rgk"], "甲賀忍法帖": ["v86m2RdPSo8"], "凛として咲く花の如く": ["RtbUv8J_fsY"], "迷える音色は恋の唄": ["caC7kyglssQ"], "神のまにまに": ["b2GJcYBoVyg"], "Cling Cling": ["guqVgQFvXXY"], "Setsuna (Kirara Magic Remix)": ["1SWQWOs3HUA"], "いーあるふぁんくらぶ": ["oBgADhsOoog"], "踊っチャイナ": ["3-kI9rDwQ8E"], "チャーミングベイビー": ["nuj2ubHLDMc"], "チャイナ・ディスコ": ["y8j4h9tVT-8"], "イゾン・シ・チャイナ": ["xjEI1bPQ85U"], "チャイナガール": ["Q7Ty2nJSffQ"], "紡唄 -つむぎうた-": ["Ig7QnBzvwq8"], "マオ": ["mwnu2aP0Q8g"], "ハオ": ["3GzRDW3hZ1k"], "ちゅ、多様性。": ["-lec--FlSJ4"], "チャイナアドバイス": ["oB27PdiZ7ek"], "桃源恋歌": ["QtuWTHHzfXE"], "GO BACK TO CHINA": ["gGLog0zrEWw"], "チャイナタウン": ["AnGcW5PA4so"], "RAINY CHINA GIRL": ["VwpJV_w6w_4"], "涙の上海ナイト": ["vtEQWhhZMuE"], "我愛你": ["uwS__WiOYTI"], "街中華☆超愛": ["-FQc42RtbYc"], "お願いシェンロン": ["Re-DebMPzZE"], "チャイナキッス": ["rnns85MW8zs"], "タンタカタンタンタンタンメン": ["VgS6bbGsLV0"], "Flamingo": ["Uh6dkL1M9DM"], "暁ノ糸": ["fcucbhJ-Orc"], "戦-ikusa-": ["Y5zj3dwNxJw"], "Starlight": ["Wta3oRzlQ6g"], "花が落ちたので、": ["35iPH7jJLH0"], "結ンデ開イテ羅刹ト骸": ["AKffZySqQts"], "にんじゃりばんばん": ["teMdjJ3w9iM"], "大正浪漫": ["wJQ9ig_d8yY"], "天国街道": ["JCIU33Hd5rc"], "上海姑娘": ["tq93P63XKnQ"], "炒飯MUSIC": ["xW8YZm9wPOY"], "小籠包": ["WLaIIUcT1bY", "fP2dH0hXQXY"], "中華で満腹": ["aF54SGEZsI4"], "チャイニーズパッション": ["t3RWcaFfbwk"], "上海逢引": ["AG1baoBf87A"], "サイチェン・マイフォーチュン": ["Yp7s0X8gJlg"], "愛は1/2": ["bqVDhG69YSA"], "こいつらあいてる": ["wgp4pGbl_wU"], "COCO": ["jRb7L6DTsOU"], "ネイキッド チャイニーズガール": ["nMCycPQUdD8"], "カンフー・レディー": ["aTbYVNFvOZc"], "小籠包で包みましょう": ["bidUJYujAFI"], "スローペースダンス": ["P-p6kycIHQA"], "九龍城にて待つ": ["3NsNQd13BIc"], "上海an": ["TIfUVd2gTFE"], "Around The World": ["PvCfdTJGVcw"], "チャイニーズ・アフェクション": ["3PAnApr5Tkc"], "クーロンズ・ホテル": ["Fs-SckNJ3EI"], "すぺしゃる好吃にーと": ["fssBToalAs0"], "フライングガール": ["3xJFnbc0G7U"], "オットセイ": ["ClqG7XiQL54"], "ヤー・チャイカ": ["k1n0bSRDj7s"], "曼珠沙華": ["r_0HBRb8Uqs"], "チャイナ・ディスコティカ": ["IxKNZzLpPoA"], "アジアの純真": ["EO4tRtPBq30"], "フライディ・チャイナタウン": ["g0p_jI6T2WQ"], "涙の茉莉花LOVE": ["8Iav2tIYJrw"], "チャイニーズガール": ["lwGKzG_GAz8"], "チャイニーズ・レストラン": ["y8slCBDnveI"], "チャイナタウン・ロンリー・ベイビー": ["GQ4povalb_g"], "雲を抜け風下へ私だけ": ["J5-NUv2fNtk"], "花になって": ["v-WcMQbXbKY"], "ゆのみっくにお茶して": ["6HKomqnt6n0"], "バンブーディスコ": ["dgapVye0Ktw"], "サ・ク・ラ・サ・ク": ["6Q53YxUK8oY"], "蝉時雨": ["XAHa7QghwvQ"], "回レ！雪月花": ["IxsH0VQM02w"], "喧騒": ["t9E9BQ83BIU"], "残花ネオンライト": ["a1ffTsYTG9E"], "鬼ノ宴": ["NFzyrPK9rtM"], "めんたいコズミック": ["6yZNi4PGyfo"], "枕元にゴースト": ["I7-EWVVWFa8"], "ロボティックガール": ["3k6cHJn3eLE"], "インドア系ならトラックメイカー": ["114yuwqcQhM"], "サンデーモーニングコーヒー": ["llDbIGYMQgU"], "星降る夜のアデニウム": ["XV136qmsa1M"], "東京シュノーケル": ["0MtE7GZM36Q"], "守護霊": ["h5dbxZZ0m7w"], "ココロフロート": ["-oeQf_o9dFA"], "ダンスフロアの果実": ["YHQCwcOShUw"], "明けない夜、醒めない夢": ["EN9JkBu87Bg"], "神様の渦": ["yj9YUKpC6A0"], "銀河鉄道のペンギン": ["jfpEXx1zhoI"], "夢でまたあえたらなあ": ["cO5taTdgldY"], "ハッピーライフ": ["_P3Qr5j-ddk"], "惑星ラビット": ["LFYs1iL9iHY"], "さよならインベーダー": ["Hgr_csTFryk"], "走馬灯ラビリンス": ["MBZ4gM0y5Rg"], "後遺症ロマンス": ["ScrVvwLjLiI"], "すとろべりーカルテ": ["noCwWf3q7Fc"], "曖昧トリップ": ["1Ko0zu1SZDA"], "夢色パレード": ["JknwDI3SHLQ"], "ミラクルシュガーランド": ["bOWbjcrb614"], "ジェリーフィッシュ": ["LtrB_8CejUA"], "ファッション": ["agPsQvBtHv8"], "リフレクション": ["5GWH5YGp3os"], "マシュマロ・マキアート": ["5WUhJIRErrQ"], "白猫海賊船": ["hGwd82FmvLI"], "ゲームオーバー": ["v06S3SS9OFc"], "ロボットハート": ["m31TIMF3VZE"], "雷切-RAIKIRI-": ["roBlSWfgOZg"], "ダブステ列島恋物語": ["EDoXePbGfLo"], "花と、雪と、ドラムンベース。": ["KL3z-VFNNa8"], "竜中将": ["0rNBfHmbmAU"], "犬王 参": ["RoKqIypQDBY"], "鯨": ["_1tcR73GydI"], "平家物語 사운드트랙": ["qknDI1k39Ic"], "茜": ["VD_ztcqWBAY"], "大江戸ジュリアナイト": ["y3yyYYLyVzw"], "許婚っきゅん": ["kcdSjvUBrDA"]};
+SONGS.forEach(s=>{const a=YT[s.t];if(a&&a.length&&!s.yt)s.yt=a.shift()});
 const SEED_FAVS=['大江戸ジュリアナイト|初音ミク、KAITO','バンブーディスコ|Yunomi feat.TORIENA'];
 
 // ===== 앱 =====
@@ -448,7 +470,8 @@ const find=k=>everything().find(s=>s._k===k);
 
 // 표지: 유튜브 썸네일 또는 곡 정보로 만든 그림
 const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h%360};
-function cover(s,big){const id=ytId(s.yt);if(id)return `https://i.ytimg.com/vi/${id}/${big?'hqdefault':'mqdefault'}.jpg`;
+function cover(s,big){const id=ytId(s.yt);if(id)return `https://i.ytimg.com/vi/${id}/${big?'hqdefault':'mqdefault'}.jpg`;return gen(s)}
+function gen(s){
   const g=s.g||[],h1=g.includes('EDM·전자음')?268:g.includes('록')?24:g.includes('보카로')?170:(s.st==='cn'?355:hue(s.t)),h2=(h1+40+hue(s.a)%60)%360;
   const ch=[...s.t][0]||'♪',cn=s.st==='cn';
   const pat=cn?'<path d="M0 70h100M0 40h100M30 0v100M70 0v100" stroke="#fff" stroke-opacity=".12" stroke-width="3"/>':'<path d="M-10 80q15-14 30 0t30 0t30 0t30 0M-10 60q15-14 30 0t30 0t30 0t30 0" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3"/>';
@@ -478,7 +501,7 @@ function drawPills(){const p=[...sel].map(x=>`<button type="button" class="pill"
 function drawList(){const res=results();
   $('count').innerHTML=`<b>${res.length}곡</b> · ${view==='cn'?'차이나풍':view==='fav'?'즐겨찾기':'와풍'}`;
   $('list').innerHTML=res.length?res.map(s=>{const tg=s.g.filter(x=>!GROUPS['템포'].includes(x)).slice(0,3);const kr=(KR[s.t]||'').split('|')[0];
-    return `<div class="row${s._k===curK?' on':''}" role="listitem" tabindex="0" data-k="${esc(s._k)}"><img class="cov" src="${cover(s)}" alt="" loading="lazy"><div class="tt"><b>${esc(s.t)}${s.bot?'<span class="badge">자동 발견</span>':s.mine?'<span class="badge">직접 추가</span>':''}</b><span>${esc(kr||s.a)}</span></div><div class="ar">${esc(s.a)}</div><div class="tg wide">${tg.map(x=>`<span class="${INST.includes(x)?'i':''}">${esc(x)}</span>`).join('')}</div><div class="bpm">${s.bpm||'–'}</div><div class="acts"><button type="button" class="fav" data-fav="${esc(s._k)}" aria-pressed="${favs.has(s._k)}" aria-label="즐겨찾기">${favs.has(s._k)?'★':'☆'}</button><button type="button" data-menu="${esc(s._k)}" aria-label="수정·삭제">⋯</button></div></div>`}).join('')
+    return `<div class="row${s._k===curK?' on':''}" role="listitem" tabindex="0" data-k="${esc(s._k)}"><img class="cov" src="${cover(s)}" data-fb="${gen(s)}" alt="" loading="lazy"><div class="tt"><b>${esc(s.t)}${s.bot?'<span class="badge">자동 발견</span>':s.mine?'<span class="badge">직접 추가</span>':''}</b><span>${esc(kr||s.a)}</span></div><div class="ar">${esc(s.a)}</div><div class="tg wide">${tg.map(x=>`<span class="${INST.includes(x)?'i':''}">${esc(x)}</span>`).join('')}</div><div class="bpm">${s.bpm||'–'}</div><div class="acts"><button type="button" class="pv${s._k===pvK?' on':''}" data-pv="${esc(s._k)}" aria-label="30초 미리듣기" title="30초 미리듣기">🎧</button><button type="button" class="fav" data-fav="${esc(s._k)}" aria-pressed="${favs.has(s._k)}" aria-label="즐겨찾기">${favs.has(s._k)?'★':'☆'}</button><button type="button" data-menu="${esc(s._k)}" aria-label="수정·삭제">⋯</button></div></div>`}).join('')
     :`<div class="empty">${view==='fav'&&!favs.size?'아직 즐겨찾기한 곡이 없어요. 곡 옆의 ☆을 눌러 보세요.':'조건에 맞는 곡이 없어요. 필터를 하나 빼거나 아래에서 새 곡을 찾아보세요.'}</div>`;
   drawDisc()}
 function drawDisc(){const raw=$('q').value.trim(),box=$('disc');if(!sel.size&&!raw){box.hidden=true;return}box.hidden=false;
@@ -490,15 +513,16 @@ function drawDetail(){const box=$('detail'),s=curK&&find(curK);
   box.hidden=false;const id=ytId(s.yt),kr=(KR[s.t]||'').split('|')[0];
   const sims=everything().filter(x=>x._k!==s._k&&(x.st||'wa')===(s.st||'wa')).map(x=>({x,v:sim(s,x).v})).filter(r=>r.v>0).sort((a,b)=>b.v-a.v).slice(0,5);
   box.innerHTML=`<button type="button" class="dclose" data-dclose="1" aria-label="닫기">✕</button>
-<div class="art">${id&&playing?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(s.t)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`:`<img src="${cover(s,1)}" alt="">${id?`<button type="button" class="bigplay" data-play="1" aria-label="여기서 재생"></button>`:''}`}</div>
+<div class="art">${id&&playing?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(s.t)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`:`<img src="${cover(s,1)}" data-fb="${gen(s)}" alt="">${id?`<button type="button" class="bigplay" data-play="1" aria-label="바로 재생"></button>`:''}`}</div>
 <h2>${esc(s.t)}</h2><div class="dk">${esc(kr?kr+' · ':'')}${esc(s.a)}</div>
-${id?(playing?'':`<button type="button" class="big" data-play="1">▶ 여기서 재생</button>`):`<a class="big" href="${ytLink(s)}" target="_blank" rel="noopener">▶ 유튜브에서 찾아 듣기</a>
+${id?(playing?'':`<button type="button" class="big" data-play="1">▶ 바로 재생</button>`):`<a class="big" href="${ytLink(s)}" target="_blank" rel="noopener">▶ 유튜브에서 찾아 듣기</a>
 <div><p class="hint" style="margin:0 0 6px">들을 영상을 찾았으면 주소를 붙여 넣어 두세요. 다음부터 여기서 바로 재생되고 표지도 바뀌어요.</p><div class="ytset"><input id="ytIn" placeholder="유튜브 주소 붙여넣기" aria-label="유튜브 주소"><button type="button" data-ytsave="1">저장</button></div></div>`}
-${id?`<a class="src" href="${ytLink(s)}" target="_blank" rel="noopener">유튜브에서 열기 ↗</a>`:''}
+${id?`<button type="button" class="radio" data-radio="${esc(s._k)}">📻 이 곡으로 라디오 (비슷한 곡 이어 듣기)</button><a class="src" href="${ytLink(s)}" target="_blank" rel="noopener">유튜브에서 열기 ↗</a>`:''}
+<button type="button" class="pvbig" data-pv="${esc(s._k)}">🎧 30초 미리듣기</button>
 <div class="meta"><div>BPM<b>${s.bpm||'–'}</b></div><div>템포<b>${s.bpm?(s.half?'두 가지로 표기':tempoOf(s.bpm)):'–'}</b></div></div>
 <p class="desc">${esc(s.n||'설명이 아직 없어요.')}</p>
 <div class="dtags">${s.g.map(x=>`<button type="button" class="tag${INST.includes(x)?' i':''}" data-t="${esc(x)}">${esc(x)}</button>`).join('')}</div>
-${sims.length?`<h3 class="simh">비슷한 곡</h3><div>${sims.map(r=>`<button type="button" class="simrow" data-k="${esc(r.x._k)}"><img class="cov" src="${cover(r.x)}" alt=""><span>${esc(r.x.t)}<small>${esc(r.x.a)}${r.x.bpm?' · '+r.x.bpm:''}</small></span></button>`).join('')}</div>`:''}
+${sims.length?`<h3 class="simh">비슷한 곡</h3><div>${sims.map(r=>`<button type="button" class="simrow" data-k="${esc(r.x._k)}"><img class="cov" src="${cover(r.x)}" data-fb="${gen(r.x)}" alt=""><span>${esc(r.x.t)}<small>${esc(r.x.a)}${r.x.bpm?' · '+r.x.bpm:''}</small></span></button>`).join('')}</div>`:''}
 ${s.src?`<a class="src" href="${esc(s.src)}" target="_blank" rel="noopener">정보 출처 ↗</a>`:''}`}
 function drawNav(){const E=everything();$('cWa').textContent=E.filter(s=>(s.st||'wa')==='wa').length;$('cCn').textContent=E.filter(s=>s.st==='cn').length;$('cFav').textContent=favs.size||'';
   document.querySelectorAll('[data-v]').forEach(a=>{if(a.dataset.v===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -534,7 +558,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
   if(t.closest('[data-fast]')){if(bMin>=150){bMin=60;bMax=240}else{bMin=150;bMax=240;bNo=false}draw();return}
   if(t.closest('[data-bpmclr]')){bMin=60;bMax=240;bNo=true;draw();return}
   if(t.closest('[data-clr]')){sel.clear();bMin=60;bMax=240;bNo=true;draw();return}
-  if(t.closest('[data-play]')){playing=true;drawDetail();return}
+  if(t.closest('[data-play]')){if(YTP&&YTP.pauseVideo)YTP.pauseVideo();playing=true;drawDetail();return}
   if(t.closest('[data-dclose]')){curK=null;playing=false;draw();return}
   if(t.closest('[data-ytsave]')){const id=ytId($('ytIn').value);if(!id){toast('유튜브 주소를 알아보지 못했어요.');return}setField(curK,{yt:id});playing=true;draw();toast('저장했어요. 이제 여기서 바로 재생돼요.');return}
   const row=t.closest('[data-k]');if(row&&!t.closest('button:not(.simrow),a,input')){if(curK!==row.dataset.k){curK=row.dataset.k;playing=false}draw();if(window.innerWidth<=1100)$('detail').scrollTop=0;return}
@@ -557,7 +581,7 @@ function delSong(k){const s=find(k);if(!s)return;if(curK===k)curK=null;
 let editK=null;
 function openEdit(k){const s=k&&find(k);editK=k||null;$('eT').textContent=s?'정보 수정':'곡 추가';
   $('eTi').value=s?.t||'';$('eA').value=s?.a||'';$('eS').value=s?.st||(view==='cn'?'cn':'wa');$('eG').value=s?(s.g.filter(x=>!(s.bpm&&GROUPS['템포'].includes(x)))).join(', '):'';
-  $('eB').value=s?.bpm||'';$('eY').value=s?.yt?'https://youtu.be/'+ytId(s.yt):'';$('eN').value=s?.n||'';$('eReset').hidden=!(s&&edits[k]);$('edlg').showModal()}
+  $('ac').hidden=true;$('acNote').textContent=s?'':'곡명을 입력하면 iTunes·Deezer에서 후보를 찾고, 고르면 VocaDB·위키백과까지 뒤져 정보를 채워 줘요.';$('eB').value=s?.bpm||'';$('eY').value=s?.yt?'https://youtu.be/'+ytId(s.yt):'';$('eN').value=s?.n||'';$('eReset').hidden=!(s&&edits[k]);$('edlg').showModal()}
 $('eCancel').onclick=()=>$('edlg').close();
 $('eReset').onclick=()=>{delete edits[editK];store('edits',edits);$('edlg').close();draw()};
 $('eForm').addEventListener('submit',e=>{e.preventDefault();const t=$('eTi').value.trim(),a=$('eA').value.trim();if(!t||!a)return;
@@ -569,6 +593,113 @@ $('eForm').addEventListener('submit',e=>{e.preventDefault();const t=$('eTi').val
   hayCache.clear();$('edlg').close();draw()});
 $('addBtn').onclick=()=>openEdit(null);
 $('unhideBtn').onclick=()=>{for(const k in edits)if(edits[k]?.hidden)delete edits[k];store('edits',edits);draw()};
+
+// ===== 연속 재생 · 라디오 (유튜브 IFrame API) =====
+let Q=[],qi=0,YTP=null,ytReady=null,qName='';
+function loadYT(){if(ytReady)return ytReady;ytReady=new Promise(res=>{window.onYouTubeIframeAPIReady=res;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)});return ytReady}
+async function playQueue(list,name,start=0){AU.pause();pvK=null;pvQ=null;Q=list.filter(s=>ytId(s.yt));if(!Q.length){toast('재생할 수 있는 영상이 없어요.');return}qi=Math.min(start,Q.length-1);qName=name;
+  if(playing){playing=false;drawDetail()}
+  $('dock').hidden=false;document.body.classList.add('docked');drawDock();await loadYT();
+  const id=ytId(Q[qi].yt);
+  if(!YTP){YTP=new YT.Player('dockVideo',{width:'160',height:'90',videoId:id,host:'https://www.youtube-nocookie.com',playerVars:{autoplay:1,rel:0,playsinline:1},
+    events:{onReady:e=>e.target.playVideo(),onStateChange:e=>{if(e.data===YT.PlayerState.ENDED)step(1);drawDock()},onError:()=>{toast(`「${Q[qi].t}」은(는) 여기서 재생이 막혀 있어 건너뛰어요.`);step(1)}}})}
+  else YTP.loadVideoById(id)}
+function step(d){if(!Q.length)return;const n=qi+d;if(n<0||n>=Q.length){if(d>0)toast(`${qName} 재생이 끝났어요.`);return}qi=n;YTP&&YTP.loadVideoById(ytId(Q[qi].yt));drawDock()}
+function drawDock(){if(!Q.length)return;const s=Q[qi],st=YTP&&YTP.getPlayerState?YTP.getPlayerState():-1,pl=st===1||st===3;
+  $('dockInfo').innerHTML=`<b>${esc(s.t)}</b><span>${esc(s.a)} · ${esc(qName)} ${qi+1}/${Q.length}</span>`;
+  $('dPlay').textContent=pl?'❚❚':'▶';$('dPlay').setAttribute('aria-label',pl?'일시정지':'재생');
+  $('dockList').innerHTML=Q.map((x,i)=>`<button type="button" class="qi${i===qi?' on':''}" data-qi="${i}"><img src="${cover(x)}" data-fb="${gen(x)}" alt=""><span>${esc(x.t)}<small>${esc(x.a)}</small></span></button>`).join('')}
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function radio(s){const pool=everything().filter(x=>x._k!==s._k&&ytId(x.yt)).map(x=>({x,v:sim(s,x).v+((x.st||'wa')===(s.st||'wa')?.15:0)})).filter(r=>r.v>0).sort((a,b)=>b.v-a.v).slice(0,29).map(r=>r.x);
+  playQueue([s,...pool],`「${s.t}」 라디오`)}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+  if(t.closest('#playAll')){playQueue(results(),'이 목록');return}
+  if(t.closest('#shuf')){playQueue(shuffle(results()),'셔플');return}
+  if(t.closest('[data-radio]')){const s=find(t.closest('[data-radio]').dataset.radio);if(s)radio(s);return}
+  if(t.closest('#dPrev')){step(-1);return}if(t.closest('#dNext')){step(1);return}
+  if(t.closest('#dPlay')){if(!YTP)return;const st=YTP.getPlayerState();st===1?YTP.pauseVideo():YTP.playVideo();setTimeout(drawDock,200);return}
+  if(t.closest('#dQueue')){$('dock').classList.toggle('open');return}
+  const q=t.closest('[data-qi]');if(q){qi=+q.dataset.qi;YTP&&YTP.loadVideoById(ytId(Q[qi].yt));drawDock();return}
+  if(t.closest('#dClose')){YTP&&YTP.stopVideo();$('dock').hidden=true;$('dock').classList.remove('open');document.body.classList.remove('docked');Q=[];return}
+  const row=t.closest('[data-pk]');if(row){const s=find(row.dataset.pk);if(s){curK=s._k;playQueue(results(),'이 목록',results().findIndex(x=>x._k===s._k))}}
+});
+
+// ===== 곡 추가 자동 완성 (iTunes · Deezer · VocaDB · 위키백과) =====
+let acT=0,acN=0;
+const JPC=/[\u3040-\u30ff\u4e00-\u9fff]/;
+function jsonp(url){return new Promise((res,rej)=>{const cb='__dz'+(++acN);const s=document.createElement('script');const tm=setTimeout(()=>{cleanup();rej(new Error('timeout'))},8000);
+  function cleanup(){clearTimeout(tm);delete window[cb];s.remove()}window[cb]=d=>{cleanup();res(d)};s.onerror=()=>{cleanup();rej(new Error('load'))};s.src=url+(url.includes('?')?'&':'?')+'output=jsonp&callback='+cb;document.body.appendChild(s)})}
+const getJ=(u,ms=8000)=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);return fetch(u,{signal:c.signal}).then(r=>r.ok?r.json():Promise.reject(r.status)).finally(()=>clearTimeout(t))};
+const loose2=s=>String(s||'').toLowerCase().normalize('NFKC').replace(/[\s・·\-_.()（）［］\[\]「」『』!！?？☆★♪~〜,、。'"]/g,'');
+const sameArtist=(a,b)=>{a=loose2(a);b=loose2(b);if(!a||!b)return false;return a.includes(b.slice(0,4))||b.includes(a.slice(0,4))};
+// 외부 태그 → 이 앱 태그
+const TAGMAP=[[/二胡|erhu/i,'얼후(二胡)'],[/銅鑼|gong/i,'징(銅鑼)'],[/古箏|guzheng/i,'구정(古箏)'],[/琵琶|biwa|pipa/i,'비파'],[/津軽三味線|tsugaru/i,'츠가루샤미센'],[/三味線|shamisen/i,'샤미센'],[/(^|[^古])箏$|^琴$|koto/i,'고토'],[/尺八|shakuhachi/i,'샤쿠하치'],[/篠笛|shinobue/i,'시노부에'],[/和太鼓|taiko/i,'와다이코'],[/和楽器|japanese instrument/i,'화악기'],
+ [/エレクトロ|electro|ハウス|house|ダブステップ|dubstep|drum ?(and|&|n) ?bass|ドラムンベース|future ?bass|フューチャーベース|EDM|テクノ|techno|トランス|trance|エレクトロニック|electronic|ダンス・?ミュージック/i,'EDM·전자음'],
+ [/ロック|rock/i,'록'],[/メタル|metal/i,'메탈'],[/ダンス|dance/i,'댄스'],[/ヒップホップ|hip ?hop|ラップ|rap/i,'힙합'],[/シティ・?ポップ|city ?pop/i,'시티팝'],[/^J-?POP$|J-Pop|ポップ/i,'J-POP'],[/アニメ|anime|サウンドトラック|soundtrack/i,'애니·영화'],
+ [/ボーカロイド|vocaloid|ボカロ|UTAU|CeVIO|SynthV/i,'보카로'],[/祭り|祭|festival/i,'축제'],[/妖怪|ホラー|horror|オカルト|悪霊|百鬼|幽霊/i,'요괴·오컬트'],[/切ない|悲しい|sad/i,'애잔함'],[/中国語|chinese lyrics/i,'중국어 가사']];
+const mapTags=list=>{const g=new Set();list.forEach(x=>TAGMAP.forEach(([re,tag])=>{if(re.test(x))g.add(tag)}));return [...g]};
+function guessTags(a,t){const g=new Set();everything().filter(x=>x.a===a).forEach(x=>x.g.filter(y=>!GROUPS['템포'].includes(y)&&!INST.includes(y)).forEach(y=>g.add(y)));
+  if(/初音ミク|鏡音|巡音|重音テト|可不|GUMI|flower|結月ゆかり|IA\b|ずんだもん/i.test(a+' '+t))g.add('보카로');return [...g]}
+
+$('eTi').addEventListener('input',()=>{if(editK)return;clearTimeout(acT);const q=$('eTi').value.trim();if(q.length<2){$('ac').hidden=true;return}acT=setTimeout(()=>suggest(q),400)});
+async function suggest(q){const box=$('ac');const have=everything().filter(s=>s.t.includes(q)).slice(0,3);
+  const head=have.map(s=>`<div class="aci have">이미 목록에 있어요: <b>${esc(s.t)}</b> · ${esc(s.a)}</div>`).join('');
+  box.hidden=false;box.innerHTML=head+'<div class="aci hint">iTunes·Deezer에서 찾는 중…</div>';
+  const [it,dz]=await Promise.allSettled([getJ('https://itunes.apple.com/search?country=JP&lang=ja_jp&entity=song&limit=6&term='+encodeURIComponent(q)),jsonp('https://api.deezer.com/search?limit=6&q='+encodeURIComponent(q))]);
+  const items=[];const seen=new Set();
+  if(it.status==='fulfilled')(it.value.results||[]).forEach(x=>{const k=loose2(x.trackName)+'|'+loose2(x.artistName);if(seen.has(k))return;seen.add(k);items.push({t:x.trackName,a:x.artistName,img:x.artworkUrl60,al:x.collectionName,src:'iTunes'})});
+  if(dz.status==='fulfilled')((dz.value&&dz.value.data)||[]).forEach(x=>{const a=x.artist&&x.artist.name;if(items.some(y=>sameArtist(y.a,a)&&(loose2(y.t)===loose2(x.title))))return;items.push({t:x.title,a,img:x.album&&x.album.cover_small,al:x.album&&x.album.title,src:'Deezer'})});
+  window.__ac=items.slice(0,8);
+  box.innerHTML=head+(window.__ac.length?window.__ac.map((x,i)=>`<button type="button" class="aci pick" data-aci="${i}">${x.img?`<img src="${esc(x.img)}" alt="">`:''}<span><b>${esc(x.t)}</b><small>${esc(x.a)} · ${esc(x.al||'')} · ${x.src}</small></span></button>`).join(''):'<div class="aci hint">찾은 곡이 없어요. 그대로 직접 입력해도 돼요.</div>')}
+$('ac').addEventListener('click',async e=>{const b=e.target.closest('[data-aci]');if(!b)return;const x=window.__ac[+b.dataset.aci];
+  const typed=$('eTi').value.trim();const t=(JPC.test(typed)&&!JPC.test(x.t))?typed:x.t,a=x.a;
+  $('eTi').value=t;$('eA').value=a;$('ac').hidden=true;
+  const yq=encodeURIComponent(t+' '+a);$('acNote').textContent='iTunes · Deezer · VocaDB · 위키백과에서 정보를 모으는 중…';
+  const got=[],tags=new Set(guessTags(a,t)),notes=[];let bpm=0,yt='',year='',album=x.al||'';
+  const [it,dz,vd,wk]=await Promise.allSettled([
+    getJ('https://itunes.apple.com/search?country=JP&lang=ja_jp&entity=song&limit=5&term='+encodeURIComponent(t+' '+a)),
+    jsonp('https://api.deezer.com/search?limit=5&q='+encodeURIComponent(t+' '+a)),
+    getJ('https://vocadb.net/api/songs?maxResults=8&songTypes=Original&sort=RatingScore&fields=Tags,PVs&lang=Japanese&nameMatchMode=Auto&query='+encodeURIComponent(t)),
+    getJ('https://ja.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=3&prop=extracts&exintro=1&explaintext=1&exsentences=2&format=json&origin=*&gsrsearch='+encodeURIComponent(t+' '+a))]);
+  if(it.status==='fulfilled'){const r=(it.value.results||[]).find(r=>sameArtist(r.artistName,a))||(it.value.results||[])[0];if(r){got.push('iTunes');year=(r.releaseDate||'').slice(0,4)||year;album=r.collectionName||album;mapTags([r.primaryGenreName||'']).forEach(g=>tags.add(g))}}
+  if(dz.status==='fulfilled'){const r=((dz.value&&dz.value.data)||[]).find(r=>sameArtist(r.artist&&r.artist.name,a));if(r){try{const d=await jsonp('https://api.deezer.com/track/'+r.id);if(d.bpm>40){bpm=Math.round(d.bpm)}year=year||(d.release_date||'').slice(0,4);got.push('Deezer')}catch(err){}}}
+  if(vd.status==='fulfilled'){const r=(vd.value.items||[]).find(r=>loose2(r.name)===loose2(t)&&(sameArtist(r.artistString,a)||r.artistString.split(/feat\.|,|、/).some(p=>sameArtist(p,a))))||(vd.value.items||[]).find(r=>loose2(r.name)===loose2(t));
+    if(r){got.push('VocaDB');mapTags((r.tags||[]).map(x=>x.tag.name)).forEach(g=>tags.add(g));if(r.songType==='Original')tags.add('보카로');
+      const pv=(r.pvs||[]).find(p=>p.service==='Youtube'&&p.pvType==='Original')||(r.pvs||[]).find(p=>p.service==='Youtube');if(pv)yt=pv.pvId;year=year||(r.publishDate||'').slice(0,4);
+      if((r.tags||[]).some(x=>/中華風|chinese/i.test(x.tag.name)))$('eS').value='cn';if((r.tags||[]).some(x=>/和風|japanese style/i.test(x.tag.name))&&$('eS').value!=='cn')$('eS').value='wa'}}
+  if(wk.status==='fulfilled'){const p=Object.values((wk.value.query&&wk.value.query.pages)||{}).sort((x,y)=>x.index-y.index).find(p=>loose2(p.title).includes(loose2(t).slice(0,6)));if(p&&p.extract){got.push('위키백과');notes.push(p.extract.split('。')[0].slice(0,90)+'。(위키백과)')}}
+  if(bpm&&!$('eB').value)$('eB').value=bpm;
+  if(yt&&!$('eY').value)$('eY').value='https://youtu.be/'+yt;
+  $('eG').value=[...new Set($('eG').value.split(/[,，、]/).map(s=>s.trim()).filter(Boolean).concat([...tags]))].join(', ');
+  if(!$('eN').value){const head=[year&&year+'년 발매',album&&album!==t&&`앨범 『${album}』`].filter(Boolean).join(' · ');$('eN').value=[head,...notes].filter(Boolean).join(' ')+(bpm?' (BPM: Deezer 자동 분석)':'')}
+  const miss=[!bpm&&'BPM',!yt&&'유튜브 영상',![...tags].some(g=>INST.includes(g))&&'악기 태그'].filter(Boolean);
+  $('acNote').innerHTML=(got.length?`${got.join(' · ')}에서 채웠어요.`:'외부 사이트에서 정보를 찾지 못했어요.')+(miss.length?` 비어 있는 것: ${miss.join(', ')} · `:' ')+
+    `<a href="https://www.google.com/search?q=${encodeURIComponent(t+' '+a+' BPM')}" target="_blank" rel="noopener">구글 BPM ↗</a> · <a href="https://www.youtube.com/results?search_query=${yq}" target="_blank" rel="noopener">유튜브 ↗</a> · <a href="https://www.google.com/search?q=${encodeURIComponent(t+' '+a+' 楽器 二胡 三味線 箏')}" target="_blank" rel="noopener">악기 찾기 ↗</a>`});
+
+// ===== 30초 미리듣기 (iTunes · Deezer) =====
+const AU=new Audio();AU.preload='none';let pvK=null,pvQ=null,pvCache=load('pv',{});
+async function previewUrl(s){if(pvCache[s._k])return pvCache[s._k];
+  const term=s.t.replace(/ (사운드트랙|비파 커버|극중가)$/,'')+' '+s.a.replace(/\(.*?\)|（.*?）| feat\..*| w\/.*/g,'').split(/[・,、×&]/)[0];
+  try{const it=await getJ('https://itunes.apple.com/search?country=JP&lang=ja_jp&entity=song&limit=8&term='+encodeURIComponent(term));
+    const r=(it.results||[]).find(r=>r.previewUrl&&loose2(r.trackName).includes(loose2(s.t).slice(0,4))&&sameArtist(r.artistName,s.a))||(it.results||[]).find(r=>r.previewUrl&&loose2(r.trackName).includes(loose2(s.t).slice(0,4)));
+    if(r){pvCache[s._k]=r.previewUrl;store('pv',pvCache);return r.previewUrl}}catch(e){}
+  try{const d=await jsonp('https://api.deezer.com/search?limit=8&q='+encodeURIComponent(term));const r=((d&&d.data)||[]).find(r=>r.preview&&sameArtist(r.artist&&r.artist.name,s.a))||((d&&d.data)||[]).find(r=>r.preview);if(r)return r.preview}catch(e){}
+  return ''}
+function pvMark(){document.querySelectorAll('[data-pv]').forEach(b=>{const on=b.dataset.pv===pvK;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(b.classList.contains('pvbig'))b.textContent=on?(AU.paused?'🎧 불러오는 중…':`❚❚ 미리듣기 중 · ${Math.max(0,Math.ceil((AU.duration||30)-AU.currentTime))}초`):'🎧 30초 미리듣기'});
+  const sk=$('skim');if(sk)sk.textContent=pvQ?`■ 훑어 듣기 멈추기 (${pvQ.i+1}/${pvQ.list.length})`:'🎧 훑어 듣기'}
+async function preview(s,fromQ){if(!fromQ)pvQ=null;
+  if(pvK===s._k&&!AU.paused){AU.pause();pvK=null;pvQ=null;pvMark();return}
+  pvK=s._k;pvMark();if(YTP&&YTP.pauseVideo)YTP.pauseVideo();if(playing){playing=false;drawDetail()}
+  const u=await previewUrl(s);if(pvK!==s._k)return;
+  if(!u){toast(`「${s.t}」은(는) 미리듣기 음원을 찾지 못했어요.`);pvK=null;pvMark();if(pvQ)nextPv();return}
+  AU.src=u;try{await AU.play()}catch(e){toast('미리듣기를 재생하지 못했어요.');pvK=null}pvMark()}
+function nextPv(){if(!pvQ)return;pvQ.i++;if(pvQ.i>=pvQ.list.length){pvQ=null;pvK=null;pvMark();toast('훑어 듣기를 마쳤어요.');return}
+  const s=pvQ.list[pvQ.i];curK=s._k;drawList();drawDetail();preview(s,true)}
+AU.addEventListener('timeupdate',()=>{pvMark();if(pvQ&&AU.currentTime>=pvQ.len)nextPv()});
+AU.addEventListener('ended',()=>{if(pvQ)nextPv();else{pvK=null;pvMark()}});
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+  const b=t.closest('[data-pv]');if(b){e.stopPropagation();const s=find(b.dataset.pv);if(s)preview(s);return}
+  if(t.closest('#skim')){if(pvQ){AU.pause();pvQ=null;pvK=null;pvMark();return}const list=results();if(!list.length)return;pvQ={list,i:0,len:15};curK=list[0]._k;drawList();drawDetail();preview(list[0],true);pvMark()}},true);
 
 // 백업
 $('backupBtn').onclick=()=>$('bdlg').showModal();$('bClose').onclick=()=>$('bdlg').close();
@@ -583,6 +714,7 @@ fetch('songs.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(d=>{if(!Ar
   if(extra.length){$('autoNote').textContent=`자동 검색으로 추가된 곡 ${extra.length}곡`;hayCache.clear();draw()}}).catch(()=>{});
 
 addEventListener('resize',()=>drawDetail());
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.dataset.fb&&i.src!==i.dataset.fb)i.src=i.dataset.fb},true);
 setView();
 
 }
