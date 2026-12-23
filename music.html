@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>와풍·차이나풍 음악 색인함</title>
+<meta name="description" content="일본풍(와풍)·중국풍(차이나풍) J-POP을 악기·장르·BPM으로 찾고 유튜브로 바로 듣는 음악 색인">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1324;--side:#0a0d1a;--card:#151a30;--hi:#1c2340;--line:#232a4a;--ink:#eef0f8;--mut:#8f98c0;--acc:#ff5a3c;--gold:#ffc93c;--chip:#232b4d}
+body.cn{--acc:#e8402f;--bg:#1a0f12;--side:#120a0c;--card:#22141a;--hi:#2e1a22;--line:#3a2229;--chip:#3a2229;--mut:#c49aa2}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans KR","Noto Sans JP",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr) 360px;height:100vh}
+/* 사이드바 */
+.side{background:var(--side);padding:22px 14px;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
+.logo{font-weight:900;font-size:20px;margin:0 10px 18px}.logo span{color:var(--acc)}
+.nav{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:#aab2d6;background:none;border:none;text-align:left;width:100%;min-height:44px;font-size:15px;text-decoration:none}
+.nav:hover{background:var(--hi)}
+.nav[aria-current=page]{background:var(--hi);color:#fff;font-weight:700}
+.nav .ic{width:22px;text-align:center}
+.nav .ct{margin-left:auto;font-size:12px;color:var(--mut)}
+.sep{height:1px;background:var(--line);margin:12px 6px}
+.small{font-size:12px;color:var(--mut);margin:2px 12px;line-height:1.6}
+/* 메인 */
+.main{overflow-y:auto;padding:22px 28px 60px}
+.top{display:flex;gap:10px;align-items:center;position:sticky;top:-22px;background:var(--bg);padding:12px 0;z-index:5}
+.search{flex:1;height:48px;border-radius:24px;background:#fff;color:#141a33;border:none;padding:0 20px;font-size:16px}
+.pbtn{height:48px;padding:0 18px;border-radius:24px;background:var(--hi);border:none;display:inline-flex;align-items:center;gap:8px;font-weight:700;white-space:nowrap}
+.pbtn .c{background:var(--acc);color:#fff;border-radius:10px;font-size:12px;padding:1px 7px}
+select.pbtn{appearance:none;padding-right:18px}
+h1{font-size:32px;margin:14px 0 2px;letter-spacing:-.5px;line-height:1.1}
+.sub{color:var(--mut);font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:16px 0}
+.tile{height:84px;border-radius:12px;padding:12px;font-weight:800;font-size:16px;position:relative;overflow:hidden;border:none;color:#fff;text-align:left}
+.tile small{display:block;font-weight:500;font-size:12px;opacity:.9}
+.tile::after{content:"";position:absolute;right:-14px;bottom:-14px;width:60px;height:60px;border-radius:12px;background:rgba(255,255,255,.22);transform:rotate(22deg)}
+.tile[aria-pressed=true]{outline:3px solid #fff;outline-offset:-3px}
+.pills{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 10px}
+.pill{background:#fff;color:#141a33;border:none;border-radius:16px;padding:6px 12px;font-size:13px;font-weight:700;min-height:32px}
+.linkbtn{background:none;border:none;color:#ff9a85;text-decoration:underline;font-size:13px;min-height:32px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:8px 0;font-size:13px;color:var(--mut)}
+.bar b{color:#fff;font-size:16px}
+/* 곡 목록 */
+.thead,.row{display:grid;grid-template-columns:52px minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.3fr) 56px 76px;align-items:center;gap:12px;padding:0 10px}
+.thead{font-size:12px;color:var(--mut);height:32px;border-bottom:1px solid var(--line)}
+.row{min-height:64px;border-radius:10px;cursor:pointer;padding-block:6px}
+.row:hover{background:rgba(255,255,255,.04)}
+.row.on{background:var(--hi)}
+.cov{width:48px;height:48px;border-radius:8px;object-fit:cover;display:block;background:#2b3460}
+.tt b{display:block;font-size:15px;color:#fff;font-family:"Noto Sans JP","Noto Sans KR",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt span{font-size:12px;color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ar{color:#c3c9e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tg{display:flex;flex-wrap:wrap;gap:4px}
+.tg span,.tag{font-size:11px;padding:3px 8px;border-radius:10px;background:var(--chip);color:#c3c9e6;border:none}
+.tg span.i,.tag.i{background:#3a2a5e;color:#e7d9ff}
+.bpm{font-variant-numeric:tabular-nums;color:#fff;font-weight:700;text-align:right}
+.acts{display:flex;justify-content:flex-end}
+.acts button{width:36px;height:36px;border:none;background:none;color:var(--mut);font-size:18px;border-radius:8px}
+.acts button:hover{background:var(--hi);color:#fff}
+.acts .fav[aria-pressed=true]{color:var(--gold)}
+.badge{font-size:10px;border-radius:6px;padding:1px 5px;margin-left:6px;background:#1f3d2a;color:#9be3b0;vertical-align:2px}
+.empty{padding:40px 10px;color:var(--mut);text-align:center}
+.disc{margin-top:16px;border-radius:12px;background:linear-gradient(90deg,var(--hi),#2a1c40);padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.disc b{display:block}.disc span{color:var(--mut);font-size:13px}
+.disc .lk{display:flex;gap:8px;flex-wrap:wrap}
+.disc a{background:#fff;color:#141a33;border-radius:18px;padding:8px 14px;font-weight:700;font-size:13px;text-decoration:none}
+/* 상세 */
+.detail{background:var(--card);border-left:1px solid var(--line);overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
+.dclose{display:none}
+.art{flex:none;aspect-ratio:16/9;border-radius:14px;overflow:hidden;position:relative;background:#2b3460}
+.art img,.art iframe{width:100%;height:100%;border:0;display:block;object-fit:cover}
+.art .ov{position:absolute;inset:0;display:flex;align-items:flex-end;padding:14px;font-size:24px;font-weight:900;font-family:"Noto Sans JP",sans-serif;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.art .bigplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:var(--acc);border:none;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.art .bigplay::after{content:"";position:absolute;left:27px;top:20px;border-left:20px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.detail h2{margin:0;font-size:22px;line-height:1.2;font-family:"Noto Sans JP","Noto Sans KR",sans-serif}
+.dk{color:var(--mut);font-size:14px;margin-top:-8px}
+.big{min-height:46px;border-radius:23px;background:var(--acc);color:#fff;border:none;display:flex;align-items:center;justify-content:center;font-weight:800;gap:10px;text-decoration:none}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.meta div{background:var(--hi);border-radius:10px;padding:10px;font-size:12px;color:var(--mut)}.meta b{display:block;color:#fff;font-size:18px}
+.desc{font-size:14px;line-height:1.65;color:#c3c9e6;margin:0}
+.dtags{display:flex;flex-wrap:wrap;gap:6px}.dtags .tag{font-size:12px;padding:5px 10px;cursor:pointer}
+.ytset{display:flex;gap:6px}.ytset input{flex:1;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:14px}
+.ytset button,.ghost{height:40px;border-radius:8px;border:1px solid var(--line);background:var(--hi);padding:0 12px;font-size:14px}
+.simh{font-size:15px;font-weight:700;margin:0}
+.simrow{display:flex;gap:10px;align-items:center;padding:6px;border-radius:8px;background:none;border:none;text-align:left;width:100%}
+.simrow:hover{background:var(--hi)}.simrow .cov{width:40px;height:40px}
+.simrow small{display:block;color:var(--mut);font-size:12px}
+.src{font-size:12px;color:var(--mut)}
+.hint{color:var(--mut);font-size:13px}
+/* 시트/대화창 */
+dialog{border:none;border-radius:18px;padding:0;background:var(--card);color:var(--ink);width:min(560px,94vw);max-height:88vh}
+dialog::backdrop{background:rgba(5,7,15,.6)}
+.dw{padding:20px;display:grid;gap:12px}
+.dh{display:flex;justify-content:space-between;align-items:center}.dh h3{margin:0;font-size:20px}
+.fsec h4{margin:4px 0 8px;font-size:13px;color:var(--mut);font-weight:500}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:16px;background:var(--hi);border:none;font-size:13px;margin:0 6px 8px 0;min-height:36px}
+.chip small{color:var(--mut)}.chip[aria-pressed=true]{background:var(--acc);color:#fff}.chip[aria-pressed=true] small{color:#ffd5cc}
+.range{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.range label{font-size:12px;color:var(--mut);display:grid;gap:4px}
+.range input{accent-color:var(--acc)}
+.apply{min-height:48px;border-radius:24px;background:var(--acc);color:#fff;border:none;font-weight:800;font-size:16px}
+.form{display:grid;gap:10px}.form label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.form input,.form select,.form textarea{height:42px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px}
+.form textarea{height:auto;padding:8px 10px}
+.row2{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.menu{position:fixed;z-index:50;background:#fff;color:#141a33;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.35);padding:4px;display:flex;flex-direction:column;min-width:150px}
+.menu[hidden]{display:none}.menu button{background:none;border:none;text-align:left;padding:10px 14px;border-radius:6px}.menu button:hover{background:#eef0f6}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;background:#fff;color:#141a33;padding:10px 12px 10px 16px;border-radius:10px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.toast[hidden]{display:none}.toast button{background:var(--acc);color:#fff;border:none;border-radius:8px;padding:8px 12px}
+.mtop{display:none}
+/* 좁은 화면 */
+@media (max-width:1100px){.app{grid-template-columns:200px minmax(0,1fr)}.detail{position:fixed;right:0;top:0;bottom:0;width:min(400px,100vw);z-index:30;box-shadow:-10px 0 30px rgba(0,0,0,.4)}.detail[hidden]{display:none}.dclose{display:block;align-self:flex-end;width:40px;height:40px;border:none;border-radius:10px;background:var(--hi)}}
+@media (max-width:760px){.app{display:block;height:auto}.side{display:none}.main{padding:0 14px 90px;overflow:visible}
+  .mtop{display:block;padding:14px 0 4px}.mtop .logo{margin:0 0 10px}
+  .seg{display:flex;background:var(--hi);border-radius:12px;padding:4px}.seg a{flex:1;text-align:center;padding:8px;border-radius:9px;color:#aab2d6;text-decoration:none;font-size:14px}.seg a[aria-current=page]{background:var(--acc);color:#fff;font-weight:800}
+  .top{top:0;flex-wrap:wrap}.search{flex-basis:100%;height:44px}.pbtn{height:40px;flex:1;justify-content:center}
+  h1{font-size:24px}.tiles{grid-template-columns:1fr 1fr}.tile{height:64px;font-size:15px}
+  .thead{display:none}.row{grid-template-columns:52px minmax(0,1fr) auto;gap:10px}.row .ar,.row .tg.wide{display:none}
+  .row .bpm{grid-column:3;grid-row:1;font-size:13px}.row .acts{grid-column:3;grid-row:2;margin-top:-10px}.row .tt{grid-row:1/3}.row .cov{grid-row:1/3}
+  .detail{left:0;top:auto;width:auto;max-height:88vh;border-radius:20px 20px 0 0;border-left:none}
+  dialog{width:100vw;max-height:92vh;margin:auto 0 0;border-radius:20px 20px 0 0}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" aria-label="메뉴">
+    <div class="logo">와풍 <span>색인함</span></div>
+    <a class="nav" href="#wa" data-v="wa"><span class="ic">🌸</span>와풍 (일본)<span class="ct" id="cWa"></span></a>
+    <a class="nav" href="#china" data-v="cn"><span class="ic">🏮</span>차이나풍<span class="ct" id="cCn"></span></a>
+    <a class="nav" href="#favs" data-v="fav"><span class="ic">★</span>즐겨찾기<span class="ct" id="cFav"></span></a>
+    <div class="sep"></div>
+    <button class="nav" type="button" id="addBtn"><span class="ic">＋</span>곡 추가</button>
+    <button class="nav" type="button" id="unhideBtn" hidden><span class="ic">↺</span><span id="unhideTxt">숨긴 곡</span></button>
+    <button class="nav" type="button" id="backupBtn"><span class="ic">⇅</span>백업 · 다른 기기로 옮기기</button>
+    <div class="sep"></div>
+    <p class="small">즐겨찾기·추가·수정한 내용은 이 브라우저에 저장돼요. 다른 기기로 옮기려면 ‘백업’을 쓰세요.</p>
+    <p class="small" id="autoNote"></p>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="mtop"><div class="logo">와풍 <span>색인함</span></div>
+      <nav class="seg" aria-label="화면"><a href="#wa" data-v="wa">와풍</a><a href="#china" data-v="cn">차이나풍</a><a href="#favs" data-v="fav">즐겨찾기</a></nav></div>
+    <div class="top">
+      <input class="search" id="q" type="search" placeholder="곡명 · 가수 · 한국어 제목 · 악기로 검색" aria-label="검색" autocomplete="off">
+      <button class="pbtn" type="button" id="filterBtn">필터 <span class="c" id="fCount" hidden></span></button>
+      <select class="pbtn" id="sort" aria-label="정렬">
+        <option value="def">기본 순서</option><option value="bpmd">BPM 빠른 순</option><option value="bpma">BPM 느린 순</option><option value="name">이름 순</option><option value="new">최근 추가 순</option>
+      </select>
+    </div>
+    <h1 id="title">둘러보기</h1>
+    <div class="sub" id="subt">타일을 누르면 바로 걸러져요 · 자세한 조건은 ‘필터’에서</div>
+    <div class="tiles" id="tiles"></div>
+    <div class="pills" id="pills"></div>
+    <div class="bar"><span id="count"></span><span class="hint">곡을 누르면 자세히 보고 바로 들을 수 있어요</span></div>
+    <div class="thead" aria-hidden="true"><div></div><div>곡</div><div>가수</div><div>태그</div><div style="text-align:right">BPM</div><div></div></div>
+    <div id="list" role="list"></div>
+    <div class="disc" id="disc" hidden></div>
+  </main>
+
+  <aside class="detail" id="detail" aria-label="곡 정보"></aside>
+</div>
+
+<div class="menu" id="menu" hidden role="menu">
+  <button type="button" data-act="edit" role="menuitem">✎ 정보 수정</button>
+  <button type="button" data-act="del" role="menuitem">🗑 삭제</button>
+</div>
+
+<dialog id="fdlg" aria-labelledby="fdT"><div class="dw">
+  <div class="dh"><h3 id="fdT">필터</h3><button type="button" class="linkbtn" id="fReset">초기화</button></div>
+  <div id="fBody"></div>
+  <div class="fsec"><h4 id="bpmLbl">BPM</h4>
+    <div class="range"><label>최소 <input type="range" id="bMin" min="60" max="240" step="5" value="60"></label><label>최대 <input type="range" id="bMax" min="60" max="240" step="5" value="240"></label></div>
+    <label class="hint"><input type="checkbox" id="bNo" checked> BPM 정보가 없는 곡도 보기</label></div>
+  <button type="button" class="apply" id="fApply">결과 보기</button>
+</div></dialog>
+
+<dialog id="edlg" aria-labelledby="eT"><form class="dw form" id="eForm" method="dialog">
+  <div class="dh"><h3 id="eT">정보 수정</h3></div>
+  <label>곡명<input id="eTi" required></label>
+  <label>가수<input id="eA" required></label>
+  <label>화면<select id="eS"><option value="wa">와풍</option><option value="cn">차이나풍</option></select></label>
+  <label>태그 (쉼표로 구분)<input id="eG" placeholder="예: 샤미센, EDM·전자음"></label>
+  <label>BPM<input id="eB" inputmode="numeric"></label>
+  <label>유튜브 주소<input id="eY" placeholder="https://www.youtube.com/watch?v=..."></label>
+  <label>설명<textarea id="eN" rows="3"></textarea></label>
+  <div class="row2"><button type="button" class="ghost" id="eReset">원래대로</button><button type="button" class="ghost" id="eCancel">취소</button><button type="submit" class="apply" style="padding:0 22px">저장</button></div>
+</form></dialog>
+
+<dialog id="bdlg" aria-labelledby="bT"><div class="dw">
+  <div class="dh"><h3 id="bT">백업 · 다른 기기로 옮기기</h3></div>
+  <p class="hint" style="margin:0">즐겨찾기, 직접 추가한 곡, 수정·숨김, 유튜브 주소가 파일 하나에 담겨요. 다른 기기에서 ‘가져오기’로 불러오면 그대로 이어서 쓸 수 있어요.</p>
+  <div class="row2" style="justify-content:flex-start"><button type="button" class="apply" style="padding:0 18px" id="bExport">백업 파일 내려받기</button><label class="ghost" style="display:inline-flex;align-items:center;cursor:pointer">가져오기<input type="file" id="bImport" accept="application/json,.json" hidden></label><button type="button" class="ghost" id="bClose">닫기</button></div>
+</div></dialog>
+
+<div class="toast" id="toast" hidden role="status"><span id="toastMsg"></span><button type="button" id="toastUndo">되돌리기</button></div>
+
+<script>
+{
+const INST=['얼후(二胡)','징(銅鑼)','구정(古箏)','비파','샤미센','츠가루샤미센','고토','샤쿠하치','시노부에','와다이코','호라가이','화악기','시음(詩吟)','어쿠스틱기타'];
+const GROUPS={'악기':INST,'장르':['팝','시티팝','록','메탈','EDM·전자음','댄스','보카로','힙합','J-POP','리듬게임','커버','사운드트랙'],'분위기':['중국어 가사','중화요리·거리','SF','요괴·오컬트','축제','요염','애잔함','애니·영화'],'템포':['빠름','중간','느림']};
+const RAG='https://www.ragnet.co.jp/',WB=RAG+'wagakki-band-songs/';
+const SONGS=[
+{t:'雪影ぼうし',bpm:171,a:'和楽器バンド',g:['츠가루샤미센','고토','샤쿠하치','와다이코','록','J-POP'],n:'팝록 사운드에 화악기가 입체적으로 어우러진 겨울 곡 (2018)',src:WB+'3'},
+{t:'細雪',bpm:90,half:1,a:'和楽器バンド',g:['화악기','록','애잔함','애니·영화'],n:'영화 『恋のしずく』 주제가. BPM은 90 또는 180으로 볼 수 있음',src:WB+'3'},
+{t:'月下美人',bpm:110,a:'和楽器バンド',g:['화악기','록','애잔함'],n:'NHK 『みんなのうた』를 위해 쓴 곡 (BPM 출처: songbpm (Google))',src:RAG+'ranking-wagakki-band-songs/3'},
+{t:'愛に誉れ',bpm:138,a:'和楽器バンド',g:['와다이코','호라가이','록'],n:'와다이코와 소라고둥(호라가이)이 힘차게 앞으로 나아가는 곡 (BPM 출처: keytube/tunebat)',src:WB+'3'},
+{t:'起死回生',bpm:95,half:1,a:'和楽器バンド',g:['츠가루샤미센','고토','샤쿠하치','와다이코','록','빠름'],n:'리우 올림픽 중계 테마송 (2016). 츠가루샤미센·고토·샤쿠하치·와다이코 편성. BPM은 자동 분석값이라 체감은 2배일 수 있음',src:WB+'2'},
+{t:'Perfect Blue',bpm:100,a:'和楽器バンド',g:['화악기','록','빠름'],n:'질주감 있는 리듬과 빠른 랩 같은 가사 (2015) (BPM 출처: Shazam (Google AI 요약))',src:RAG+'ranking-wagakki-band-songs/5'},
+{t:'Valkyrie-戦乙女-',bpm:194,half:1,a:'和楽器バンド',g:['화악기','록','애니·영화'],n:'TV 애니 『双星の陰陽師』 OP (2016). BPM은 97 또는 194로 볼 수 있음',src:RAG+'ranking-wagakki-band-songs/3'},
+{t:'日輪',bpm:103,a:'和楽器バンド',g:['화악기','시음(詩吟)','록'],n:'앨범 『TOKYO SINGING』 수록. 중간에 보컬의 시음(詩吟)이 들어가는 헤비한 곡',src:'https://realsound.jp/2020/10/post-631527_2.html'},
+{t:'生命のアリア',bpm:115,a:'和楽器バンド',g:['화악기','시음(詩吟)','록','애니·영화'],n:'애니 대본을 읽고 만든 곡. 후반에 격렬하게 전개 (BPM 출처: BPM 114.5 블로그)',src:'https://realsound.jp/2021/07/post-803871_2.html'},
+{t:'天樂',bpm:116,a:'和楽器バンド',g:['화악기','록','보카로','커버'],n:'보카로 곡(원곡 ゆうゆ, BPM 232) 커버. 와가키 밴드판은 BPM 116',src:'https://utaten.com/specialArticle/index/3432'},
+{t:'神代夜想曲',bpm:158,a:'鈴華ゆう子 × 黒うさ',g:['고토','샤미센','시노부에','록','애잔함'],n:'2026년 6월 발표. 「千本桜」 작곡가 黒うさ와 10년 만의 협업 (BPM 출처: tunebat/keytube)',src:'https://www.billboard-japan.com/d_news/detail/162244/2'},
+{t:'千本桜',a:'黒うさP',g:['록','보카로'],bpm:154,n:'일본풍 보카로의 대표곡. 와가키 밴드 커버도 유명',src:'https://ja.chordwiki.org/wiki/%E5%8D%83%E6%9C%AC%E6%A1%9C'},
+{t:'ウワバミ',bpm:158,a:'雨良 feat.柊雪',g:['화악기','EDM·전자음','보카로','요염'],n:'세련된 EDM에 화악기 음색이 휘감기는 곡 (2025) (BPM 출처: Chordify)',src:RAG+'japanese-style-vocaloid-songs/9'},
+{t:'百鬼祭',bpm:142,a:'Kanaria',g:['EDM·전자음','보카로','요괴·오컬트','축제'],n:'Kanaria의 데뷔곡 (2020.5). 봉오도리 같은 리듬의 일본풍 멜로디 (BPM 출처: tunebat)',src:'https://www.wikiwand.com/en/articles/Kanaria_(musician)'},
+{t:'傾奇浄瑠璃',bpm:180,a:'DYES IWASAKI',g:['EDM·전자음','보카로'],n:'일본풍과 현대 문화가 융합된 분위기 (BPM 출처: keytube)',src:RAG+'japanese-style-vocaloid-songs/2'},
+{t:'人間モドキ',bpm:170,a:'Ayase',g:['록','보카로'],n:'일본풍 믹스처 록 (BPM 출처: ongakumichi523)',src:RAG+'japanese-style-vocaloid-songs/4'},
+{t:'オトノケ',a:'Creepy Nuts',g:['힙합','요괴·오컬트','SF','애니·영화'],bpm:85,half:1,n:'애니 『ダンダダン』 1기 OP. 요괴와 외계인이 함께 나오는 작품. BPM은 분석 사이트 값이라 체감 속도의 절반으로 잡혔을 수 있음',src:'https://www.mixgraph.io/artists/creepy-nuts'},
+{t:'鎌倉STYLE',bpm:128,a:'ぼっちぼろまる',g:['화악기','댄스','록','애니·영화'],n:'애니 『逃げ上手の若君』 ED (2024). 연회(宴) 느낌의 일본풍 믹스처 댄스록. 令和6年 아니송대상 편곡상 (BPM 출처: tunebat)',src:'https://www.billboard-japan.com/special/detail/5376'},
+{t:'あんたにあっかんべ',bpm:130,a:'一二三 feat.初音ミク',g:['화악기','보카로','록','축제'],n:'마츠리 반주 같은 약동감의 일본풍 보카로 록 (2023). 一二三는 샤미센·고토를 록에 섞는 작풍으로 알려짐 (BPM 출처: tunebat/keytube)',src:RAG+'happy-japanese-style-songs'},
+{t:'魔性の女A',a:'紫 今',g:['EDM·전자음','J-POP','요염'],bpm:120,n:'에도 문화부터 K-POP까지 섞은 곡 (2024). 작사·작곡·편곡 모두 본인',src:'https://keytube.net/song/detail/115359'},
+{t:'大江戸コントローラー',a:'Yunomi feat.TORIENA',g:['EDM·전자음','J-POP'],bpm:115,n:'전자음 중심의 일본풍 곡 (2017). B단조',src:'https://tunebat.com/Info/Oedo-Controller-TORIENA-Remix-Yunomi-TORIENA/5dTIucdsjFOa1XE1QzZN5B'},
+{t:'極楽浄土',a:'GARNiDELiA',g:['J-POP','댄스','EDM·전자음','축제','요염'],bpm:131,n:'팝록에 전자음을 섞는 듀오. 마츠리 밤을 그린 가사',src:'https://ja.chordwiki.org/wiki/%E6%A5%B5%E6%A5%BD%E6%B5%84%E5%9C%9F'},
+{t:'忍びのすゝめ',a:'まふまふ',g:['J-POP'],bpm:154,n:'일본풍 J-POP 플레이리스트 수록곡. 음역이 매우 넓은 고난도 곡',src:'https://keytube.net/song/detail/2958'},
+{t:'ウツシヨノユメ',a:'ナノ',g:['J-POP','록'],bpm:177,n:'일본어와 영어가 섞인 가사. 일본풍 J-POP 플레이리스트 수록곡',src:'https://keytube.net/song/detail/7135'},
+{t:'Paradise Has No Border',bpm:181,a:'東京スカパラダイスオーケストラ × 志村けん',g:['샤미센'],n:'샤미센이 쓰인 곡 모음에 실린 곡 (BPM 출처: Google AI 요약(약 181~182))',src:RAG+'shamisen-songs/3'},
+{t:'メギツネ',a:'BABYMETAL',g:['샤쿠하치','메탈','축제'],bpm:142,n:'2013년 싱글. 샤쿠하치 인트로로 시작해 마츠리 요소를 섞은 헤비메탈. 「さくらさくら」 멜로디 인용. BPM은 자동 분석값',src:'https://hrhm-kuma2000.hateblo.jp/entry/baby_metal_megitune'},
+{t:'絆ノ奇跡',bpm:171,a:'MAN WITH A MISSION × milet',g:['샤미센','샤쿠하치','와다이코','록','애니·영화'],n:'『鬼滅の刃』 刀鍛冶の里編 OP (2023). 화악기로 시작하는 믹스처 록, DJ 스크래치도 들어감',src:'https://www.thefirsttimes.jp/?p=284629'},
+{t:'甲賀忍法帖',a:'陰陽座',g:['메탈','애잔함','애니·영화'],bpm:178,n:'애니 『バジリスク ~甲賀忍法帖~』 OP (2005). 「요괴 헤비메탈」 밴드의 대표곡',src:'https://ja.chordwiki.org/wiki/甲賀忍法帖'},
+{t:'凛として咲く花の如く',a:'紅色リトマス',g:['록','리듬게임'],bpm:162,n:'pop\'n music 15 (2007) 수록. 장르명 「撫子(NADESHIKO) ROCK」. 와록의 대표곡. 인트로는 BPM 94',src:'https://ja.chordwiki.org/wiki/%E5%87%9B%E3%81%A8%E3%81%97%E3%81%A6%E5%92%B2%E3%81%8F%E8%8A%B1%E3%81%AE%E5%A6%82%E3%81%8F'},
+{t:'迷える音色は恋の唄',bpm:165,a:'からとPαnchii少年 feat.はるの',g:['록','리듬게임'],n:'Arcaea 수록. 공모전 최우수상을 받은 와록 (BPM 출처: maimai 데이터)',src:'https://namorinblog.com/traditional-otogesong/'},
+{t:'神のまにまに',a:'れるりり feat.初音ミク・鏡音リン・GUMI',g:['록','보카로'],bpm:135,n:'2014년. 아마노이와토 신화를 모티브로 한 일본풍 팝록',src:'https://keytube.net/song/detail/84583'},
+{t:'Cling Cling',bpm:135,a:'Perfume',g:['EDM·전자음','댄스','축제'],n:'2014년. 中田ヤスタカ 작사·작곡. 곡과 MV 모두 오리엔탈 콘셉트',src:'https://koreyokatta.net/wahuu-atyisuto/'},
+{t:'Setsuna (Kirara Magic Remix)',bpm:126,a:'Xomu & Justin Klyvis',g:['EDM·전자음'],n:'일본풍 EDM 리믹스로 자주 꼽히는 곡 (BPM 출처: tunebat)',src:'https://koreyokatta.net/wahuu-atyisuto/'},
+{st:'cn',t:'いーあるふぁんくらぶ',bpm:145,a:'みきとP',g:['징(銅鑼)','보카로','팝','중국어 가사'],n:'2013년. 징(銅鑼) 소리로 시작. 중국어 강좌에 다니는 이야기',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'踊っチャイナ',bpm:130,a:'Atena feat.初音ミク・重音テトSV',g:['보카로','팝','EDM·전자음'],n:'2025년. 중화풍 팝 사운드에 묵직한 저음. 미쿠와 테토 듀엣 (BPM 출처: songbpm/tunebat)',src:'https://www.ragnet.co.jp/heavy-vocaloid-songs/2'},
+{st:'cn',t:'チャーミングベイビー',a:'ぴーなた feat.初音ミク',g:['보카로','EDM·전자음','중국어 가사'],n:'2025년. 중화풍 일렉트로 전자음, 가사에 중국어가 섞임',src:'https://www.ragnet.co.jp/vocaloid-chi-songs/3'},
+{st:'cn',t:'チャイナ・ディスコ',a:'MoNo. feat.可不',g:['보카로','댄스','중국어 가사'],n:'2022년. 중국어·일본어·영어를 섞은 가사',src:'https://www.noameicha.com/entry/2023/08/01/vocaloid-song-china'},
+{st:'cn',t:'イゾン・シ・チャイナ',a:'Tatsugoo feat.鏡音リン・レン・音街ウナ',g:['보카로','팝'],n:'2022년. 시작부터 중화풍, 밝고 느긋한 곡조',src:'https://www.noameicha.com/entry/2023/08/01/vocaloid-song-china'},
+{st:'cn',t:'チャイナガール',bpm:180,a:'ちいたな feat.IA・ONE',g:['보카로','팝'],n:'2018년. 요즘 반주에 중화풍을 섞은 경쾌한 곡 (BPM 출처: piapro/VocaDB (마스터판 195 표기도 있음))',src:'https://www.noameicha.com/entry/2023/08/01/vocaloid-song-china'},
+{st:'cn',t:'紡唄 -つむぎうた-',bpm:84,a:'DATEKEN feat.鏡音リン・レン',g:['얼후(二胡)','보카로'],n:'2009년. 중화풍 보카로 추천에 자주 오르는 곡. VocaDB에 얼후 사용 곡으로 등록',src:'https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q10130032030'},
+{st:'cn',t:'マオ',bpm:156,a:'かいりきベア・まふまふ feat.初音ミク',g:['보카로','팝'],n:'2021년. 사자성어를 몰아치는 중화풍 보카로 (BPM 출처: ongakumichi523)',src:'https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q14315173349'},
+{st:'cn',t:'ハオ',bpm:176,a:'DECO*27',g:['보카로','록'],n:'중화풍 J-POP으로 자주 꼽히는 곡 (BPM 출처: tunebat (중간에 130으로 템포 변화))',src:'https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q14315173349'},
+{st:'cn',t:'ちゅ、多様性。',bpm:153,a:'ano',g:['팝','애니·영화','중국어 가사'],n:'애니 『チェンソーマン』 ED. 중화풍 J-POP으로 자주 꼽힘',src:'https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q14315173349'},
+{st:'cn',t:'チャイナアドバイス',bpm:129,a:'相対性理論',g:['록','팝'],n:'중화 요소가 있는 일본 록 대표곡 (BPM 출처: ongakumichi523)',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'桃源恋歌',bpm:131,a:'GARNiDELiA',g:['얼후(二胡)','J-POP','댄스','EDM·전자음','중국어 가사'],n:'「極楽浄土」 팀이 처음 시도한 중화풍 곡. 얼후 연주 KiRiKo, 가사에 「我愛你」',src:'https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q12298908957'},
+{st:'cn',t:'GO BACK TO CHINA',bpm:119,a:'くるり',g:['록'],n:'중화 요소가 있는 일본 록 플레이리스트 수록',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'チャイナタウン',bpm:150,a:'パスピエ',g:['록','팝','중화요리·거리'],n:'중화 요소가 있는 일본 록 플레이리스트 수록 (BPM 출처: keytube)',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'RAINY CHINA GIRL',bpm:120,a:'フレデリック',g:['록','댄스'],n:'중화 요소가 있는 일본 록 플레이리스트 수록 (BPM 출처: tunebat/ongakumichi523)',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'涙の上海ナイト',bpm:112,a:'Awesome City Club',g:['팝','중화요리·거리'],n:'상하이를 무대로 한 곡',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'我愛你',bpm:130,a:'Cody・Lee(李)',g:['록','중국어 가사'],n:'중화 요소가 있는 일본 록 플레이리스트 수록 (BPM 출처: tunebat)',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'街中華☆超愛',bpm:155,a:'マカロニえんぴつ',g:['록','중화요리·거리'],n:'동네 중화요리집을 주제로 한 곡 (BPM 출처: AudioAtlas 152 / Chordify 158 (중간값))',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'お願いシェンロン',bpm:107,a:'キュウソネコカミ',g:['록'],n:'중화 요소가 있는 일본 록 플레이리스트 수록 (BPM 출처: songbpm (라이브 음원 기준))',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'チャイナキッス',bpm:180,a:'SILENT SIREN',g:['록','팝'],n:'중화 요소가 있는 일본 록 플레이리스트 수록 (BPM 출처: tunebat)',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'タンタカタンタンタンタンメン',bpm:160,a:'ぼっちぼろまる',g:['록','팝','중화요리·거리'],n:'탄탄멘과 「어미에 ‘아루’가 붙는 여자아이」가 나오는 코믹한 곡 (BPM 출처: tunebat/songbpm)',src:'https://realsound.jp/2025/12/post-2237803_2.html'},
+{st:'cn',t:'Flamingo',bpm:114,a:'米津玄師',g:['팝'],n:'MV에 중화요리점이 나오는 곡. 중화풍 추천에 자주 오름',src:'https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q14246001524'},
+{t:'暁ノ糸',a:'和楽器バンド',g:['샤쿠하치','고토','록'],bpm:171,n:'2015년 앨범 『八奏絵巻』 수록. 샤쿠하치와 고토의 웅장한 인트로',src:'https://keytube.net/song/detail/1729'},
+{t:'戦-ikusa-',bpm:196,half:1,a:'和楽器バンド',g:['화악기','록','애니·영화'],n:'애니 『戦国無双』 테마 (BPM 출처: 아니송 온라인 (98 또는 196~200))',src:'https://utaten.com/artist/lyric/10005'},
+{t:'Starlight',bpm:120,a:'和楽器バンド',g:['화악기','록'],n:'드라마 『イチケイのカラス』 주제가 (BPM 출처: tunebat)',src:'https://utaten.com/artist/lyric/10005'},
+{t:'花が落ちたので、',bpm:120,a:'一二三 feat.初音ミク',g:['샤미센','고토','보카로','록','애잔함'],n:'2019년. 샤미센·고토를 록에 섞는 一二三의 대표곡 (BPM 출처: tunebat)',src:'https://www.last.fm/music/%E4%B8%80%E4%BA%8C%E4%B8%89/%E7%8B%AC%E3%82%8A%E3%81%AB%E8%8A%B1%E3%82%92%E6%B7%BB%E3%81%88'},
+{t:'結ンデ開イテ羅刹ト骸',a:'ハチ feat.初音ミク',g:['보카로','요괴·오컬트'],bpm:169,n:'2009년 발표, 2010년 재녹음. 동요풍 가사의 일본풍 보카로',src:'https://silentblue.remywiki.com/Musunde_hiraite_rasetsu_to_mukuro'},
+{t:'にんじゃりばんばん',a:'きゃりーぱみゅぱみゅ',g:['EDM·전자음','J-POP','댄스'],bpm:130,n:'2013년. 닌자를 모티브로 한 일본풍 일렉트로 팝',src:'https://keytube.net/song/lyrics/2183'},
+{t:'大正浪漫',a:'YOASOBI',g:['J-POP','애잔함'],bpm:130,n:'2021년. 다이쇼 시대와 현대를 잇는 편지 이야기',src:'https://ja.chordwiki.org/wiki/%E5%A4%A7%E6%AD%A3%E6%B5%AA%E6%BC%AB%EF%BC%88YOASOBI%EF%BC%89'},
+{t:'六兆年と一夜物語',bpm:184,half:1,a:'和楽器バンド (원곡 kemu)',g:['화악기','록','보카로','커버'],n:'보카로 곡 커버. 『ボカロ三昧』 계열 대표곡 (BPM 출처: crossbeats REV. wiki (92로도 표기))',src:'https://utaten.com/artist/lyric/10005'},
+{st:'cn',t:'天国街道',bpm:138,a:'リュックと添い寝ごはん',g:['록'],n:'중화 요소가 있는 일본 록·J-POP 플레이리스트 수록 (BPM 출처: tunebat)',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'上海姑娘',bpm:118,a:'毛皮のマリーズ',g:['록', '중화요리·거리'],n:'중화 요소가 있는 일본 록·J-POP 플레이리스트 수록 (BPM 출처: GetSongBPM)',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'炒飯MUSIC',bpm:132,a:'アルカラ',g:['록', '중화요리·거리'],n:'중화 요소가 있는 일본 록·J-POP 플레이리스트 수록 (BPM 출처: 아니송 온라인 (Chordify 130))',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'小籠包',bpm:108,a:'ANTENA',g:['록', '중화요리·거리'],n:'중화 요소가 있는 일본 록·J-POP 플레이리스트 수록 (BPM 출처: ongakumichi523)',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'中華で満腹',bpm:156,a:'パーカーズ',g:['록', '중화요리·거리'],n:'중화 요소가 있는 일본 록·J-POP 플레이리스트 수록 (BPM 출처: keytube)',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'チャイニーズパッション',a:'ドラマチックアラスカ',g:['록'],n:'중화 요소가 있는 일본 록·J-POP 플레이리스트 수록',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'上海逢引',bpm:160,a:'アマイワナ',g:['팝', '중화요리·거리'],n:'중화 요소가 있는 일본 록·J-POP 플레이리스트 수록 (BPM 출처: Chordify)',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'サイチェン・マイフォーチュン',bpm:160,a:'OKOJO',g:['록', '중국어 가사'],n:'중화 요소가 있는 일본 록·J-POP 플레이리스트 수록 (BPM 출처: tunebat)',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'愛は1/2',a:'浪漫革命',g:['록'],n:'중화 요소가 있는 일본 록·J-POP 플레이리스트 수록',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'こいつらあいてる',bpm:120,a:'ニガミ17才',g:['록'],n:'중화 요소가 있는 일본 록·J-POP 플레이리스트 수록 (BPM 출처: Google AI 요약 (RemyWiki/tunebat 링크))',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'COCO',a:'TENDOUJI',g:['록'],n:'중화 요소가 있는 일본 록·J-POP 플레이리스트 수록',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'ネイキッド チャイニーズガール',bpm:202,a:'ハヌマーン',g:['록'],n:'중화 요소가 있는 일본 록·J-POP 플레이리스트 수록 (BPM 출처: tunebat (드럼 악보 200))',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'カンフー・レディー',bpm:105,a:'水曜日のカンパネラ',g:['EDM·전자음', '팝'],n:'중화 요소가 있는 일본 록·J-POP 플레이리스트 수록. EDM·J-POP·힙합을 섞는 그룹 (BPM 출처: songbpm)',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'小籠包',a:'ラパンテット',g:['팝', '중화요리·거리'],n:'중화 요소가 있는 일본 록·J-POP 플레이리스트 수록',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'小籠包で包みましょう',a:'PAN & 四星球',g:['록', '중화요리·거리'],n:'중화 요소가 있는 일본 록·J-POP 플레이리스트 수록',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'スローペースダンス',bpm:110,a:'claquepot',g:['팝'],n:'중화 요소가 있는 일본 록·J-POP 플레이리스트 수록 (BPM 출처: Google AI 요약)',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'九龍城にて待つ',bpm:135,a:'コンテンポラリーな生活',g:['록', '중화요리·거리'],n:'중화 요소가 있는 일본 록·J-POP 플레이리스트 수록 (BPM 출처: keytube)',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'上海an',bpm:106,half:1,a:'相対性理論',g:['팝', '중화요리·거리'],n:'중화 요소가 있는 일본 록·J-POP 플레이리스트 수록 (BPM 출처: GetSongBPM (업템포라 체감은 2배일 수 있음))',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'Around The World',bpm:97,half:1,a:'MONKEY MAJIK',g:['팝', '애니·영화'],n:'중화 요소가 있는 일본 록·J-POP 플레이리스트 수록 (BPM 출처: tunebat/keytube (194로도 표기))',src:'https://s.awa.fm/playlist/mb7ct3svmvh7neojn3ierg3iyu'},
+{st:'cn',t:'チャイニーズ・アフェクション',bpm:153,a:'SLAVE.V-V-R feat.結月ゆかり',g:['보카로'],n:'2017년. 일본어·영어 부분도 중국어처럼 들리게 만든 곡 (BPM 출처: ongakumichi523)',src:'https://www.noameicha.com/entry/2023/08/01/vocaloid-song-china'},
+{st:'cn',t:'クーロンズ・ホテル',bpm:130,a:'てにをは feat.鏡音リン',g:['보카로', '중국어 가사'],n:'2019년. 구룡성을 무대로 한 곡. 「可愛」「再見」 등 중국어가 섞인 가사 (BPM 출처: songbpm/tunebat)',src:'https://www.noameicha.com/entry/2023/08/01/vocaloid-song-china'},
+{st:'cn',t:'すぺしゃる好吃にーと',bpm:195,a:'x-x feat.歌愛ユキ',g:['보카로', '빠름'],n:'2024년. 현대적인 반주에 중화풍을 섞은 빠르고 귀여운 곡 (BPM 출처: tunebat)',src:'https://www.noameicha.com/entry/2023/08/01/vocaloid-song-china'},
+{st:'cn',t:'フライングガール',a:'55ymtk feat.可不',g:['보카로'],n:'2022년. 가사는 아니지만 연주가 중화풍인 상쾌한 곡',src:'https://www.noameicha.com/entry/2023/08/01/vocaloid-song-china'},
+{st:'cn',t:'オットセイ',a:'油性 feat.鏡音リン・レン・可不',g:['보카로'],n:'2022년. 연주가 중화풍인 코믹한 곡',src:'https://www.noameicha.com/entry/2023/08/01/vocaloid-song-china'},
+{st:'cn',t:'ヤー・チャイカ',bpm:116,a:'yamada feat.初音ミク',g:['보카로', '애잔함'],n:'2021년. 중화풍 제목과 분위기의 향수 어린 밤 노래 (BPM 출처: yamada 본인 off vocal 배포 설명)',src:'https://www.noameicha.com/entry/2023/08/01/vocaloid-song-china'},
+{st:'cn',t:'曼珠沙華',a:'まふまふ',g:['록','중국어 가사','요염'],bpm:140,n:'「欢迎来到桃源乡」「想见你」 등 중국어가 들어간 중화풍 곡. 매우 고난도',src:'https://keytube.net/song/detail/2960'},
+{st:'cn',t:'チャイナ・ディスコティカ',bpm:127,a:'Aira Mitsuki',g:['EDM·전자음','댄스'],n:'2008년. 베이징 올림픽에 맞춰 베이징과 일본에서 녹음한 일렉트로팝 (BPM 출처: 앨범 트랙 BPM 목록 (Google))',src:'https://en.wikipedia-on-ipfs.org/wiki/China_Discotica'},
+{st:'cn',t:'アジアの純真',a:'PUFFY',g:['팝','록'],bpm:127,n:'1996년 데뷔곡. 北京·シャンハイ·ホンコン·白のパンダ가 나오는 가사. 작사 井上陽水, 작곡 奥田民生',src:'https://ja.chordwiki.org/wiki/%E3%82%A2%E3%82%B8%E3%82%A2%E3%81%AE%E7%B4%94%E7%9C%9F'},
+{st:'cn',t:'フライディ・チャイナタウン',bpm:123,a:'泰葉',g:['시티팝','중화요리·거리'],n:'1981년 데뷔곡. 최근 해외에서 다시 인기를 얻은 시티팝 (BPM 출처: tunebat)',src:'https://wiki.krisyotam.com/content/wikipedia_en_all_nopic_2026-03/Fly-Day_Chinatown'},
+{st:'cn',t:'涙の茉莉花LOVE',bpm:141,a:'河合その子',g:['팝'],n:'중화풍 일본 가요로 추천되는 곡 (茉莉花는 중국 민요 제목) (BPM 출처: tunebat)',src:'https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q10250684390'},
+{st:'cn',t:'チャイニーズガール',a:'YUKI',g:['J-POP','팝'],bpm:158,n:'2010년 앨범 『うれしくって抱きあうよ』 수록',src:'https://tunebat.com/Info/-YUKI/6rPRcQfiHRUIf1ujR54yqh'},
+{st:'cn',t:'チャイニーズ・レストラン',a:'間宮貴子',g:['시티팝','중화요리·거리','느림'],bpm:77,n:'1982년 앨범 『LOVE TRIP』 수록 시티팝',src:'https://songdata.io/track/12OhRXRZPgMSSBLNO5ibSC/-by-'},
+{st:'cn',t:'チャイナタウン・ロンリー・ベイビー',a:'山崎真由美',g:['팝','중화요리·거리'],bpm:76,n:'1988년 가요곡',src:'https://www.shazam.com/song/1392230438/if'},
+{st:'cn',t:'雲を抜け風下へ私だけ',bpm:125,a:'ヨルシカ',g:['얼후(二胡)','J-POP','애니·영화','애잔함'],n:'2026년 10월. TV 애니 『薬屋のひとりごと』(약사의 혼잣말) 3기 OP. 작곡가 n-buna가 초원의 바람과 얼후 소리를 떠올리며 만든 곡으로, 저음 얼후가 참여 (BPM 출처: 애니송 BPM 블로그·Songstats)',src:'https://yorushika.com/lyrics/'},
+{st:'cn',t:'花になって',a:'緑黄色社会',g:['얼후(二胡)','와다이코','징(銅鑼)','J-POP','애니·영화'],bpm:192,half:1,n:'TV 애니 『薬屋のひとりごと』(약사의 혼잣말) 1기 OP. THE FIRST TAKE(2024) 버전에 얼후·와다이코·징이 더해짐 (BPM 192, 96으로도 표기)',src:'https://www.google.com/search?q=%E7%B7%91%E9%BB%84%E8%89%B2%E7%A4%BE%E4%BC%9A+%E8%8A%B1%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6+%E4%BA%8C%E8%83%A1+THE+FIRST+TAKE'},
+{st:'cn',t:'私の恋はヘルファイア',a:'SLAVE.V-V-R feat.MEIKO',g:['얼후(二胡)','보카로','리듬게임','빠름'],bpm:200,n:'2021년. 프로젝트 세카이 수록. VocaDB에 얼후 사용 곡으로 등록',src:'https://vocadb.net/S/363931'},
+{st:'cn',t:'全部壊しちゃえ！',a:'柏木カレキ feat.重音テトSV・知声',g:['얼후(二胡)','보카로'],bpm:164,n:'2024년. VocaDB에 얼후 사용 곡으로 등록 (BPM: keytube 164, Chordify 167)',src:'https://vocadb.net/S/696241'},
+{st:'cn',t:'海蛍',a:'香椎モイミ feat.花隈千冬',g:['얼후(二胡)','보카로','애잔함'],bpm:181,half:1,n:'2024년. VocaDB에 얼후 사용 곡으로 등록 (BPM 90.5 또는 181)',src:'https://vocadb.net/S/673079'},
+{st:'cn',t:'Umbrella',a:'てぃあら feat.初音ミク',g:['얼후(二胡)','보카로','애잔함'],n:'2013년. VocaDB에 얼후 사용 곡으로 등록',src:'https://vocadb.net/S/42815'},
+{st:'cn',t:'虹色の花',a:'ゆうゆ feat.初音ミク',g:['얼후(二胡)','보카로'],n:'2008년. 같은 이름의 앨범 표제곡. VocaDB에 얼후 사용 곡으로 등록',src:'https://vocadb.net/S/5840'},
+{st:'cn',t:'木蘭の涙',a:'鈴木雅之 (원곡 スターダスト☆レビュー)',g:['얼후(二胡)','J-POP','커버','애잔함','느림'],n:'2022년 커버 앨범 『DISCOVER JAPAN DX』 수록 버전에 얼후 연주가 참여',src:'https://www.google.com/search?q=%E9%88%B4%E6%9C%A8%E9%9B%85%E4%B9%8B+%E6%9C%A8%E8%98%AD%E3%81%AE%E6%B6%99+%E4%BA%8C%E8%83%A1'},
+{t:'ゆのみっくにお茶して',a:'Yunomi feat.nicamoq',g:['EDM·전자음','J-POP','댄스'],bpm:160,n:'Yunomi 초기 대표곡. 차(茶)와 와풍 세계관을 퓨처베이스에 담은 곡 (BPM 160, 80으로도 표기 · 출처 Tunebat/SongBPM)',src:'https://www.google.com/search?q=%E3%82%86%E3%81%AE%E3%81%BF%E3%81%A3%E3%81%8F%E3%81%AB%E3%81%8A%E8%8C%B6%E3%81%97%E3%81%A6%20Yunomi'},
+{t:'バンブーディスコ',a:'Yunomi feat.TORIENA',g:['EDM·전자음','댄스'],bpm:154,n:'『大江戸コントローラー EP』 수록. 대나무·달빛 모티프와 댄스 비트를 섞은 곡 (BPM 출처 Tunebat/SongBPM)',src:'https://www.google.com/search?q=%E3%83%90%E3%83%B3%E3%83%96%E3%83%BC%E3%83%87%E3%82%A3%E3%82%B9%E3%82%B3%20Yunomi%20TORIENA'},
+{t:'サ・ク・ラ・サ・ク',a:'Yunomi feat.nicamoq',g:['EDM·전자음','J-POP'],bpm:174,n:'2015년 Yunomi의 첫 공개곡. 와풍 멜로디의 EDM (BPM 174, 87로도 표기 · 출처 Tunebat/SongBPM)',src:'https://www.google.com/search?q=%E3%82%B5%E3%83%BB%E3%82%AF%E3%83%BB%E3%83%A9%E3%83%BB%E3%82%B5%E3%83%BB%E3%82%AF%20Yunomi'},
+{t:'蝉時雨',a:'Yunomi feat.福原遥',g:['EDM·전자음','J-POP','애잔함'],bpm:122,n:'『未来茶屋 vol.2』 수록. 여름 풍경과 와풍 서정을 담은 일렉트로 팝 (BPM 출처: Google 요약)',src:'https://www.google.com/search?q=%E8%9D%89%E6%99%82%E9%9B%A8%20Yunomi%20%E7%A6%8F%E5%8E%9F%E9%81%A5'},
+{t:'回レ！雪月花',a:'歌組雪月花',g:['EDM·전자음','애니·영화','댄스','축제'],bpm:160,n:'TV 애니 『機巧少女は傷つかない』 ED (2013). 와풍 일렉트로 댄스곡으로 유명 (BPM 출처: SongBPM·리듬게임 DB)',src:'https://www.google.com/search?q=%E5%9B%9E%E3%83%AC%EF%BC%81%E9%9B%AA%E6%9C%88%E8%8A%B1%20%E6%AD%8C%E7%B5%84%E9%9B%AA%E6%9C%88%E8%8A%B1'},
+{t:'喧騒',a:'椎乃味醂 feat.Aile The Shota',g:['EDM·전자음','애니·영화','댄스'],bpm:132,n:'TV 애니 『出禁のモグラ』 ED (2025). 와풍 요소와 EDM을 섞은 \'에도 디스코\' 느낌의 곡 (BPM 출처 Tunebat)',src:'https://www.google.com/search?q=%E5%96%A7%E9%A8%92%20%E6%A4%8E%E4%B9%83%E5%91%B3%E9%86%82%20Aile%20The%20Shota'},
+{t:'残花ネオンライト',a:'Refrain Girl - AIris',g:['EDM·전자음','J-POP'],bpm:139,n:'2026년. \'Japanese EDM\'으로 소개된 와풍 EDM 곡 (BPM 출처: Google 요약)',src:'https://www.google.com/search?q=%E6%AE%8B%E8%8A%B1%E3%83%8D%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%88%20AIris'},
+{t:'鬼ノ宴',a:'友成空',g:['EDM·전자음','힙합','요괴·오컬트'],bpm:130,n:'2024년 SNS에서 크게 유행한 와풍 곡. 일렉트로닉 비트 위의 랩·노래 (BPM 출처 Tunebat/SongBPM)',src:'https://www.google.com/search?q=%E9%AC%BC%E3%83%8E%E5%AE%B4%20%E5%8F%8B%E6%88%90%E7%A9%BA'},
+{t:'めんたいコズミック',a:'Yunomi feat.nicamoq',g:['EDM·전자음', 'J-POP'],bpm:112,n:'『ゆのもきゅ』(2017) 수록 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E3%82%81%E3%82%93%E3%81%9F%E3%81%84%E3%82%B3%E3%82%BA%E3%83%9F%E3%83%83%E3%82%AF%20Yunomi'},
+{t:'枕元にゴースト',a:'Aiobahn & Yunomi feat.nicamoq',g:['EDM·전자음', 'J-POP'],bpm:122,n:'『ゆのもきゅ』(2017) 수록 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E6%9E%95%E5%85%83%E3%81%AB%E3%82%B4%E3%83%BC%E3%82%B9%E3%83%88%20Yunomi'},
+{t:'ロボティックガール',a:'Yunomi feat.nicamoq',g:['EDM·전자음', 'J-POP', '댄스'],bpm:135,n:'『ゆのもきゅ』(2017) 수록. Yunomi 대표 MV 곡 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E3%83%AD%E3%83%9C%E3%83%86%E3%82%A3%E3%83%83%E3%82%AF%E3%82%AC%E3%83%BC%E3%83%AB%20Yunomi'},
+{t:'インドア系ならトラックメイカー',a:'Yunomi feat.nicamoq',g:['EDM·전자음', 'J-POP', '댄스'],bpm:128,n:'『ゆのもきゅ』(2017) 수록. Yunomi 최고 인기곡 중 하나 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E3%82%A4%E3%83%B3%E3%83%89%E3%82%A2%E7%B3%BB%E3%81%AA%E3%82%89%E3%83%88%E3%83%A9%E3%83%83%E3%82%AF%E3%83%A1%E3%82%A4%E3%82%AB%E3%83%BC%20Yunomi'},
+{t:'サンデーモーニングコーヒー',a:'Yunomi feat.nicamoq',g:['EDM·전자음', 'J-POP'],bpm:174,n:'『ゆのもきゅ』(2017) 수록 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E3%82%B5%E3%83%B3%E3%83%87%E3%83%BC%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC%20Yunomi'},
+{t:'星降る夜のアデニウム',a:'Yunomi feat.nicamoq',g:['EDM·전자음', 'J-POP'],bpm:158,n:'『ゆのもきゅ』(2017) 수록 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E6%98%9F%E9%99%8D%E3%82%8B%E5%A4%9C%E3%81%AE%E3%82%A2%E3%83%87%E3%83%8B%E3%82%A6%E3%83%A0%20Yunomi'},
+{t:'東京シュノーケル',a:'Yunomi feat.nicamoq',g:['EDM·전자음', 'J-POP'],bpm:160,n:'『ゆのもきゅ』(2017) 수록 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E6%9D%B1%E4%BA%AC%E3%82%B7%E3%83%A5%E3%83%8E%E3%83%BC%E3%82%B1%E3%83%AB%20Yunomi'},
+{t:'守護霊',a:'Yunomi feat.nicamoq',g:['EDM·전자음', 'J-POP', '요괴·오컬트'],bpm:160,n:'『ゆのもきゅ』(2017) 수록. 싱글로도 발매 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E5%AE%88%E8%AD%B7%E9%9C%8A%20Yunomi'},
+{t:'ココロフロート',a:'Yunomi feat.nicamoq',g:['EDM·전자음', 'J-POP'],bpm:122,n:'『ゆのもきゅ』(2017) 수록 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E3%82%B3%E3%82%B3%E3%83%AD%E3%83%95%E3%83%AD%E3%83%BC%E3%83%88%20Yunomi'},
+{t:'ダンスフロアの果実',a:'Yunomi feat.nicamoq',g:['EDM·전자음', 'J-POP', '댄스'],bpm:115,n:'『ゆのもきゅ』(2017) 수록 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E3%83%80%E3%83%B3%E3%82%B9%E3%83%95%E3%83%AD%E3%82%A2%E3%81%AE%E6%9E%9C%E5%AE%9F%20Yunomi'},
+{t:'明けない夜、醒めない夢',a:'Yunomi feat.nicamoq',g:['EDM·전자음', 'J-POP'],bpm:128,n:'『ゆのもきゅ』(2017) 수록. EP 『ゆのみっくにお茶して』에도 수록 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E6%98%8E%E3%81%91%E3%81%AA%E3%81%84%E5%A4%9C%E3%80%81%E9%86%92%E3%82%81%E3%81%AA%E3%81%84%E5%A4%A2%20Yunomi'},
+{t:'神様の渦',a:'Yunomi feat.nicamoq',g:['EDM·전자음', 'J-POP'],bpm:174,n:'『ゆのもきゅ』(2017) 수록 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E7%A5%9E%E6%A7%98%E3%81%AE%E6%B8%A6%20Yunomi'},
+{t:'銀河鉄道のペンギン',a:'Aiobahn & Yunomi feat.nicamoq',g:['EDM·전자음', 'J-POP'],bpm:200,half:1,n:'『ゆのもきゅ』(2017) 수록 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E9%8A%80%E6%B2%B3%E9%89%84%E9%81%93%E3%81%AE%E3%83%9A%E3%83%B3%E3%82%AE%E3%83%B3%20Yunomi'},
+{t:'夢でまたあえたらなあ',a:'Yunomi feat.nicamoq',g:['EDM·전자음', 'J-POP'],bpm:160,n:'『ゆのもきゅ』(2017) 수록 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E5%A4%A2%E3%81%A7%E3%81%BE%E3%81%9F%E3%81%82%E3%81%88%E3%81%9F%E3%82%89%E3%81%AA%E3%81%82%20Yunomi'},
+{t:'ハッピーライフ',a:'Yunomi feat.nicamoq',g:['EDM·전자음', 'J-POP'],bpm:126,n:'『ゆのもきゅ』(2017) 수록 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E3%83%8F%E3%83%83%E3%83%94%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%95%20Yunomi'},
+{t:'惑星ラビット',a:'Yunomi feat.TORIENA',g:['EDM·전자음', 'J-POP'],bpm:174,n:'EP 『大江戸コントローラー』(2017) 수록 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E6%83%91%E6%98%9F%E3%83%A9%E3%83%93%E3%83%83%E3%83%88%20Yunomi'},
+{t:'さよならインベーダー',a:'Yunomi feat.TORIENA',g:['EDM·전자음', 'J-POP'],bpm:174,n:'EP 『大江戸コントローラー』(2017) 수록 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E3%81%95%E3%82%88%E3%81%AA%E3%82%89%E3%82%A4%E3%83%B3%E3%83%99%E3%83%BC%E3%83%80%E3%83%BC%20Yunomi'},
+{t:'走馬灯ラビリンス',a:'Yunomi w/ 桃箱 & miko',g:['EDM·전자음', 'J-POP'],bpm:160,n:'2017년 싱글 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E8%B5%B0%E9%A6%AC%E7%81%AF%E3%83%A9%E3%83%93%E3%83%AA%E3%83%B3%E3%82%B9%20Yunomi'},
+{t:'後遺症ロマンス',a:'Yunomi w/ 桃箱 & miko',g:['EDM·전자음', 'J-POP'],bpm:86,n:'2017년 싱글 『走馬灯ラビリンス』 커플링 (BPM 86, 172로 느껴질 수 있음) (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E5%BE%8C%E9%81%BA%E7%97%87%E3%83%AD%E3%83%9E%E3%83%B3%E3%82%B9%20Yunomi'},
+{t:'すとろべりーカルテ',a:'Yunomi feat.桃箱',g:['EDM·전자음', 'J-POP'],bpm:176,n:'2017년 싱글 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E3%81%99%E3%81%A8%E3%82%8D%E3%81%B9%E3%82%8A%E3%83%BC%E3%82%AB%E3%83%AB%E3%83%86%20Yunomi'},
+{t:'曖昧トリップ',a:'Yunomi w/ 桃箱 & miko',g:['EDM·전자음', 'J-POP'],bpm:126,n:'싱글 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E6%9B%96%E6%98%A7%E3%83%88%E3%83%AA%E3%83%83%E3%83%97%20Yunomi'},
+{t:'夢色パレード',a:'Yunomi w/ 桃箱 & miko',g:['EDM·전자음', 'J-POP'],bpm:160,n:'싱글 『曖昧トリップ』 커플링 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E5%A4%A2%E8%89%B2%E3%83%91%E3%83%AC%E3%83%BC%E3%83%89%20Yunomi'},
+{t:'ミラクルシュガーランド',a:'Yunomi feat.桃箱',g:['EDM·전자음', 'J-POP'],bpm:160,n:'싱글 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E3%83%9F%E3%83%A9%E3%82%AF%E3%83%AB%E3%82%B7%E3%83%A5%E3%82%AC%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89%20Yunomi'},
+{t:'ジェリーフィッシュ',a:'Yunomi feat.ローラーガール',g:['EDM·전자음', 'J-POP'],bpm:160,n:'2018년 싱글 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E3%82%B8%E3%82%A7%E3%83%AA%E3%83%BC%E3%83%95%E3%82%A3%E3%83%83%E3%82%B7%E3%83%A5%20Yunomi'},
+{t:'ファッション',a:'Yunomi feat.rinahamu',g:['EDM·전자음', 'J-POP'],bpm:170,n:'싱글 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E3%83%95%E3%82%A1%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%20Yunomi'},
+{t:'リフレクション',a:'Yunomi feat.nicamoq',g:['EDM·전자음', 'J-POP'],bpm:150,n:'싱글 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E3%83%AA%E3%83%95%E3%83%AC%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%20Yunomi'},
+{t:'マシュマロ・マキアート',a:'KOTONOHOUSE & Yunomi feat.くいしんぼあかちゃん',g:['EDM·전자음', 'J-POP'],bpm:170,n:'컴필레이션 『未来茶屋 vol.1』 수록 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E3%83%9E%E3%82%B7%E3%83%A5%E3%83%9E%E3%83%AD%E3%83%BB%E3%83%9E%E3%82%AD%E3%82%A2%E3%83%BC%E3%83%88%20Yunomi'},
+{t:'白猫海賊船',a:'Yunomi feat.日南結里',g:['EDM·전자음', 'J-POP'],bpm:126,n:'컴필레이션 『未来茶屋 vol.0』 수록 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E7%99%BD%E7%8C%AB%E6%B5%B7%E8%B3%8A%E8%88%B9%20Yunomi'},
+{t:'ゲームオーバー',a:'Yunomi feat.TORIENA',g:['EDM·전자음', 'J-POP'],bpm:138,n:'컴필레이션 『未来茶屋 vol.0』 수록 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%AA%E3%83%BC%E3%83%90%E3%83%BC%20Yunomi'},
+{t:'ロボットハート',a:'Yunomi feat.Kizuna AI',g:['EDM·전자음', 'J-POP'],bpm:200,n:'컴필레이션 『未来茶屋 vol.1』 수록. 버추얼 유튜버 키즈나 아이 가창 (BPM 출처: Tunebat·SongBPM 등 구글 검색)',src:'https://www.youtube.com/results?search_query=%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%E3%83%8F%E3%83%BC%E3%83%88%20Yunomi'},
+{t:'雷切-RAIKIRI-',bpm:165,a:'kanone (maimai 수록곡)',g:['EDM·전자음','리듬게임'],n:'리듬게임 「和EDM」 계열',src:'https://namorinblog.com/traditional-otogesong/'},
+{t:'ダブステ列島恋物語',a:'pop\'n music 수록곡',g:['EDM·전자음','리듬게임'],n:'리듬게임 「和EDM」 계열',src:'https://namorinblog.com/traditional-otogesong/'},
+{t:'花と、雪と、ドラムンベース。',bpm:180,a:'kanone feat.せんざい (maimai 수록곡)',g:['EDM·전자음','리듬게임'],n:'리듬게임 「和EDM」 계열',src:'https://namorinblog.com/traditional-otogesong/'},
+{t:'竜中将',a:'アヴちゃん(女王蜂)・森山未來',g:['비파','록','애니·영화'],n:'애니 영화 『犬王』 극중가. 두 주인공이 함께 부르는 유일한 곡. 음악 大友良英',src:'https://www.billboard-japan.com/d_news/detail/113740/2'},
+{t:'犬王 参',a:'森山未來',g:['비파','록','애니·영화'],n:'『犬王』 OST. 비파 법사 友有 역이 부르는 곡',src:'https://www.billboard-japan.com/d_news/detail/112549/2'},
+{t:'鯨',a:'アヴちゃん(女王蜂)',g:['록','애니·영화'],n:'『犬王』 OST. 犬王 역이 부르는 극중가',src:'https://www.billboard-japan.com/d_news/detail/112549/2'},
+{t:'平家物語 사운드트랙',a:'애니 『平家物語』',g:['비파','사운드트랙','애니·영화'],n:'극중 음악에 비파가 쓰임 (주제가는 미확인)',src:'https://ameblo.jp/4biwa/'},
+{t:'マリーゴールド 비파 커버',a:'버추얼 아이돌 (원곡: あいみょん)',g:['비파','커버','J-POP'],n:'중국 출신이라 중국 비파(피파)일 가능성 높음',src:'https://www.youtube.com/watch?v=dIwpHyc7t_k'},
+{t:'茜',a:'ヨルシカ',g:['얼후(二胡)','J-POP','어쿠스틱기타','애잔함','애니·영화'],bpm:120,n:'극장판 『僕の心のヤバイやつ』 주제가 (2026). 어쿠스틱 기타와 드럼 림샷으로 시작. 얼후 연주자 ジャー・パンファン(賈鵬芳)이 녹음에 참여했다고 직접 밝힘',src:'https://ja.chordwiki.org/wiki/%E8%8C%9C%28%E3%83%A8%E3%83%AB%E3%82%B7%E3%82%AB%29'}
+];
+const tempoOf=b=>b>=150?'빠름':b>=110?'중간':'느림';
+const norm=s=>{const g=[...new Set(s.g||[])];if(s.bpm&&!s.half&&!g.some(x=>GROUPS['템포'].includes(x)))g.push(tempoOf(s.bpm));return{...s,g}};
+const W=x=>x==='화악기'?1.5:INST.includes(x)?3:GROUPS['템포'].includes(x)?1:2;
+function sim(a,b){const A=new Set(a.g),B=new Set(b.g);const sh=[...A].filter(x=>B.has(x));let s=sh.reduce((t,x)=>t+W(x),0);
+  const ai=a.g.some(x=>INST.includes(x)),bi=b.g.some(x=>INST.includes(x));if(ai&&bi&&!sh.some(x=>INST.includes(x))){s+=0.75}
+  if(a.a===b.a)s+=1;let bp=false;if(a.bpm&&b.bpm&&Math.abs(a.bpm-b.bpm)<=15){s+=1;bp=true}
+  const n=Math.sqrt(a.g.reduce((t,x)=>t+W(x),0)*b.g.reduce((t,x)=>t+W(x),0))||1;return{v:s/n,sh,same:a.a===b.a,bp}}
+const KR={'めんたいコズミック':'명란 코즈믹|명란젓','枕元にゴースト':'머리맡의 고스트|유령','ロボティックガール':'로보틱 걸|로봇','インドア系ならトラックメイカー':'집순이라면 트랙메이커|인도어','サンデーモーニングコーヒー':'선데이 모닝 커피|일요일 아침 커피','星降る夜のアデニウム':'별 내리는 밤의 아데니움','東京シュノーケル':'도쿄 스노클','守護霊':'수호령|수호신','ココロフロート':'마음 플로트','ダンスフロアの果実':'댄스플로어의 열매|과일','明けない夜、醒めない夢':'밝지 않는 밤, 깨지 않는 꿈','神様の渦':'신의 소용돌이|신령','銀河鉄道のペンギン':'은하철도의 펭귄','夢でまたあえたらなあ':'꿈에서 또 만날 수 있다면','ハッピーライフ':'해피 라이프','惑星ラビット':'혹성 래빗|행성 토끼','さよならインベーダー':'안녕 인베이더','走馬灯ラビリンス':'주마등 래버린스|주마등 미로','後遺症ロマンス':'후유증 로맨스','すとろべりーカルテ':'스트로베리 카르테|딸기 진료기록','曖昧トリップ':'애매한 트립','夢色パレード':'꿈빛 퍼레이드','ミラクルシュガーランド':'미라클 슈가랜드|설탕나라','ジェリーフィッシュ':'젤리피시|해파리','ファッション':'패션','リフレクション':'리플렉션|반사','マシュマロ・マキアート':'마시멜로 마키아토','白猫海賊船':'흰 고양이 해적선','ゲームオーバー':'게임오버','ロボットハート':'로봇 하트|키즈나 아이','ゆのみっくにお茶して':'유노믹과 차 한잔|녹차 Yunomi','バンブーディスコ':'뱀부 디스코|대나무 디스코','サ・ク・ラ・サ・ク':'벚꽃이 피어|사쿠라','蝉時雨':'매미 소나기|매미 울음','回レ！雪月花':'돌아라! 설월화|설월화','喧騒':'소란|떠들썩함','残花ネオンライト':'남은 꽃 네온라이트','鬼ノ宴':'도깨비의 연회|귀신 잔치 오니','花になって':'꽃이 되어','私の恋はヘルファイア':'나의 사랑은 헬파이어','全部壊しちゃえ！':'전부 부숴 버려!','海蛍':'바다 반딧불이','Umbrella':'우산','虹色の花':'무지개색 꽃','木蘭の涙':'목련의 눈물','雲を抜け風下へ私だけ':'구름을 빠져나와 바람이 향하는 쪽으로 나만이|구름 바람 약사의 혼잣말 약사의혼잣말 약사','雪影ぼうし':'눈 그림자 모자','細雪':'가랑눈|세설','月下美人':'월하미인','愛に誉れ':'사랑에 영예를','起死回生':'기사회생','Perfect Blue':'퍼펙트 블루','Valkyrie-戦乙女-':'발키리 - 전쟁의 처녀','日輪':'일륜|태양 해','生命のアリア':'생명의 아리아','天樂':'천악|하늘의 음악','神代夜想曲':'신대 야상곡|신들의 시대 녹턴','千本桜':'천본앵|천 그루 벚꽃 벚꽃','ウワバミ':'이무기|큰 뱀','百鬼祭':'백귀제|백귀 축제 백귀야행','傾奇浄瑠璃':'가부키 조루리','人間モドキ':'인간 흉내|가짜 인간 인간모조','オトノケ':'소리의 기척|오토노케','鎌倉STYLE':'가마쿠라 스타일','あんたにあっかんべ':'너한테 메롱','魔性の女A':'마성의 여자 A','大江戸コントローラー':'오에도 컨트롤러|에도 컨트롤러','極楽浄土':'극락정토','忍びのすゝめ':'닌자의 권유|닌자 인술','ウツシヨノユメ':'현세의 꿈|이승의 꿈','Paradise Has No Border':'낙원에 국경은 없다','メギツネ':'암여우|여우','絆ノ奇跡':'인연의 기적','甲賀忍法帖':'코가 인법첩|닌자','凛として咲く花の如く':'늠름하게 피는 꽃처럼','迷える音色は恋の唄':'헤매는 음색은 사랑의 노래','神のまにまに':'신의 뜻대로','Cling Cling':'클링클링','Setsuna (Kirara Magic Remix)':'찰나','いーあるふぁんくらぶ':'이아루 팬클럽|원투 팬클럽 1 2 팬클럽','踊っチャイナ':'춤춰 차이나|춤추는 차이나','チャーミングベイビー':'차밍 베이비','チャイナ・ディスコ':'차이나 디스코','イゾン・シ・チャイナ':'의존시 차이나|의존 차이나','チャイナガール':'차이나 걸|중국 소녀','紡唄 -つむぎうた-':'실 잣는 노래','マオ':'마오|고양이','ハオ':'하오|좋아','ちゅ、多様性。':'쪽, 다양성.','チャイナアドバイス':'차이나 어드바이스|중국 조언','桃源恋歌':'도원연가|무릉도원','GO BACK TO CHINA':'고 백 투 차이나|중국으로 돌아가','チャイナタウン':'차이나타운','RAINY CHINA GIRL':'레이니 차이나 걸|비 오는 중국 소녀','涙の上海ナイト':'눈물의 상하이 나이트|상해의 밤','我愛你':'사랑해|워아이니','街中華☆超愛':'동네 중국집 완전 사랑|동네 중화요리','お願いシェンロン':'부탁해 신룡|용신 드래곤볼','チャイナキッス':'차이나 키스','タンタカタンタンタンタンメン':'탄타카 탄탄면|탄탄면','Flamingo':'플라밍고','暁ノ糸':'새벽의 실','戦-ikusa-':'전쟁|싸움 전투','Starlight':'스타라이트|별빛','花が落ちたので、':'꽃이 떨어졌으니','結ンデ開イテ羅刹ト骸':'쥐었다 폈다 나찰과 해골','にんじゃりばんばん':'닌자리 방방|닌자','大正浪漫':'다이쇼 로망|대정 낭만','六兆年と一夜物語':'육조 년과 하룻밤 이야기|6조년','天国街道':'천국 가도|천국으로 가는 길','上海姑娘':'상하이 아가씨|상해 아가씨','炒飯MUSIC':'볶음밥 뮤직','小籠包':'샤오롱바오|소룡포 만두','中華で満腹':'중화요리로 배불러|중국집 배부름','チャイニーズパッション':'차이니즈 패션|중국의 열정','上海逢引':'상하이 밀회|상해 데이트','サイチェン・マイフォーチュン':'짜이찌엔 마이 포춘|안녕 행운','愛は1/2':'사랑은 2분의 1|반쪽 사랑','こいつらあいてる':'이 녀석들 사랑해','COCO':'코코','ネイキッド チャイニーズガール':'네이키드 차이니즈 걸','カンフー・レディー':'쿵푸 레이디','小籠包で包みましょう':'소룡포로 감싸자|샤오롱바오','スローペースダンス':'슬로 페이스 댄스|느린 춤','九龍城にて待つ':'구룡성에서 기다릴게|홍콩','上海an':'상하이 안','Around The World':'어라운드 더 월드|서유기 세계일주','チャイニーズ・アフェクション':'차이니즈 어펙션|중국식 애정','クーロンズ・ホテル':'구룡 호텔|홍콩','すぺしゃる好吃にーと':'스페셜 맛있는 니트|하오츠','フライングガール':'플라잉 걸|나는 소녀','オットセイ':'물개','ヤー・チャイカ':'야 차이카','曼珠沙華':'만주사화|꽃무릇 석산 피안화','チャイナ・ディスコティカ':'차이나 디스코티카','アジアの純真':'아시아의 순진|아시아의 순수','フライディ・チャイナタウン':'플라이데이 차이나타운|금요일 차이나타운','涙の茉莉花LOVE':'눈물의 재스민 러브|말리화','チャイニーズガール':'차이니즈 걸|중국 소녀','チャイニーズ・レストラン':'중국 식당|차이니즈 레스토랑 중국집','チャイナタウン・ロンリー・ベイビー':'차이나타운 론리 베이비','雷切-RAIKIRI-':'라이키리|번개 베기','ダブステ列島恋物語':'덥스텝 열도 사랑 이야기','花と、雪と、ドラムンベース。':'꽃과 눈과 드럼앤베이스','竜中将':'용 중장','犬王 参':'이누오 3|견왕','鯨':'고래','平家物語 사운드트랙':'헤이케 이야기|평가물어','マリーゴールド 비파 커버':'마리골드|메리골드 금잔화','茜':'꼭두서니|노을 아카네'};
+const KA={'和楽器バンド':'화악기 밴드','陰陽座':'음양좌','水曜日のカンパネラ':'수요일의 캄파넬라','相対性理論':'상대성이론','毛皮のマリーズ':'모피의 마리즈','女王蜂':'여왕벌','四星球':'사성구','浪漫革命':'낭만혁명','油性':'유성','東京スカパラダイスオーケストラ':'도쿄 스카 파라다이스 오케스트라','初音ミク':'하츠네 미쿠','米津玄師':'요네즈 켄시','マカロニえんぴつ':'마카로니 연필','ニガミ17才':'쓴맛 17세','キュウソネコカミ':'궁지에 몰린 쥐','ドラマチックアラスカ':'드라마틱 알래스카','リュックと添い寝ごはん':'배낭과 곁잠 밥','コンテンポラリーな生活':'컨템포러리한 생활','一二三':'일이삼 히후미','森山未來':'모리야마 미라이','河合その子':'카와이 소노코','泰葉':'야스하','鈴華ゆう子':'스즈하나 유코','パスピエ':'파스피에','フレデリック':'프레데릭','きゃりーぱみゅぱみゅ':'캬리 파뮤파뮤'};
+const krTitle=s=>(KR[s.t]||'').split('|')[0];
+// ── 검색 보조: 표기 정규화 + 일본어 → 한글 발음 ──
+const READ={'枕元':'まくらもと','星降る夜':'ほしふるよる','東京':'とうきょう','守護霊':'しゅごれい','明けない夜':'あけないよる','醒めない夢':'さめないゆめ','神様の渦':'かみさまのうず','銀河鉄道':'ぎんがてつどう','夢で':'ゆめで','惑星':'わくせい','走馬灯':'そうまとう','後遺症':'こういしょう','曖昧':'あいまい','夢色':'ゆめいろ','白猫海賊船':'しろねこかいぞくせん','桃箱':'ももばこ','日南結里':'ひなたゆり','蝉時雨':'せみしぐれ','回レ':'まわれ','雪月花':'せつげつか','歌組':'うたぐみ','喧騒':'けんそう','椎乃味醂':'しいのみりん','残花':'ざんか','鬼ノ宴':'おにのうたげ','友成空':'ともなりそら','福原遥':'ふくはらはるか','花になって':'はなになって','私の恋':'わたしのこい','全部壊しちゃえ':'ぜんぶこわしちゃえ','海蛍':'うみほたる','虹色の花':'にじいろのはな','木蘭の涙':'もくれんのなみだ','緑黄色社会':'りょくおうしょくしゃかい','柏木カレキ':'かしわぎかれき','香椎モイミ':'かしいもいみ','花隈千冬':'はなくまちふゆ','鈴木雅之':'すずきまさゆき','知声':'ちせ','雲を抜け風下へ私だけ':'くもをぬけかざしもへわたしだけ','和楽器バンド':'わがっきばんど','雪影ぼうし':'ゆきかげぼうし','細雪':'ささめゆき','月下美人':'げっかびじん','愛に誉れ':'あいにほまれ','起死回生':'きしかいせい','戦乙女':'いくさおとめ','日輪':'にちりん','生命':'せいめい','天樂':'てんがく','神代夜想曲':'かみよやそうきょく','鈴華ゆう子':'すずはなゆうこ','黒うさ':'くろうさ','千本桜':'せんぼんざくら','雨良':'あまら','柊雪':'ひいらぎゆき','百鬼祭':'ひゃっきさい','傾奇浄瑠璃':'かぶきじょうるり','人間':'にんげん','鎌倉':'かまくら','一二三':'ひふみ','初音ミク':'はつねみく','魔性の女':'ましょうのおんな','紫':'むらさき','大江戸':'おおえど','極楽浄土':'ごくらくじょうど','忍び':'しのび','東京':'とうきょう','志村けん':'しむらけん','絆ノ奇跡':'きずなのきせき','甲賀忍法帖':'こうがにんぽうちょう','陰陽座':'おんみょうざ','凛として咲く花の如く':'りんとしてさくはなのごとく','紅色':'べにいろ','迷える音色は恋の唄':'まよえるねいろはこいのうた','少年':'しょうねん','神のまにまに':'かみのまにまに','鏡音':'かがみね','踊っ':'おどっ','重音':'かさね','可不':'かふ','音街':'おとまち','紡唄':'つむぎうた','多様性':'たようせい','相対性理論':'そうたいせいりろん','桃源恋歌':'とうげんれんか','涙の':'なみだの','我愛你':'うぉーあいにー','街中華':'まちちゅうか','超愛':'ちょうあい','米津玄師':'よねづけんし','暁ノ糸':'あかつきのいと','花が落ちたので':'はながおちたので','結ンデ開イテ羅刹ト骸':'むすんでひらいてらせつとむくろ','大正浪漫':'たいしょうろまん','六兆年と一夜物語':'ろくちょうねんといちやものがたり','天国街道':'てんごくかいどう','添い寝':'そいね','上海姑娘':'しゃんはいくーにゃん','毛皮の':'けがわの','炒飯':'ちゃーはん','小籠包':'しょうろんぽう','包みましょう':'つつみましょう','中華で満腹':'ちゅうかでまんぷく','逢引':'あいびき','愛は':'あいは','浪漫革命':'ろまんかくめい','17才':'じゅうななさい','水曜日の':'すいようびの','四星球':'すーしんちゅう','九龍城にて待つ':'くーろんじょうにてまつ','生活':'せいかつ','上海':'しゃんはい','結月':'ゆづき','好吃':'はおちー','歌愛':'かあい','油性':'ゆせい','曼珠沙華':'まんじゅしゃげ','純真':'じゅんしん','泰葉':'やすは','茉莉花':'じゃすみん','河合その子':'かわいそのこ','間宮貴子':'まみやたかこ','山崎真由美':'やまざきまゆみ','雷切':'らいきり','列島恋物語':'れっとうこいものがたり','花と、雪と':'はなとゆきと','竜中将':'りゅうちゅうじょう','女王蜂':'じょおうばち','森山未來':'もりやまみらい','犬王':'いぬおう','鯨':'くじら','平家物語':'へいけものがたり','茜':'あかね','戦':'いくさ','李':'り','今':'いま','参':'さん'};
+const READK=Object.keys(READ).sort((a,b)=>b.length-a.length);
+const KO={'Yunomi':'유노미','AIris':'아이리스','友成空':'토모나리 소라','緑黄色社会':'료쿠오쇼쿠샤카이 녹황색사회','鈴木雅之':'스즈키 마사유키','ヨルシカ':'요루시카','和楽器バンド':'와가키밴드 화악기밴드 wagakki','初音ミク':'미쿠 hatsune miku','我愛你':'워아이니','上海':'상하이','小籠包':'샤오롱바오','炒飯':'볶음밥','九龍':'구룡 홍콩','千本桜':'천본앵','極楽浄土':'극락정토','平家物語':'헤이케 이야기','米津玄師':'요네즈켄시','水曜日のカンパネラ':'스이칸','東京スカパラ':'스카파라','女王蜂':'조오바치','YOASOBI':'요아소비','PUFFY':'퍼피','MONKEY MAJIK':'몽키매직','DECO*27':'데코','Ado':'아도','ano':'아노','Kanaria':'카나리아','Ayase':'아야세','kanone':'카노네','Aira Mitsuki':'아이라 미츠키','YUKI':'유키','てにをは':'테니오하','ハチ':'하치','Atena':'아테나','MoNo.':'모노','DATEKEN':'데이트켄','ぼっちぼろまる':'봇치보로마루','DYES IWASAKI':'다이스 이와사키','Xomu':'조무','茜':'아카네'};
+const TAGSYN={'얼후(二胡)':'이호 erhu 해금','징(銅鑼)':'동라 gong 꽹과리','구정(古箏)':'고쟁 guzheng 가야금','비파':'琵琶 biwa pipa','샤미센':'三味線 shamisen 샤미선','츠가루샤미센':'쓰가루 津軽 샤미센','고토':'箏 琴 koto 가야금 거문고','샤쿠하치':'尺八 퉁소 피리 shakuhachi','시노부에':'篠笛 피리 플루트 shinobue','와다이코':'타이코 和太鼓 북 taiko 드럼','호라가이':'소라고둥 法螺貝','화악기':'와악기 和楽器 일본악기 전통악기','시음(詩吟)':'시긴 詩吟','어쿠스틱기타':'기타 acoustic','EDM·전자음':'edm 일렉 전자 일렉트로닉 electro 테크노 클럽','보카로':'보컬로이드 vocaloid ボカロ','록':'락 rock 밴드','메탈':'metal','리듬게임':'리겜 리듬겜 maimai 마이마이 팝픈','애니·영화':'애니메이션 anime 드라마 ost 주제가','사운드트랙':'ost','빠름':'빠른 fast 신나는 업템포','느림':'느린 slow 잔잔','중간':'미디엄','애잔함':'슬픈 감성 애절','요염':'섹시','요괴·오컬트':'요괴 귀신 호러','축제':'마츠리 祭','중화요리·거리':'음식 중식 차이나타운 요리','중국어 가사':'중국어','시티팝':'citypop','SF':'sf 사이버 미래 cyber','팝':'pop','댄스':'dance 춤','힙합':'hiphop 랩','커버':'cover'};
+const toHira=s=>s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const compact=s=>toHira(String(s).normalize('NFKC').toLowerCase()).replace(/[\s・·、。,.!?！？☆★♪~〜\-–—_'"“”‘’「」『』()（）\[\]【】/\\*&+:;|]/g,'');
+const KANA={'あ':'아','い':'이','う':'우','え':'에','お':'오','か':'카','き':'키','く':'쿠','け':'케','こ':'코','が':'가','ぎ':'기','ぐ':'구','げ':'게','ご':'고','さ':'사','し':'시','す':'스','せ':'세','そ':'소','ざ':'자','じ':'지','ず':'즈','ぜ':'제','ぞ':'조','た':'타','ち':'치','つ':'츠','て':'테','と':'토','だ':'다','ぢ':'지','づ':'즈','で':'데','ど':'도','な':'나','に':'니','ぬ':'누','ね':'네','の':'노','は':'하','ひ':'히','ふ':'후','へ':'헤','ほ':'호','ば':'바','び':'비','ぶ':'부','べ':'베','ぼ':'보','ぱ':'파','ぴ':'피','ぷ':'푸','ぺ':'페','ぽ':'포','ま':'마','み':'미','む':'무','め':'메','も':'모','や':'야','ゆ':'유','よ':'요','ら':'라','り':'리','る':'루','れ':'레','ろ':'로','わ':'와','ゐ':'이','ゑ':'에','を':'오','ゔ':'부'};
+const SMALLV={'ゃ':2,'ゅ':17,'ょ':12,'ぁ':0,'ぃ':20,'ぅ':13,'ぇ':5,'ぉ':8,'ゎ':9};
+const dec=c=>{const x=c.charCodeAt(0)-0xAC00;return x<0||x>11171?null:[Math.floor(x/588),Math.floor(x%588/28),x%28]};
+const com=(l,v,t)=>String.fromCharCode(0xAC00+(l*21+v)*28+t);
+function kanaKo(src){
+  let s=toHira(src);READK.forEach(k=>{if(s.includes(k))s=s.split(k).join(READ[k])});
+  let out='';
+  for(const c of s){
+    const last=out.slice(-1),d=last&&dec(last);
+    if(c in SMALLV&&d){let v=SMALLV[c],l=d[0];
+      if(v===2||v===17||v===12){if(l===9||l===12||l===14)v=v===2?(l===9?2:0):v===17?(l===9?17:13):(l===9?12:8)}
+      else if(l===11&&d[1]===13)v=v===20?16:v===5?15:v===8?14:v;
+      else if(l===18)l=17;
+      out=out.slice(0,-1)+com(l,v,0);continue}
+    if(c==='ん'){if(d&&!d[2])out=out.slice(0,-1)+com(d[0],d[1],4);else out+='ㄴ';continue}
+    if(c==='っ'||c==='ー'||c==='ゝ'||c==='ゞ'||c==='々')continue;
+    if(c==='う'&&d&&!d[2]&&(d[1]===8||d[1]===12))continue;
+    out+=KANA[c]||c;
+  }
+  return out;
+}
+const LMAP={1:0,15:0,4:3,16:3,8:7,17:7,10:12,9:12,13:12,14:12},VMAP={1:5,18:13,19:20,3:7};
+function loose(s){let o='',pv=-1;for(const c of s){const d=dec(c);if(!d){o+=c;pv=-1;continue}let[l,v]=d;
+  l=LMAP[l]??l;v=VMAP[v]??v;if(l===12){v={2:0,17:13,12:8,7:5,6:4}[v]??v}
+  if(l===11&&(v===pv||(pv===8&&v===13)||(pv===5&&v===20)))continue;
+  o+=com(l,v,0);pv=v}return o}
+const hayCache=new Map();
+function hayOf(s){const k=(s.st||'')+s.t+'|'+s.a+'|'+s.g.join(',')+'|'+(s.bpm||'');if(hayCache.has(k))return hayCache.get(k);
+  const ta=s.t+' '+s.a;let extra=Object.keys(KO).filter(x=>ta.includes(x)).map(x=>KO[x]).concat(Object.keys(KA).filter(x=>s.a.includes(x)).map(x=>KA[x]),[(KR[s.t]||'').replace('|',' ')]).join(' ');
+  const tags=s.g.map(x=>x+' '+(TAGSYN[x]||'')).join(' ');
+  const plain=compact(ta+' '+tags+' '+extra+' '+(s.n||''));
+  const ko=kanaKo(compact(ta));
+  const h={plain,ko:loose(ko+' '+loose(compact(ta+tags+extra))) ,lp:loose(plain),core:compact(ta+extra)+loose(ko+compact(extra))};hayCache.set(k,h);return h}
+function termHit(s,h,w){const c=compact(w);if(!c)return 0;
+  if(/^\d{2,3}$/.test(c)&&s.bpm&&Math.abs(s.bpm-+c)<=5)return 2;
+  if(h.plain.includes(c))return h.core.includes(c)?4:h.core.includes(loose(c))?3:2;
+  const l=loose(kanaKo(c));if(l&&(h.ko.includes(l)||h.lp.includes(l)))return h.core.includes(l)?3:1;
+  return 0}
+function searchScore(s,terms,whole){const h=hayOf(s);
+  if(whole&&terms.length>1){const v=termHit(s,h,whole);if(v)return v*terms.length+1}
+  let tot=0;for(const w of terms){const v=termHit(s,h,w);if(!v)return 0;tot+=v}return tot}
+function partialScore(s,terms){const h=hayOf(s);return terms.reduce((t,w)=>t+(termHit(s,h,w)?1:0),0)}
+
+const JP={'얼후(二胡)':'二胡','징(銅鑼)':'銅鑼','구정(古箏)':'古箏','비파':'琵琶','샤미센':'三味線','츠가루샤미센':'津軽三味線','고토':'箏','샤쿠하치':'尺八','시노부에':'篠笛','와다이코':'和太鼓','호라가이':'法螺貝','화악기':'和楽器','시음(詩吟)':'詩吟','어쿠스틱기타':'アコースティック','팝':'ポップ','시티팝':'シティポップ','록':'ロック','메탈':'メタル','EDM·전자음':'EDM','댄스':'ダンス','보카로':'ボカロ','힙합':'ヒップホップ','J-POP':'J-POP','리듬게임':'音ゲー','커버':'カバー','사운드트랙':'サントラ','중국어 가사':'中国語 歌詞','중화요리·거리':'中華','SF':'SF','요괴·오컬트':'妖怪','축제':'祭り','요염':'妖艶','애잔함':'切ない','애니·영화':'アニソン','빠름':'アップテンポ','중간':'','느림':'バラード'};
+
+// 색인함(Claude 버전)에서 옮겨 온 내용: 숨긴 곡, 직접 추가한 곡, 즐겨찾기
+const HIDDEN=new Set(["木蘭の涙","虹色の花","Umbrella","海蛍","全部壊しちゃえ！","私の恋はヘルファイア","千本桜","マリーゴールド 비파 커버","六兆年と一夜物語","天樂"]);
+for(let i=SONGS.length-1;i>=0;i--)if(HIDDEN.has(SONGS[i].t))SONGS.splice(i,1);
+SONGS.push({t:'大江戸ジュリアナイト',a:'初音ミク、KAITO',g:['보카로','EDM·전자음','댄스','축제'],bpm:144,n:'에도 시대 분위기에 줄리아나 디스코를 섞은 보컬로이드 댄스곡.'},
+{st:'cn',t:'許婚っきゅん',a:'ano',g:['J-POP','팝','애니·영화'],bpm:147,n:'2024년 애니 『らんま1/2』 오프닝곡. 발랄한 분위기.'});
+const SEED_FAVS=['大江戸ジュリアナイト|初音ミク、KAITO','バンブーディスコ|Yunomi feat.TORIENA'];
+
+// ===== 앱 =====
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const key=s=>s.t+'|'+s.a;
+const LS='waIndexGH';
+const load=(k,d)=>{try{const v=localStorage.getItem(LS+k);return v?JSON.parse(v):d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(LS+k,JSON.stringify(v))}catch(e){}};
+let mine=load('mine',[]),edits=load('edits',{}),favs=new Set(load('favs',SEED_FAVS)),extra=[];
+const sel=new Set();let view='wa',bMin=60,bMax=240,bNo=true,sortBy='def',menuK=null,curK=null,playing=false;
+const ALLOWED=Object.values(GROUPS).flat();
+const ytId=u=>{u=String(u||'').trim();if(/^[\w-]{11}$/.test(u))return u;const m=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:''};
+const applyEdit=s=>{const k=key(s),e=edits[k];if(!e)return{...s,_k:k};if(e.hidden)return null;return{...s,...e,_k:k,edited:1}};
+const everything=()=>SONGS.concat(extra).map(applyEdit).filter(Boolean).map(norm).concat(mine.map(m=>norm({...m,mine:1,_k:key(m)})));
+const inView=s=>view==='fav'?favs.has(s._k):(s.st||'wa')===view;
+const find=k=>everything().find(s=>s._k===k);
+
+// 표지: 유튜브 썸네일 또는 곡 정보로 만든 그림
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h%360};
+function cover(s,big){const id=ytId(s.yt);if(id)return `https://i.ytimg.com/vi/${id}/${big?'hqdefault':'mqdefault'}.jpg`;
+  const g=s.g||[],h1=g.includes('EDM·전자음')?268:g.includes('록')?24:g.includes('보카로')?170:(s.st==='cn'?355:hue(s.t)),h2=(h1+40+hue(s.a)%60)%360;
+  const ch=[...s.t][0]||'♪',cn=s.st==='cn';
+  const pat=cn?'<path d="M0 70h100M0 40h100M30 0v100M70 0v100" stroke="#fff" stroke-opacity=".12" stroke-width="3"/>':'<path d="M-10 80q15-14 30 0t30 0t30 0t30 0M-10 60q15-14 30 0t30 0t30 0t30 0" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3"/>';
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h1},75%,55%)"/><stop offset="1" stop-color="hsl(${h2},70%,38%)"/></linearGradient></defs><rect width="100" height="100" fill="url(#g)"/>${pat}<text x="50" y="62" font-size="38" text-anchor="middle" fill="#fff" fill-opacity=".9" font-family="Noto Sans JP,sans-serif" font-weight="900">${esc(ch)}</text></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
+const ytLink=s=>{const id=ytId(s.yt);return id?'https://www.youtube.com/watch?v='+id:'https://www.youtube.com/results?search_query='+encodeURIComponent((s.t.replace(/ (사운드트랙|비파 커버|극중가)$/,'')+' '+s.a.replace(/\(.*?\)|（.*?）/g,'')).trim())};
+
+// 목록 계산
+function results(){const raw=$('q').value.trim(),terms=raw?raw.split(/[\s,，、]+/).filter(Boolean):[];
+  let res=everything().filter(inView).filter(s=>![...sel].some(t=>!s.g.includes(t))).filter(s=>s.bpm?(s.bpm>=bMin&&s.bpm<=bMax):bNo);
+  if(terms.length){let sc=res.map(s=>({s,v:searchScore(s,terms,raw)})).filter(r=>r.v>0);sc.sort((a,b)=>b.v-a.v);res=sc.map(r=>r.s)}
+  if(sortBy==='bpmd')res.sort((a,b)=>(b.bpm||0)-(a.bpm||0));else if(sortBy==='bpma')res.sort((a,b)=>(a.bpm||999)-(b.bpm||999));
+  else if(sortBy==='name')res.sort((a,b)=>a.t.localeCompare(b.t,'ja'));else if(sortBy==='new')res.sort((a,b)=>(b.ts||0)-(a.ts||0));
+  return res}
+function counts(){const c={};everything().filter(inView).forEach(s=>s.g.forEach(x=>c[x]=(c[x]||0)+1));return c}
+
+// 그리기
+const TCOL=['#e0453a','#7b2ff7','#1aa38c','#d9822b','#2f6fe0','#c2185b'];
+function drawTiles(){const c=counts(),pool=Object.keys(c).filter(x=>!GROUPS['템포'].includes(x)).sort((a,b)=>c[b]-c[a]);
+  const inst=pool.filter(x=>INST.includes(x)).slice(0,3),oth=pool.filter(x=>!INST.includes(x)).slice(0,4);
+  const T=[{t:'악기 둘러보기',s:inst.join(' · ')||'악기',open:1}].concat(oth.map(x=>({t:x,s:c[x]+'곡',tag:x}))).concat([{t:'빠름 150+',s:'BPM 150 이상',fast:1}]);
+  $('tiles').innerHTML=T.map((x,i)=>`<button type="button" class="tile" style="background:${TCOL[i%6]}" ${x.open?'data-open="1"':x.fast?`data-fast="1" aria-pressed="${bMin>=150}"`:`data-t="${esc(x.tag)}" aria-pressed="${sel.has(x.tag)}"`}>${esc(x.t)}<small>${esc(x.s)}</small></button>`).join('')}
+function drawPills(){const p=[...sel].map(x=>`<button type="button" class="pill" data-t="${esc(x)}">${esc(x)} ✕</button>`);
+  if(bMin>60||bMax<240)p.push(`<button type="button" class="pill" data-bpmclr="1">BPM ${bMin}–${bMax} ✕</button>`);
+  $('pills').innerHTML=p.length?p.join('')+'<button type="button" class="linkbtn" data-clr="1">모두 지우기</button>':'';
+  const n=sel.size+((bMin>60||bMax<240)?1:0);$('fCount').hidden=!n;$('fCount').textContent=n}
+function drawList(){const res=results();
+  $('count').innerHTML=`<b>${res.length}곡</b> · ${view==='cn'?'차이나풍':view==='fav'?'즐겨찾기':'와풍'}`;
+  $('list').innerHTML=res.length?res.map(s=>{const tg=s.g.filter(x=>!GROUPS['템포'].includes(x)).slice(0,3);const kr=(KR[s.t]||'').split('|')[0];
+    return `<div class="row${s._k===curK?' on':''}" role="listitem" tabindex="0" data-k="${esc(s._k)}"><img class="cov" src="${cover(s)}" alt="" loading="lazy"><div class="tt"><b>${esc(s.t)}${s.bot?'<span class="badge">자동 발견</span>':s.mine?'<span class="badge">직접 추가</span>':''}</b><span>${esc(kr||s.a)}</span></div><div class="ar">${esc(s.a)}</div><div class="tg wide">${tg.map(x=>`<span class="${INST.includes(x)?'i':''}">${esc(x)}</span>`).join('')}</div><div class="bpm">${s.bpm||'–'}</div><div class="acts"><button type="button" class="fav" data-fav="${esc(s._k)}" aria-pressed="${favs.has(s._k)}" aria-label="즐겨찾기">${favs.has(s._k)?'★':'☆'}</button><button type="button" data-menu="${esc(s._k)}" aria-label="수정·삭제">⋯</button></div></div>`}).join('')
+    :`<div class="empty">${view==='fav'&&!favs.size?'아직 즐겨찾기한 곡이 없어요. 곡 옆의 ☆을 눌러 보세요.':'조건에 맞는 곡이 없어요. 필터를 하나 빼거나 아래에서 새 곡을 찾아보세요.'}</div>`;
+  drawDisc()}
+function drawDisc(){const raw=$('q').value.trim(),box=$('disc');if(!sel.size&&!raw){box.hidden=true;return}box.hidden=false;
+  const kw=([...sel].map(x=>JP[x]??x).filter(Boolean).join(' ')+' '+raw+' '+(view==='cn'?'中華風':'和風')).trim();
+  const g='https://www.google.com/search?q='+encodeURIComponent(kw+' 曲 おすすめ');
+  box.innerHTML=`<div><b>이 조건으로 새 곡 찾기</b><span>${esc(kw)}</span></div><div class="lk"><a href="${g}" target="_blank" rel="noopener">구글</a><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(kw)}" target="_blank" rel="noopener">유튜브</a><a href="https://open.spotify.com/search/${encodeURIComponent(kw)}" target="_blank" rel="noopener">스포티파이</a></div>`}
+function drawDetail(){const box=$('detail'),s=curK&&find(curK);
+  if(!s){box.innerHTML=`<p class="hint" style="margin-top:40px;text-align:center">곡을 누르면 여기에 정보가 나오고<br>바로 들을 수 있어요.</p>`;box.hidden=window.innerWidth<=1100;return}
+  box.hidden=false;const id=ytId(s.yt),kr=(KR[s.t]||'').split('|')[0];
+  const sims=everything().filter(x=>x._k!==s._k&&(x.st||'wa')===(s.st||'wa')).map(x=>({x,v:sim(s,x).v})).filter(r=>r.v>0).sort((a,b)=>b.v-a.v).slice(0,5);
+  box.innerHTML=`<button type="button" class="dclose" data-dclose="1" aria-label="닫기">✕</button>
+<div class="art">${id&&playing?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(s.t)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`:`<img src="${cover(s,1)}" alt="">${id?`<button type="button" class="bigplay" data-play="1" aria-label="여기서 재생"></button>`:''}`}</div>
+<h2>${esc(s.t)}</h2><div class="dk">${esc(kr?kr+' · ':'')}${esc(s.a)}</div>
+${id?(playing?'':`<button type="button" class="big" data-play="1">▶ 여기서 재생</button>`):`<a class="big" href="${ytLink(s)}" target="_blank" rel="noopener">▶ 유튜브에서 찾아 듣기</a>
+<div><p class="hint" style="margin:0 0 6px">들을 영상을 찾았으면 주소를 붙여 넣어 두세요. 다음부터 여기서 바로 재생되고 표지도 바뀌어요.</p><div class="ytset"><input id="ytIn" placeholder="유튜브 주소 붙여넣기" aria-label="유튜브 주소"><button type="button" data-ytsave="1">저장</button></div></div>`}
+${id?`<a class="src" href="${ytLink(s)}" target="_blank" rel="noopener">유튜브에서 열기 ↗</a>`:''}
+<div class="meta"><div>BPM<b>${s.bpm||'–'}</b></div><div>템포<b>${s.bpm?(s.half?'두 가지로 표기':tempoOf(s.bpm)):'–'}</b></div></div>
+<p class="desc">${esc(s.n||'설명이 아직 없어요.')}</p>
+<div class="dtags">${s.g.map(x=>`<button type="button" class="tag${INST.includes(x)?' i':''}" data-t="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+${sims.length?`<h3 class="simh">비슷한 곡</h3><div>${sims.map(r=>`<button type="button" class="simrow" data-k="${esc(r.x._k)}"><img class="cov" src="${cover(r.x)}" alt=""><span>${esc(r.x.t)}<small>${esc(r.x.a)}${r.x.bpm?' · '+r.x.bpm:''}</small></span></button>`).join('')}</div>`:''}
+${s.src?`<a class="src" href="${esc(s.src)}" target="_blank" rel="noopener">정보 출처 ↗</a>`:''}`}
+function drawNav(){const E=everything();$('cWa').textContent=E.filter(s=>(s.st||'wa')==='wa').length;$('cCn').textContent=E.filter(s=>s.st==='cn').length;$('cFav').textContent=favs.size||'';
+  document.querySelectorAll('[data-v]').forEach(a=>{if(a.dataset.v===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const n=Object.values(edits).filter(e=>e&&e.hidden).length;$('unhideBtn').hidden=!n;$('unhideTxt').textContent=`숨긴 곡 ${n}개 되돌리기`;
+  $('title').textContent=view==='fav'?'즐겨찾기':'둘러보기';$('tiles').hidden=view==='fav'}
+function draw(){drawNav();drawTiles();drawPills();drawList();drawDetail()}
+
+// 화면 전환
+function setView(){view=location.hash==='#china'?'cn':location.hash==='#favs'?'fav':'wa';document.body.classList.toggle('cn',view==='cn');sel.clear();draw()}
+addEventListener('hashchange',setView);
+
+// 필터 창
+function drawFilter(){const c=counts(),G={...GROUPS};delete G['템포'];
+  $('fBody').innerHTML=Object.entries(G).filter(([k,a])=>a.some(x=>c[x])).map(([k,a])=>`<div class="fsec"><h4>${esc(k)}</h4>${a.filter(x=>c[x]).sort((x,y)=>c[y]-c[x]).map(x=>`<button type="button" class="chip" data-ft="${esc(x)}" aria-pressed="${sel.has(x)}">${esc(x)}<small>${c[x]}</small></button>`).join('')}</div>`).join('');
+  $('bMin').value=bMin;$('bMax').value=bMax;$('bNo').checked=bNo;fLabel()}
+function fLabel(){const a=+$('bMin').value,b=+$('bMax').value;$('bpmLbl').textContent=`BPM ${Math.min(a,b)} – ${Math.max(a,b)}`;
+  const save=[bMin,bMax,bNo];bMin=Math.min(a,b);bMax=Math.max(a,b);bNo=$('bNo').checked;$('fApply').textContent=`${results().length}곡 보기`;[bMin,bMax,bNo]=save}
+$('filterBtn').onclick=()=>{drawFilter();$('fdlg').showModal()};
+$('fBody').addEventListener('click',e=>{const b=e.target.closest('[data-ft]');if(!b)return;const t=b.dataset.ft;sel.has(t)?sel.delete(t):sel.add(t);b.setAttribute('aria-pressed',sel.has(t));fLabel()});
+['bMin','bMax','bNo'].forEach(i=>$(i).addEventListener('input',fLabel));
+$('fReset').onclick=()=>{sel.clear();$('bMin').value=60;$('bMax').value=240;$('bNo').checked=true;drawFilter()};
+$('fApply').onclick=()=>{const a=+$('bMin').value,b=+$('bMax').value;bMin=Math.min(a,b);bMax=Math.max(a,b);bNo=$('bNo').checked;$('fdlg').close();draw()};
+$('fdlg').addEventListener('close',()=>draw());
+
+// 클릭
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+  if(!t.closest('#menu'))$('menu').hidden=true;
+  const fv=t.closest('[data-fav]');if(fv){const k=fv.dataset.fav;favs.has(k)?favs.delete(k):favs.add(k);store('favs',[...favs]);draw();return}
+  const mb=t.closest('[data-menu]');if(mb){const r=mb.getBoundingClientRect();openMenu(mb.dataset.menu,r.right-160,r.bottom+4);return}
+  const ac=t.closest('[data-act]');if(ac){$('menu').hidden=true;ac.dataset.act==='edit'?openEdit(menuK):delSong(menuK);return}
+  const tg=t.closest('[data-t]');if(tg&&!t.closest('#fdlg')){const x=tg.dataset.t;sel.has(x)?sel.delete(x):sel.add(x);if(window.innerWidth<=1100&&tg.closest('#detail'))curK=null;draw();return}
+  if(t.closest('[data-open]')){drawFilter();$('fdlg').showModal();return}
+  if(t.closest('[data-fast]')){if(bMin>=150){bMin=60;bMax=240}else{bMin=150;bMax=240;bNo=false}draw();return}
+  if(t.closest('[data-bpmclr]')){bMin=60;bMax=240;bNo=true;draw();return}
+  if(t.closest('[data-clr]')){sel.clear();bMin=60;bMax=240;bNo=true;draw();return}
+  if(t.closest('[data-play]')){playing=true;drawDetail();return}
+  if(t.closest('[data-dclose]')){curK=null;playing=false;draw();return}
+  if(t.closest('[data-ytsave]')){const id=ytId($('ytIn').value);if(!id){toast('유튜브 주소를 알아보지 못했어요.');return}setField(curK,{yt:id});playing=true;draw();toast('저장했어요. 이제 여기서 바로 재생돼요.');return}
+  const row=t.closest('[data-k]');if(row&&!t.closest('button:not(.simrow),a,input')){if(curK!==row.dataset.k){curK=row.dataset.k;playing=false}draw();if(window.innerWidth<=1100)$('detail').scrollTop=0;return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('menu').hidden=true;if(curK&&window.innerWidth<=1100){curK=null;playing=false;draw()}}
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('row')){e.preventDefault();curK=e.target.dataset.k;playing=false;draw()}});
+document.addEventListener('contextmenu',e=>{const r=e.target.closest?.('.row');if(!r)return;e.preventDefault();openMenu(r.dataset.k,e.clientX,e.clientY)});
+$('q').addEventListener('input',()=>{drawList()});
+$('sort').onchange=e=>{sortBy=e.target.value;drawList()};
+
+// 수정·삭제·추가
+function openMenu(k,x,y){menuK=k;const m=$('menu');m.hidden=false;m.style.left=Math.max(6,Math.min(x,innerWidth-170))+'px';m.style.top=Math.max(6,Math.min(y,innerHeight-110))+'px'}
+function setField(k,o){const m=mine.find(x=>key(x)===k);if(m){Object.assign(m,o);store('mine',mine)}else{edits[k]={...(edits[k]||{}),...o};store('edits',edits)}}
+let undoFn=null,tT=0;
+function toast(msg,undo){undoFn=undo||null;$('toastMsg').textContent=msg;$('toastUndo').hidden=!undo;$('toast').hidden=false;clearTimeout(tT);tT=setTimeout(()=>$('toast').hidden=true,8000)}
+$('toastUndo').onclick=()=>{$('toast').hidden=true;undoFn&&undoFn();undoFn=null};
+function delSong(k){const s=find(k);if(!s)return;if(curK===k)curK=null;
+  if(s.mine){const i=mine.findIndex(x=>key(x)===k),c=mine[i];mine.splice(i,1);store('mine',mine);draw();toast(`「${s.t}」을(를) 삭제했어요.`,()=>{mine.splice(i,0,c);store('mine',mine);draw()});return}
+  const prev=edits[k];edits[k]={hidden:1};store('edits',edits);draw();toast(`「${s.t}」을(를) 숨겼어요.`,()=>{prev?edits[k]=prev:delete edits[k];store('edits',edits);draw()})}
+let editK=null;
+function openEdit(k){const s=k&&find(k);editK=k||null;$('eT').textContent=s?'정보 수정':'곡 추가';
+  $('eTi').value=s?.t||'';$('eA').value=s?.a||'';$('eS').value=s?.st||(view==='cn'?'cn':'wa');$('eG').value=s?(s.g.filter(x=>!(s.bpm&&GROUPS['템포'].includes(x)))).join(', '):'';
+  $('eB').value=s?.bpm||'';$('eY').value=s?.yt?'https://youtu.be/'+ytId(s.yt):'';$('eN').value=s?.n||'';$('eReset').hidden=!(s&&edits[k]);$('edlg').showModal()}
+$('eCancel').onclick=()=>$('edlg').close();
+$('eReset').onclick=()=>{delete edits[editK];store('edits',edits);$('edlg').close();draw()};
+$('eForm').addEventListener('submit',e=>{e.preventDefault();const t=$('eTi').value.trim(),a=$('eA').value.trim();if(!t||!a)return;
+  const b=parseInt($('eB').value,10),o={t,a,st:$('eS').value,g:[...new Set($('eG').value.split(/[,，、]/).map(x=>x.trim()).filter(Boolean))],n:$('eN').value.trim(),yt:ytId($('eY').value)||undefined,bpm:b>30&&b<400?b:undefined};
+  const s=editK&&find(editK);
+  if(!s){o.ts=Date.now();mine.push(o);store('mine',mine);curK=key(o)}
+  else if(s.mine){const m=mine.find(x=>key(x)===editK);Object.assign(m,o);store('mine',mine);if(favs.has(editK)){favs.delete(editK);favs.add(key(o));store('favs',[...favs])}curK=key(o)}
+  else{o.half=o.bpm===s.bpm?s.half:0;edits[editK]=o;store('edits',edits)}
+  hayCache.clear();$('edlg').close();draw()});
+$('addBtn').onclick=()=>openEdit(null);
+$('unhideBtn').onclick=()=>{for(const k in edits)if(edits[k]?.hidden)delete edits[k];store('edits',edits);draw()};
+
+// 백업
+$('backupBtn').onclick=()=>$('bdlg').showModal();$('bClose').onclick=()=>$('bdlg').close();
+$('bExport').onclick=()=>{const blob=new Blob([JSON.stringify({v:1,mine,edits,favs:[...favs]},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='wa-index-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('bImport').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(Array.isArray(d.mine))mine=d.mine;if(d.edits&&typeof d.edits==='object')edits=d.edits;if(Array.isArray(d.favs))favs=new Set(d.favs.map(String));
+  store('mine',mine);store('edits',edits);store('favs',[...favs]);hayCache.clear();$('bdlg').close();draw();toast('백업을 불러왔어요.')}catch(err){toast('백업 파일을 읽지 못했어요.')}e.target.value=''};
+
+// 자동 업데이트로 추가된 곡 (같은 폴더의 songs.json)
+fetch('songs.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(d=>{if(!Array.isArray(d))return;
+  extra=d.filter(x=>x&&x.t&&x.a).map(x=>({t:String(x.t),a:String(x.a),g:Array.isArray(x.g)?x.g.map(String):[],n:String(x.n||''),bpm:Number(x.bpm)||undefined,st:x.st==='cn'?'cn':'wa',src:/^https:\/\//.test(x.src||'')?x.src:undefined,yt:ytId(x.yt)||undefined,ts:Date.parse(x.found||'')||0,bot:true}));
+  const have=new Set(SONGS.map(s=>s.t));extra=extra.filter(x=>!have.has(x.t));
+  if(extra.length){$('autoNote').textContent=`자동 검색으로 추가된 곡 ${extra.length}곡`;hayCache.clear();draw()}}).catch(()=>{});
+
+addEventListener('resize',()=>drawDetail());
+setView();
+
+}
+</script>
+</body>
+</html>
