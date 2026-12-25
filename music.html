@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>와풍·차이나풍 음악 색인함</title>
-<meta name="description" content="일본풍(와풍)·중국풍(차이나풍) J-POP을 악기·장르·BPM으로 찾고 유튜브로 바로 듣는 음악 색인">
+<title>음악 레퍼런스 색인함</title>
+<meta name="description" content="와풍·차이나풍 J-POP과 라틴팝을 악기·장르·BPM으로 찾고, 작업 레퍼런스로 모아 두는 음악 색인">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0f1324;--side:#0a0d1a;--card:#151a30;--hi:#1c2340;--line:#232a4a;--ink:#eef0f8;--mut:#8f98c0;--acc:#ff5a3c;--gold:#ffc93c;--chip:#232b4d}
+body.lat{--acc:#ff9f1c;--bg:#14120d;--side:#0d0b07;--card:#1e1a12;--hi:#2a2418;--line:#3a3222;--chip:#3a3222;--mut:#c9b48f}
 body.cn{--acc:#e8402f;--bg:#1a0f12;--side:#120a0c;--card:#22141a;--hi:#2e1a22;--line:#3a2229;--chip:#3a2229;--mut:#c49aa2}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -58,7 +59,7 @@ h1{font-size:32px;margin:14px 0 2px;letter-spacing:-.5px;line-height:1.1}
 .cov{width:48px;height:48px;border-radius:8px;object-fit:cover;display:block;background:#2b3460}
 .tt b{display:block;font-size:15px;color:#fff;font-family:"Noto Sans JP","Noto Sans KR",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tt span{font-size:12px;color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ar{color:#c3c9e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt .ma{font-style:normal;display:none}.ar{color:#c3c9e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tg{display:flex;flex-wrap:wrap;gap:4px}
 .tg span,.tag{font-size:11px;padding:3px 8px;border-radius:10px;background:var(--chip);color:#c3c9e6;border:none}
 .tg span.i,.tag.i{background:#3a2a5e;color:#e7d9ff}
@@ -122,6 +123,29 @@ body.docked .main{padding-bottom:110px}body.docked .detail{padding-bottom:100px}
 .frc:hover{border-color:var(--acc)}.frc img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:4px}
 .frc b{font-size:14px;font-family:"Noto Sans JP","Noto Sans KR",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.frc small{color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.frc em{font-style:normal;font-size:11px;color:#ffb4a2}
 @media (max-width:760px){.frl{grid-template-columns:1fr 1fr}}
+.vref .app{grid-template-columns:232px minmax(0,1fr) 0}.vref .detail{display:none}.vref.dsel .app{grid-template-columns:232px minmax(0,1fr) 360px}.vref.dsel .detail{display:flex}
+.gl{font-size:12px;color:var(--mut);margin:14px 12px 4px}
+#board .bhd{display:flex;align-items:flex-end;gap:12px;margin:6px 0 14px;flex-wrap:wrap}#board h1{margin:0}
+.btabs{display:none;gap:4px;background:var(--hi);border-radius:12px;padding:4px;margin-bottom:12px}.btabs button{flex:1;border:none;background:none;border-radius:9px;padding:9px;font-size:14px;color:var(--mut)}.btabs button[aria-pressed=true]{background:var(--acc);color:#fff;font-weight:800}
+.bcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.bcol{border-radius:16px;padding:14px;background:linear-gradient(180deg,color-mix(in srgb,var(--a) 14%,var(--card)),var(--card) 45%);border:1px solid var(--line)}
+.bch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.bch h2{margin:0;font-size:18px}.bn{font-size:12px;color:var(--mut)}.pa.sm{min-height:32px;font-size:12px;padding:0 10px}
+.bfl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.bfl button{font-size:12px;padding:5px 10px;border-radius:12px;background:var(--chip);color:#c3c9e6;border:none;min-height:30px}.bfl button[aria-pressed=true]{background:#fff;color:#141a33;font-weight:700}
+.bgrid{display:grid;gap:10px}.bempty{margin:6px 2px}
+.bc{background:var(--hi);border-radius:12px;border:1px solid var(--line);padding:8px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 10px}
+.bth{position:relative;grid-row:1}.bth img{width:96px;height:54px;object-fit:cover;display:block;border-radius:8px}
+.bcb{grid-column:2;align-self:center;min-width:0}.bcb small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bc .pts{grid-column:1/-1}
+.bpl{position:absolute;left:4px;bottom:4px;width:24px;height:24px;border-radius:12px;font-size:10px;border:none;background:#fff;color:#141a33;font-size:12px}
+.brm{position:absolute;right:-4px;top:-4px;width:22px;height:22px;border-radius:11px;font-size:10px;border:none;background:rgba(0,0,0,.55);color:#fff;font-size:12px}
+.bcb{min-width:0}.bcb b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:"Noto Sans JP","Noto Sans KR",sans-serif}.bcb small{font-size:11px;color:var(--mut)}
+.pts{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.pt{display:flex;align-items:center;gap:6px;text-align:left;font-size:12px;background:var(--bg);border:none;border-left:3px solid var(--a);border-radius:6px;padding:5px 6px;color:var(--ink)}.pt em{font-style:normal;color:var(--a);font-weight:700;flex:none}.pt:hover{background:var(--card)}
+.px{margin-left:auto;opacity:.45;padding:0 4px}.px:hover{opacity:1}
+.padd{align-self:flex-start;border:1px dashed var(--line);background:none;border-radius:6px;font-size:12px;padding:4px 8px;color:var(--mut)}
+.rdb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rdb button{border-radius:12px;padding:10px;background:var(--hi);border:2px solid transparent;text-align:left;font-weight:700}.rdb small{display:block;font-weight:400;font-size:11px;color:var(--mut)}.rdb button[aria-pressed=true]{border-color:var(--acc)}
+#rdAsp .chip[aria-pressed=true]{background:var(--acc);color:#fff}
+@media (max-width:1300px){.bcols{grid-template-columns:1fr}.btabs{display:flex}.bcol{display:none}.bcol.on{display:block}}
+@media (max-width:760px){.seg a{padding:8px 4px;font-size:13px}.bth{width:92px}}
 .hint{color:var(--mut);font-size:13px}
 /* 시트/대화창 */
 dialog{border:none;border-radius:18px;padding:0;background:var(--card);color:var(--ink);width:min(560px,94vw);max-height:88vh}
@@ -151,7 +175,7 @@ dialog::backdrop{background:rgba(5,7,15,.6)}
   .seg{display:flex;background:var(--hi);border-radius:12px;padding:4px}.seg a{flex:1;text-align:center;padding:8px;border-radius:9px;color:#aab2d6;text-decoration:none;font-size:14px}.seg a[aria-current=page]{background:var(--acc);color:#fff;font-weight:800}
   .top{top:0;flex-wrap:wrap}.search{flex-basis:100%;height:44px}.pbtn{height:40px;flex:1;justify-content:center}
   h1{font-size:24px}.tiles{grid-template-columns:1fr 1fr}.tile{height:64px;font-size:15px}
-  .thead{display:none}.row{grid-template-columns:52px minmax(0,1fr) auto;gap:10px}.row .ar,.row .tg.wide{display:none}
+  .thead{display:none}.row{grid-template-columns:52px minmax(0,1fr) auto;gap:10px}.row .ar,.row .tg.wide{display:none}.tt .ma{display:inline;opacity:.75}
   .row .bpm{grid-column:3;grid-row:1;font-size:13px}.row .acts{grid-column:3;grid-row:2;margin-top:-10px}.row .tt{grid-row:1/3}.row .cov{grid-row:1/3}
   .detail{left:0;top:auto;width:auto;max-height:88vh;border-radius:20px 20px 0 0;border-left:none}
   dialog{width:100vw;max-height:92vh;margin:auto 0 0;border-radius:20px 20px 0 0}}
@@ -160,10 +184,13 @@ dialog::backdrop{background:rgba(5,7,15,.6)}
 <body>
 <div class="app">
   <aside class="side" aria-label="메뉴">
-    <div class="logo">와풍 <span>색인함</span></div>
+    <div class="logo">레퍼런스 <span>색인함</span></div>
     <a class="nav" href="#wa" data-v="wa"><span class="ic">🌸</span>와풍 (일본)<span class="ct" id="cWa"></span></a>
     <a class="nav" href="#china" data-v="cn"><span class="ic">🏮</span>차이나풍<span class="ct" id="cCn"></span></a>
+    <a class="nav" href="#latin" data-v="lat"><span class="ic">💃</span>라틴팝<span class="ct" id="cLat"></span></a>
     <a class="nav" href="#favs" data-v="fav"><span class="ic">★</span>즐겨찾기<span class="ct" id="cFav"></span></a>
+    <p class="gl">작업 레퍼런스</p>
+    <a class="nav" href="#refs" data-v="ref"><span class="ic">🎛</span>레퍼런스 보드<span class="ct" id="cRef"></span></a>
     <div class="sep"></div>
     <button class="nav" type="button" id="addBtn"><span class="ic">＋</span>곡 추가</button>
     <button class="nav" type="button" id="unhideBtn" hidden><span class="ic">↺</span><span id="unhideTxt">숨긴 곡</span></button>
@@ -174,8 +201,8 @@ dialog::backdrop{background:rgba(5,7,15,.6)}
   </aside>
 
   <main class="main" id="main">
-    <div class="mtop"><div class="logo">와풍 <span>색인함</span></div>
-      <nav class="seg" aria-label="화면"><a href="#wa" data-v="wa">와풍</a><a href="#china" data-v="cn">차이나풍</a><a href="#favs" data-v="fav">즐겨찾기</a></nav></div>
+    <div class="mtop"><div class="logo">레퍼런스 <span>색인함</span></div>
+      <nav class="seg" aria-label="화면"><a href="#wa" data-v="wa">와풍</a><a href="#china" data-v="cn">차이나풍</a><a href="#latin" data-v="lat">라틴팝</a><a href="#favs" data-v="fav">★</a><a href="#refs" data-v="ref">🎛</a></nav></div>
     <div class="top">
       <input class="search" id="q" type="search" placeholder="곡명 · 가수 · 한국어 제목 · 악기로 검색" aria-label="검색" autocomplete="off">
       <button class="pbtn" type="button" id="filterBtn">필터 <span class="c" id="fCount" hidden></span></button>
@@ -183,6 +210,7 @@ dialog::backdrop{background:rgba(5,7,15,.6)}
         <option value="def">기본 순서</option><option value="bpmd">BPM 빠른 순</option><option value="bpma">BPM 느린 순</option><option value="name">이름 순</option><option value="new">최근 추가 순</option>
       </select>
     </div>
+    <div id="browse">
     <h1 id="title">둘러보기</h1>
     <div class="sub" id="subt">타일을 누르면 바로 걸러져요 · 자세한 조건은 ‘필터’에서</div>
     <div class="tiles" id="tiles"></div>
@@ -192,6 +220,8 @@ dialog::backdrop{background:rgba(5,7,15,.6)}
     <div id="list" role="list"></div>
     <section class="frec" id="frec" hidden aria-labelledby="frecT"></section>
     <div class="disc" id="disc" hidden></div>
+    </div>
+    <div id="board" hidden></div>
   </main>
 
   <aside class="detail" id="detail" aria-label="곡 정보"></aside>
@@ -202,6 +232,7 @@ dialog::backdrop{background:rgba(5,7,15,.6)}
   <button type="button" data-act="play" role="menuitem">▶ 바로 재생</button>
   <button type="button" data-act="radio" role="menuitem">📻 이 곡으로 라디오</button>
   <button type="button" data-act="pv" role="menuitem">🎧 30초 미리듣기</button>
+  <button type="button" data-act="ref" role="menuitem">🎛 레퍼런스에 담기</button>
   <button type="button" data-act="edit" role="menuitem">✎ 정보 수정</button>
   <button type="button" data-act="del" role="menuitem">🗑 삭제</button>
 </div>
@@ -220,7 +251,7 @@ dialog::backdrop{background:rgba(5,7,15,.6)}
   <label>곡명<input id="eTi" required autocomplete="off" placeholder="곡명을 입력하면 후보가 떠요"></label>
   <div class="ac" id="ac" hidden></div><p class="hint" id="acNote" style="margin:-4px 0 0"></p>
   <label>가수<input id="eA" required></label>
-  <label>화면<select id="eS"><option value="wa">와풍</option><option value="cn">차이나풍</option></select></label>
+  <label>화면<select id="eS"><option value="wa">와풍</option><option value="cn">차이나풍</option><option value="lat">라틴팝</option></select></label>
   <label>태그 (쉼표로 구분)<input id="eG" placeholder="예: 샤미센, EDM·전자음"></label>
   <label>BPM<input id="eB" inputmode="numeric"></label>
   <label>유튜브 주소<input id="eY" placeholder="https://www.youtube.com/watch?v=..."></label>
@@ -228,6 +259,14 @@ dialog::backdrop{background:rgba(5,7,15,.6)}
   <div class="row2"><button type="button" class="ghost" id="eReset">원래대로</button><button type="button" class="ghost" id="eCancel">취소</button><button type="submit" class="apply" style="padding:0 22px">저장</button></div>
 </form></dialog>
 
+<dialog id="rdlg" aria-labelledby="rdH"><div class="dw">
+  <div class="dh"><h3 id="rdH">레퍼런스에 담기</h3></div><p class="hint" id="rdSong" style="margin:-6px 0 0"></p>
+  <div class="rdb"><button type="button" data-rdb="wa">🌸 와풍<small>악기·음계·리듬</small></button><button type="button" data-rdb="edm">⚡ EDM<small>드롭·신스·베이스</small></button><button type="button" data-rdb="lat">💃 라틴팝<small>리듬·기타·브라스</small></button></div>
+  <div class="fsec"><h4>무엇을 참고할까요?</h4><div id="rdAsp"></div></div>
+  <div class="form"><label>구간 (예: 1:05, 비워 두면 처음부터)<span class="ytset"><input id="rdT" inputmode="numeric" placeholder="0:00"><button type="button" id="rdNow">지금 재생 위치</button></span></label>
+  <label>메모<input id="rdM" placeholder="예: 사이드체인 베이스가 멜로디를 받쳐 줌"></label></div>
+  <div class="row2"><button type="button" class="ghost" id="rdCancel">취소</button><button type="button" class="apply" style="padding:0 22px" id="rdSave">담기</button></div>
+</div></dialog>
 <dialog id="bdlg" aria-labelledby="bT"><div class="dw">
   <div class="dh"><h3 id="bT">백업 · 다른 기기로 옮기기</h3></div>
   <p class="hint" style="margin:0">즐겨찾기, 직접 추가한 곡, 수정·숨김, 유튜브 주소가 파일 하나에 담겨요. 다른 기기에서 ‘가져오기’로 불러오면 그대로 이어서 쓸 수 있어요.</p>
@@ -247,8 +286,8 @@ dialog::backdrop{background:rgba(5,7,15,.6)}
 
 <script>
 {
-const INST=['얼후(二胡)','징(銅鑼)','구정(古箏)','비파','샤미센','츠가루샤미센','고토','샤쿠하치','시노부에','와다이코','호라가이','화악기','시음(詩吟)','어쿠스틱기타'];
-const GROUPS={'악기':INST,'장르':['팝','시티팝','록','메탈','EDM·전자음','댄스','보카로','힙합','J-POP','리듬게임','커버','사운드트랙'],'분위기':['중국어 가사','중화요리·거리','SF','요괴·오컬트','축제','요염','애잔함','애니·영화'],'템포':['빠름','중간','느림']};
+const INST=['스패니시기타','브라스','라틴퍼커션','아코디언','얼후(二胡)','징(銅鑼)','구정(古箏)','비파','샤미센','츠가루샤미센','고토','샤쿠하치','시노부에','와다이코','호라가이','화악기','시음(詩吟)','어쿠스틱기타'];
+const GROUPS={'악기':INST,'장르':['라틴팝','케이팝','레게톤','살사','바예나토','팝','시티팝','록','메탈','EDM·전자음','댄스','보카로','힙합','J-POP','리듬게임','커버','사운드트랙'],'분위기':['중국어 가사','중화요리·거리','SF','요괴·오컬트','축제','요염','애잔함','애니·영화'],'템포':['빠름','중간','느림']};
 const RAG='https://www.ragnet.co.jp/',WB=RAG+'wagakki-band-songs/';
 const SONGS=[
 {t:'雪影ぼうし',bpm:171,a:'和楽器バンド',g:['츠가루샤미센','고토','샤쿠하치','와다이코','록','J-POP'],n:'팝록 사운드에 화악기가 입체적으로 어우러진 겨울 곡 (2018)',src:WB+'3'},
@@ -417,7 +456,7 @@ const krTitle=s=>(KR[s.t]||'').split('|')[0];
 const READ={'枕元':'まくらもと','星降る夜':'ほしふるよる','東京':'とうきょう','守護霊':'しゅごれい','明けない夜':'あけないよる','醒めない夢':'さめないゆめ','神様の渦':'かみさまのうず','銀河鉄道':'ぎんがてつどう','夢で':'ゆめで','惑星':'わくせい','走馬灯':'そうまとう','後遺症':'こういしょう','曖昧':'あいまい','夢色':'ゆめいろ','白猫海賊船':'しろねこかいぞくせん','桃箱':'ももばこ','日南結里':'ひなたゆり','蝉時雨':'せみしぐれ','回レ':'まわれ','雪月花':'せつげつか','歌組':'うたぐみ','喧騒':'けんそう','椎乃味醂':'しいのみりん','残花':'ざんか','鬼ノ宴':'おにのうたげ','友成空':'ともなりそら','福原遥':'ふくはらはるか','花になって':'はなになって','私の恋':'わたしのこい','全部壊しちゃえ':'ぜんぶこわしちゃえ','海蛍':'うみほたる','虹色の花':'にじいろのはな','木蘭の涙':'もくれんのなみだ','緑黄色社会':'りょくおうしょくしゃかい','柏木カレキ':'かしわぎかれき','香椎モイミ':'かしいもいみ','花隈千冬':'はなくまちふゆ','鈴木雅之':'すずきまさゆき','知声':'ちせ','雲を抜け風下へ私だけ':'くもをぬけかざしもへわたしだけ','和楽器バンド':'わがっきばんど','雪影ぼうし':'ゆきかげぼうし','細雪':'ささめゆき','月下美人':'げっかびじん','愛に誉れ':'あいにほまれ','起死回生':'きしかいせい','戦乙女':'いくさおとめ','日輪':'にちりん','生命':'せいめい','天樂':'てんがく','神代夜想曲':'かみよやそうきょく','鈴華ゆう子':'すずはなゆうこ','黒うさ':'くろうさ','千本桜':'せんぼんざくら','雨良':'あまら','柊雪':'ひいらぎゆき','百鬼祭':'ひゃっきさい','傾奇浄瑠璃':'かぶきじょうるり','人間':'にんげん','鎌倉':'かまくら','一二三':'ひふみ','初音ミク':'はつねみく','魔性の女':'ましょうのおんな','紫':'むらさき','大江戸':'おおえど','極楽浄土':'ごくらくじょうど','忍び':'しのび','東京':'とうきょう','志村けん':'しむらけん','絆ノ奇跡':'きずなのきせき','甲賀忍法帖':'こうがにんぽうちょう','陰陽座':'おんみょうざ','凛として咲く花の如く':'りんとしてさくはなのごとく','紅色':'べにいろ','迷える音色は恋の唄':'まよえるねいろはこいのうた','少年':'しょうねん','神のまにまに':'かみのまにまに','鏡音':'かがみね','踊っ':'おどっ','重音':'かさね','可不':'かふ','音街':'おとまち','紡唄':'つむぎうた','多様性':'たようせい','相対性理論':'そうたいせいりろん','桃源恋歌':'とうげんれんか','涙の':'なみだの','我愛你':'うぉーあいにー','街中華':'まちちゅうか','超愛':'ちょうあい','米津玄師':'よねづけんし','暁ノ糸':'あかつきのいと','花が落ちたので':'はながおちたので','結ンデ開イテ羅刹ト骸':'むすんでひらいてらせつとむくろ','大正浪漫':'たいしょうろまん','六兆年と一夜物語':'ろくちょうねんといちやものがたり','天国街道':'てんごくかいどう','添い寝':'そいね','上海姑娘':'しゃんはいくーにゃん','毛皮の':'けがわの','炒飯':'ちゃーはん','小籠包':'しょうろんぽう','包みましょう':'つつみましょう','中華で満腹':'ちゅうかでまんぷく','逢引':'あいびき','愛は':'あいは','浪漫革命':'ろまんかくめい','17才':'じゅうななさい','水曜日の':'すいようびの','四星球':'すーしんちゅう','九龍城にて待つ':'くーろんじょうにてまつ','生活':'せいかつ','上海':'しゃんはい','結月':'ゆづき','好吃':'はおちー','歌愛':'かあい','油性':'ゆせい','曼珠沙華':'まんじゅしゃげ','純真':'じゅんしん','泰葉':'やすは','茉莉花':'じゃすみん','河合その子':'かわいそのこ','間宮貴子':'まみやたかこ','山崎真由美':'やまざきまゆみ','雷切':'らいきり','列島恋物語':'れっとうこいものがたり','花と、雪と':'はなとゆきと','竜中将':'りゅうちゅうじょう','女王蜂':'じょおうばち','森山未來':'もりやまみらい','犬王':'いぬおう','鯨':'くじら','平家物語':'へいけものがたり','茜':'あかね','戦':'いくさ','李':'り','今':'いま','参':'さん'};
 const READK=Object.keys(READ).sort((a,b)=>b.length-a.length);
 const KO={'Yunomi':'유노미','AIris':'아이리스','友成空':'토모나리 소라','緑黄色社会':'료쿠오쇼쿠샤카이 녹황색사회','鈴木雅之':'스즈키 마사유키','ヨルシカ':'요루시카','和楽器バンド':'와가키밴드 화악기밴드 wagakki','初音ミク':'미쿠 hatsune miku','我愛你':'워아이니','上海':'상하이','小籠包':'샤오롱바오','炒飯':'볶음밥','九龍':'구룡 홍콩','千本桜':'천본앵','極楽浄土':'극락정토','平家物語':'헤이케 이야기','米津玄師':'요네즈켄시','水曜日のカンパネラ':'스이칸','東京スカパラ':'스카파라','女王蜂':'조오바치','YOASOBI':'요아소비','PUFFY':'퍼피','MONKEY MAJIK':'몽키매직','DECO*27':'데코','Ado':'아도','ano':'아노','Kanaria':'카나리아','Ayase':'아야세','kanone':'카노네','Aira Mitsuki':'아이라 미츠키','YUKI':'유키','てにをは':'테니오하','ハチ':'하치','Atena':'아테나','MoNo.':'모노','DATEKEN':'데이트켄','ぼっちぼろまる':'봇치보로마루','DYES IWASAKI':'다이스 이와사키','Xomu':'조무','茜':'아카네'};
-const TAGSYN={'얼후(二胡)':'이호 erhu 해금','징(銅鑼)':'동라 gong 꽹과리','구정(古箏)':'고쟁 guzheng 가야금','비파':'琵琶 biwa pipa','샤미센':'三味線 shamisen 샤미선','츠가루샤미센':'쓰가루 津軽 샤미센','고토':'箏 琴 koto 가야금 거문고','샤쿠하치':'尺八 퉁소 피리 shakuhachi','시노부에':'篠笛 피리 플루트 shinobue','와다이코':'타이코 和太鼓 북 taiko 드럼','호라가이':'소라고둥 法螺貝','화악기':'와악기 和楽器 일본악기 전통악기','시음(詩吟)':'시긴 詩吟','어쿠스틱기타':'기타 acoustic','EDM·전자음':'edm 일렉 전자 일렉트로닉 electro 테크노 클럽','보카로':'보컬로이드 vocaloid ボカロ','록':'락 rock 밴드','메탈':'metal','리듬게임':'리겜 리듬겜 maimai 마이마이 팝픈','애니·영화':'애니메이션 anime 드라마 ost 주제가','사운드트랙':'ost','빠름':'빠른 fast 신나는 업템포','느림':'느린 slow 잔잔','중간':'미디엄','애잔함':'슬픈 감성 애절','요염':'섹시','요괴·오컬트':'요괴 귀신 호러','축제':'마츠리 祭','중화요리·거리':'음식 중식 차이나타운 요리','중국어 가사':'중국어','시티팝':'citypop','SF':'sf 사이버 미래 cyber','팝':'pop','댄스':'dance 춤','힙합':'hiphop 랩','커버':'cover'};
+const TAGSYN={'케이팝':'kpop k-pop 케이 팝 한국 아이돌 k팝 K-POP','라틴팝':'latin 라틴 latino','레게톤':'reggaeton 뭄바톤 moombahton','스패니시기타':'스페인 기타 spanish guitar','라틴퍼커션':'퍼커션 percussion 콩가 봉고','브라스':'brass 트럼펫 관악','얼후(二胡)':'이호 erhu 해금','징(銅鑼)':'동라 gong 꽹과리','구정(古箏)':'고쟁 guzheng 가야금','비파':'琵琶 biwa pipa','샤미센':'三味線 shamisen 샤미선','츠가루샤미센':'쓰가루 津軽 샤미센','고토':'箏 琴 koto 가야금 거문고','샤쿠하치':'尺八 퉁소 피리 shakuhachi','시노부에':'篠笛 피리 플루트 shinobue','와다이코':'타이코 和太鼓 북 taiko 드럼','호라가이':'소라고둥 法螺貝','화악기':'와악기 和楽器 일본악기 전통악기','시음(詩吟)':'시긴 詩吟','어쿠스틱기타':'기타 acoustic','EDM·전자음':'edm 일렉 전자 일렉트로닉 electro 테크노 클럽','보카로':'보컬로이드 vocaloid ボカロ','록':'락 rock 밴드','메탈':'metal','리듬게임':'리겜 리듬겜 maimai 마이마이 팝픈','애니·영화':'애니메이션 anime 드라마 ost 주제가','사운드트랙':'ost','빠름':'빠른 fast 신나는 업템포','느림':'느린 slow 잔잔','중간':'미디엄','애잔함':'슬픈 감성 애절','요염':'섹시','요괴·오컬트':'요괴 귀신 호러','축제':'마츠리 祭','중화요리·거리':'음식 중식 차이나타운 요리','중국어 가사':'중국어','시티팝':'citypop','SF':'sf 사이버 미래 cyber','팝':'pop','댄스':'dance 춤','힙합':'hiphop 랩','커버':'cover'};
 const toHira=s=>s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
 const compact=s=>toHira(String(s).normalize('NFKC').toLowerCase()).replace(/[\s・·、。,.!?！？☆★♪~〜\-–—_'"“”‘’「」『』()（）\[\]【】/\\*&+:;|]/g,'');
 const KANA={'あ':'아','い':'이','う':'우','え':'에','お':'오','か':'카','き':'키','く':'쿠','け':'케','こ':'코','が':'가','ぎ':'기','ぐ':'구','げ':'게','ご':'고','さ':'사','し':'시','す':'스','せ':'세','そ':'소','ざ':'자','じ':'지','ず':'즈','ぜ':'제','ぞ':'조','た':'타','ち':'치','つ':'츠','て':'테','と':'토','だ':'다','ぢ':'지','づ':'즈','で':'데','ど':'도','な':'나','に':'니','ぬ':'누','ね':'네','の':'노','は':'하','ひ':'히','ふ':'후','へ':'헤','ほ':'호','ば':'바','び':'비','ぶ':'부','べ':'베','ぼ':'보','ぱ':'파','ぴ':'피','ぷ':'푸','ぺ':'페','ぽ':'포','ま':'마','み':'미','む':'무','め':'메','も':'모','や':'야','ゆ':'유','よ':'요','ら':'라','り':'리','る':'루','れ':'레','ろ':'로','わ':'와','ゐ':'이','ゑ':'에','を':'오','ゔ':'부'};
@@ -472,6 +511,32 @@ SONGS.push({t:'大江戸ジュリアナイト',a:'初音ミク、KAITO',g:['보�
 {st:'cn',t:'許婚っきゅん',a:'ano',g:['J-POP','팝','애니·영화'],bpm:147,n:'2024년 애니 『らんま1/2』 오프닝곡. 발랄한 분위기.'});
 const YT={"雪影ぼうし": ["nkhkRDUcxy0"], "細雪": ["UH-99ICQIKA"], "月下美人": ["AoY5f979VtM"], "愛に誉れ": ["veNpkVWnbYE"], "起死回生": ["mqw4KuZ_cLo"], "Perfect Blue": ["Dyjn4NxnVZ8"], "Valkyrie-戦乙女-": ["81xOowkrs3E"], "日輪": ["wr7oHjMXpgs"], "生命のアリア": ["qum43l6UZW0"], "神代夜想曲": ["VW8jgOk3NmE"], "ウワバミ": ["XLVJNwyULHg"], "百鬼祭": ["Fk4FLklyPWk"], "傾奇浄瑠璃": ["WsbJCtVjFbo"], "人間モドキ": ["RyxVIhTR8ag"], "オトノケ": ["tRwHpyOq4P4"], "鎌倉STYLE": ["ikzBo9_Qdnk"], "あんたにあっかんべ": ["cIJmxkohX3Q"], "魔性の女A": ["d0QFalAKRNM"], "大江戸コントローラー": ["UKXzq37aybA"], "極楽浄土": ["yv32__UWhVs"], "忍びのすゝめ": ["tASF0Vj_-QE"], "ウツシヨノユメ": ["uoEx-TXRnos"], "Paradise Has No Border": ["CxViQAw_3_E"], "メギツネ": ["cK3NMZAUKGw"], "絆ノ奇跡": ["Jb6Zlg30rgk"], "甲賀忍法帖": ["v86m2RdPSo8"], "凛として咲く花の如く": ["RtbUv8J_fsY"], "迷える音色は恋の唄": ["caC7kyglssQ"], "神のまにまに": ["b2GJcYBoVyg"], "Cling Cling": ["guqVgQFvXXY"], "Setsuna (Kirara Magic Remix)": ["1SWQWOs3HUA"], "いーあるふぁんくらぶ": ["oBgADhsOoog"], "踊っチャイナ": ["3-kI9rDwQ8E"], "チャーミングベイビー": ["nuj2ubHLDMc"], "チャイナ・ディスコ": ["y8j4h9tVT-8"], "イゾン・シ・チャイナ": ["xjEI1bPQ85U"], "チャイナガール": ["Q7Ty2nJSffQ"], "紡唄 -つむぎうた-": ["Ig7QnBzvwq8"], "マオ": ["mwnu2aP0Q8g"], "ハオ": ["3GzRDW3hZ1k"], "ちゅ、多様性。": ["-lec--FlSJ4"], "チャイナアドバイス": ["oB27PdiZ7ek"], "桃源恋歌": ["QtuWTHHzfXE"], "GO BACK TO CHINA": ["gGLog0zrEWw"], "チャイナタウン": ["AnGcW5PA4so"], "RAINY CHINA GIRL": ["VwpJV_w6w_4"], "涙の上海ナイト": ["vtEQWhhZMuE"], "我愛你": ["uwS__WiOYTI"], "街中華☆超愛": ["-FQc42RtbYc"], "お願いシェンロン": ["Re-DebMPzZE"], "チャイナキッス": ["rnns85MW8zs"], "タンタカタンタンタンタンメン": ["VgS6bbGsLV0"], "Flamingo": ["Uh6dkL1M9DM"], "暁ノ糸": ["fcucbhJ-Orc"], "戦-ikusa-": ["Y5zj3dwNxJw"], "Starlight": ["Wta3oRzlQ6g"], "花が落ちたので、": ["35iPH7jJLH0"], "結ンデ開イテ羅刹ト骸": ["AKffZySqQts"], "にんじゃりばんばん": ["teMdjJ3w9iM"], "大正浪漫": ["wJQ9ig_d8yY"], "天国街道": ["JCIU33Hd5rc"], "上海姑娘": ["tq93P63XKnQ"], "炒飯MUSIC": ["xW8YZm9wPOY"], "小籠包": ["WLaIIUcT1bY", "fP2dH0hXQXY"], "中華で満腹": ["aF54SGEZsI4"], "チャイニーズパッション": ["t3RWcaFfbwk"], "上海逢引": ["AG1baoBf87A"], "サイチェン・マイフォーチュン": ["Yp7s0X8gJlg"], "愛は1/2": ["bqVDhG69YSA"], "こいつらあいてる": ["wgp4pGbl_wU"], "COCO": ["jRb7L6DTsOU"], "ネイキッド チャイニーズガール": ["nMCycPQUdD8"], "カンフー・レディー": ["aTbYVNFvOZc"], "小籠包で包みましょう": ["bidUJYujAFI"], "スローペースダンス": ["P-p6kycIHQA"], "九龍城にて待つ": ["3NsNQd13BIc"], "上海an": ["TIfUVd2gTFE"], "Around The World": ["PvCfdTJGVcw"], "チャイニーズ・アフェクション": ["3PAnApr5Tkc"], "クーロンズ・ホテル": ["Fs-SckNJ3EI"], "すぺしゃる好吃にーと": ["fssBToalAs0"], "フライングガール": ["3xJFnbc0G7U"], "オットセイ": ["ClqG7XiQL54"], "ヤー・チャイカ": ["k1n0bSRDj7s"], "曼珠沙華": ["r_0HBRb8Uqs"], "チャイナ・ディスコティカ": ["IxKNZzLpPoA"], "アジアの純真": ["EO4tRtPBq30"], "フライディ・チャイナタウン": ["g0p_jI6T2WQ"], "涙の茉莉花LOVE": ["8Iav2tIYJrw"], "チャイニーズガール": ["lwGKzG_GAz8"], "チャイニーズ・レストラン": ["y8slCBDnveI"], "チャイナタウン・ロンリー・ベイビー": ["GQ4povalb_g"], "雲を抜け風下へ私だけ": ["J5-NUv2fNtk"], "花になって": ["v-WcMQbXbKY"], "ゆのみっくにお茶して": ["6HKomqnt6n0"], "バンブーディスコ": ["dgapVye0Ktw"], "サ・ク・ラ・サ・ク": ["6Q53YxUK8oY"], "蝉時雨": ["XAHa7QghwvQ"], "回レ！雪月花": ["IxsH0VQM02w"], "喧騒": ["t9E9BQ83BIU"], "残花ネオンライト": ["a1ffTsYTG9E"], "鬼ノ宴": ["NFzyrPK9rtM"], "めんたいコズミック": ["6yZNi4PGyfo"], "枕元にゴースト": ["I7-EWVVWFa8"], "ロボティックガール": ["3k6cHJn3eLE"], "インドア系ならトラックメイカー": ["114yuwqcQhM"], "サンデーモーニングコーヒー": ["llDbIGYMQgU"], "星降る夜のアデニウム": ["XV136qmsa1M"], "東京シュノーケル": ["0MtE7GZM36Q"], "守護霊": ["h5dbxZZ0m7w"], "ココロフロート": ["-oeQf_o9dFA"], "ダンスフロアの果実": ["YHQCwcOShUw"], "明けない夜、醒めない夢": ["EN9JkBu87Bg"], "神様の渦": ["yj9YUKpC6A0"], "銀河鉄道のペンギン": ["jfpEXx1zhoI"], "夢でまたあえたらなあ": ["cO5taTdgldY"], "ハッピーライフ": ["_P3Qr5j-ddk"], "惑星ラビット": ["LFYs1iL9iHY"], "さよならインベーダー": ["Hgr_csTFryk"], "走馬灯ラビリンス": ["MBZ4gM0y5Rg"], "後遺症ロマンス": ["ScrVvwLjLiI"], "すとろべりーカルテ": ["noCwWf3q7Fc"], "曖昧トリップ": ["1Ko0zu1SZDA"], "夢色パレード": ["JknwDI3SHLQ"], "ミラクルシュガーランド": ["bOWbjcrb614"], "ジェリーフィッシュ": ["LtrB_8CejUA"], "ファッション": ["agPsQvBtHv8"], "リフレクション": ["5GWH5YGp3os"], "マシュマロ・マキアート": ["5WUhJIRErrQ"], "白猫海賊船": ["hGwd82FmvLI"], "ゲームオーバー": ["v06S3SS9OFc"], "ロボットハート": ["m31TIMF3VZE"], "雷切-RAIKIRI-": ["roBlSWfgOZg"], "ダブステ列島恋物語": ["EDoXePbGfLo"], "花と、雪と、ドラムンベース。": ["KL3z-VFNNa8"], "竜中将": ["0rNBfHmbmAU"], "犬王 参": ["RoKqIypQDBY"], "鯨": ["_1tcR73GydI"], "平家物語 사운드트랙": ["qknDI1k39Ic"], "茜": ["VD_ztcqWBAY"], "大江戸ジュリアナイト": ["y3yyYYLyVzw"], "許婚っきゅん": ["kcdSjvUBrDA"]};
 SONGS.forEach(s=>{const a=YT[s.t];if(a&&a.length&&!s.yt)s.yt=a.shift()});
+SONGS.push({st:'lat',t:"Despacito",a:"Luis Fonsi feat. Daddy Yankee",bpm:89,half:1,g:["라틴팝", "레게톤", "스패니시기타", "댄스"],n:"2017년. 레게톤 뎀보우 리듬 위에 스패니시 기타로 시작하는 라틴팝의 대표곡. (BPM: Tunebat 178 · 체감 89)",yt:"kJQP7kiw5Fk",src:"https://www.google.com/search?q=Despacito+Luis+BPM+tunebat"},
+{st:'lat',t:"Bailando",a:"Enrique Iglesias feat. Descemer Bueno & Gente de Zona",bpm:91,g:["라틴팝", "스패니시기타", "라틴퍼커션", "댄스"],n:"2014년. 쿠바풍 기타 리프와 퍼커션이 이끄는 댄스곡. (BPM 출처: Tunebat)",yt:"NUsoVlDFqZg",src:"https://www.google.com/search?q=Bailando+Enrique+BPM+tunebat"},
+{st:'lat',t:"Hips Don't Lie",a:"Shakira feat. Wyclef Jean",bpm:100,g:["라틴팝", "브라스", "라틴퍼커션", "댄스"],n:"2006년. 트럼펫 브라스 리프와 쿰비아·레게톤 리듬을 섞은 곡. (BPM 출처: Tunebat)",yt:"DUT5rEU6pqM",src:"https://www.google.com/search?q=Hips+Don't+Lie+Shakira+BPM+tunebat"},
+{st:'lat',t:"Livin' la Vida Loca",a:"Ricky Martin",bpm:178,g:["라틴팝", "브라스", "록", "댄스"],n:"1999년. 서프 기타와 브라스 섹션이 몰아치는 라틴 팝록. (BPM: Tunebat 178 · 반박 89)",yt:"p47fEXGabaY",src:"https://www.google.com/search?q=Livin'+la+Vida+Loca+Ricky+BPM+tunebat"},
+{st:'lat',t:"La Bicicleta",a:"Carlos Vives & Shakira",bpm:180,half:1,g:["라틴팝", "바예나토", "아코디언", "스패니시기타"],n:"2016년. 콜롬비아 바예나토의 아코디언과 레게톤 리듬을 합친 곡. (BPM: Tunebat 180 · 체감 90)",yt:"-UV0QGLmYys",src:"https://www.google.com/search?q=La+Bicicleta+Carlos+BPM+tunebat"},
+{st:'lat',t:"Chantaje",a:"Shakira feat. Maluma",bpm:102,g:["라틴팝", "레게톤", "댄스"],n:"2016년. 느긋한 레게톤 그루브의 듀엣곡. (BPM 출처: Tunebat)",yt:"6Mgqbai3fKo",src:"https://www.google.com/search?q=Chantaje+Shakira+BPM+tunebat"},
+{st:'lat',t:"Mi Gente",a:"J Balvin & Willy William",bpm:104,g:["레게톤", "EDM·전자음", "댄스"],n:"2017년. 신스 보컬 찹과 레게톤 비트를 결합한 라틴 EDM. (BPM 출처: Tunebat)",yt:"wnJ6LuUFpMo",src:"https://www.google.com/search?q=Mi+Gente+J+BPM+tunebat"},
+{st:'lat',t:"Tusa",a:"KAROL G & Nicki Minaj",bpm:101,g:["레게톤", "라틴팝", "애잔함"],n:"2019년. 이별의 아픔을 노래하는 레게톤 팝. (BPM 출처: Tunebat·SongBPM)",yt:"tbneQDc2H3I",src:"https://www.google.com/search?q=Tusa+KAROL+BPM+tunebat"},
+{st:'lat',t:"Vivir Mi Vida",a:"Marc Anthony",bpm:105,g:["살사", "브라스", "라틴퍼커션"],n:"2013년. 피아노 몬투노와 브라스가 화려한 살사 곡. (BPM 출처: Tunebat)",yt:"YXnjy5YlDwk",src:"https://www.google.com/search?q=Vivir+Mi+Vida+Marc+BPM+tunebat"},
+{st:'lat',t:"SUBEME LA RADIO",a:"Enrique Iglesias feat. Descemer Bueno & Zion & Lennox",bpm:91,g:["라틴팝", "레게톤", "스패니시기타"],n:"2017년. 레게톤 리듬에 쿠바풍 멜로디를 얹은 곡. (BPM 출처: Tunebat)",yt:"9sg-A-eS6Ig",src:"https://www.google.com/search?q=SUBEME+LA+RADIO+Enrique+BPM+tunebat"},
+{st:'lat',t:"La Mordidita",a:"Ricky Martin feat. Yotuel",bpm:142,g:["라틴팝", "브라스", "라틴퍼커션", "댄스", "축제"],n:"2015년. 카니발 분위기의 빠른 라틴 댄스곡. (BPM 출처: Tunebat)",yt:"lBztnahrOFw",src:"https://www.google.com/search?q=La+Mordidita+Ricky+BPM+tunebat"},
+{st:'lat',t:"\u00c9chame La Culpa",a:"Luis Fonsi & Demi Lovato",bpm:96,g:["라틴팝", "레게톤", "EDM·전자음"],n:"2017년. 일렉트로 팝 사운드에 레게톤 리듬을 섞은 듀엣곡. (BPM 출처: Tunebat)",yt:"TyHvyGVs42U",src:"https://www.google.com/search?q=\u00c9chame+La+Culpa+Luis+BPM+tunebat"});
+Object.assign(KR,{"大江戸ジュリアナイト":"오에도 줄리아나이트|오오에도","許婚っきゅん":"약혼자 큥|이이나즈케 큥"});
+Object.assign(KR,{"Despacito": "천천히|데스파시토", "Bailando": "춤추며|바일란도", "Hips Don't Lie": "엉덩이는 거짓말 안 해|힙스 돈트 라이 샤키라", "Livin' la Vida Loca": "미친 인생을 살아|리빈 라 비다 로카 리키 마틴", "La Bicicleta": "자전거|라 비시클레타", "Chantaje": "협박|찬타헤 말루마", "Mi Gente": "내 사람들|미 헨테 제이 발빈", "Tusa": "실연의 아픔|투사 카롤 지", "Vivir Mi Vida": "내 인생을 살아|비비르 미 비다 마크 앤서니", "SUBEME LA RADIO": "라디오 볼륨을 올려|수베메 라 라디오", "La Mordidita": "살짝 깨물기|라 모르디디타", "Échame La Culpa": "내 탓을 해|에차메 라 쿨파"});
+SONGS.push({"st": "lat", "t": "Demente", "a": "청하 (CHUNG HA) feat. Guaynaa", "bpm": 100, "g": ["케이팝", "라틴팝", "레게톤", "댄스"], "n": "2023년. 푸에르토리코 래퍼 과이나아와 함께한 스페인어 곡. 정통 레게톤 문법을 그대로 쓴 케이팝. (BPM: Tunebat)", "yt": "9EvnkW_kpVI", "src": "https://www.google.com/search?q=Demente+청하+BPM+tunebat"});
+SONGS.push({"st": "lat", "t": "Lo Siento", "a": "SUPER JUNIOR feat. Leslie Grace", "bpm": 95, "g": ["케이팝", "라틴팝", "레게톤", "댄스"], "n": "2018년. 레슬리 그레이스가 참여한 스페인어·한국어 크로스오버. 슈퍼주니어 라틴 시리즈의 시작. (BPM: Tunebat)", "yt": "ZbB4SYJNuTo", "src": "https://www.google.com/search?q=Lo+Siento+SUPER+BPM+tunebat"});
+SONGS.push({"st": "lat", "t": "One More Time (Otra Vez)", "a": "SUPER JUNIOR X REIK", "bpm": 100, "g": ["케이팝", "라틴팝", "스패니시기타", "댄스"], "n": "2018년. 멕시코 밴드 레이크와의 협업. 기타가 이끄는 부드러운 라틴팝. (BPM: Tunebat)", "yt": "7GqYSbc1tsM", "src": "https://www.google.com/search?q=One+More+Time+(Otra+Vez)+SUPER+BPM+tunebat"});
+SONGS.push({"st": "lat", "t": "Back for More", "a": "TXT & Anitta", "bpm": 116, "g": ["케이팝", "라틴팝", "댄스"], "n": "2023년. 브라질 가수 아니타와 함께한 곡. 라틴 팝에 디스코 감각을 섞었어요. (BPM: Tunebat)", "yt": "e42AhJzYpVE", "src": "https://www.google.com/search?q=Back+for+More+TXT+BPM+tunebat"});
+SONGS.push({"st": "lat", "t": "Oh NaNa", "a": "KARD", "bpm": 100, "g": ["케이팝", "레게톤", "EDM·전자음", "댄스"], "n": "2016년. 뭄바톤 리듬을 앞세운 KARD의 데뷔 프로젝트곡. (BPM: Tunebat)", "yt": "yPTcKSVAEvA", "src": "https://www.google.com/search?q=Oh+NaNa+KARD+BPM+tunebat"});
+SONGS.push({"st": "lat", "t": "Bomb Bomb", "a": "KARD", "bpm": 103, "g": ["케이팝", "레게톤", "EDM·전자음", "댄스"], "n": "2019년. 뭄바톤·트로피컬 리듬에 강한 드롭을 얹은 곡. (BPM: Tunebat)", "yt": "Y44vb5I3OAU", "src": "https://www.google.com/search?q=Bomb+Bomb+KARD+BPM+tunebat"});
+SONGS.push({"st": "lat", "t": "RED MOON", "a": "KARD", "bpm": 100, "g": ["케이팝", "레게톤", "댄스"], "n": "2019년. 라틴 리듬 위의 어둡고 강렬한 분위기. (BPM: Tunebat)", "yt": "ZAEqQPAEkug", "src": "https://www.google.com/search?q=RED+MOON+KARD+BPM+tunebat"});
+SONGS.push({"st": "lat", "t": "Diamond", "a": "TRI.BE", "bpm": 106, "g": ["케이팝", "레게톤", "라틴퍼커션", "댄스"], "n": "2022년. 케이팝 팬들 사이에서 '가장 레게톤다운 곡'으로 자주 꼽혀요. (BPM: Tunebat)", "yt": "9nrGKn3epXM", "src": "https://www.google.com/search?q=Diamond+TRI.BE+BPM+tunebat"});
+SONGS.push({"st": "lat", "t": "O Sole Mio", "a": "SF9", "bpm": 104, "g": ["케이팝", "라틴팝", "스패니시기타", "댄스"], "n": "2018년. 기타 리프와 라틴 무드가 어우러진 SF9의 대표곡. (BPM: Tunebat)", "yt": "sUZeYOLp8Ys", "src": "https://www.google.com/search?q=O+Sole+Mio+SF9+BPM+tunebat"});
+SONGS.push({"st": "lat", "t": "너나 해 (Egotistic)", "a": "마마무 (MAMAMOO)", "bpm": 98, "g": ["케이팝", "라틴팝", "스패니시기타", "댄스"], "n": "2018년. 라틴 기타와 리듬 위로 마마무의 보컬이 힘 있게 올라가요. (BPM: Tunebat)", "yt": "G5UM2rOyqr4", "src": "https://www.google.com/search?q=너나+해+(Egotistic)+마마무+BPM+tunebat"});
+SONGS.push({"st": "lat", "t": "ANTIFRAGILE", "a": "LE SSERAFIM", "bpm": 105, "g": ["케이팝", "레게톤", "라틴퍼커션", "댄스"], "n": "2022년. 라틴 퍼커션과 레게톤 리듬을 현대적인 퍼포먼스 곡으로 풀었어요. (BPM: Tunebat)", "yt": "pyf8cbqyfPs", "src": "https://www.google.com/search?q=ANTIFRAGILE+LE+BPM+tunebat"});
+Object.assign(KR,{"Demente": "미친|데멘테 청하", "Lo Siento": "미안해|로 시엔토 슈주 슈퍼주니어", "One More Time (Otra Vez)": "한 번 더|원 모어 타임 오트라 베스 슈주 슈퍼주니어", "Back for More": "다시 돌아와|백 포 모어 투바투 투모로우바이투게더", "Oh NaNa": "오 나나|오나나 카드", "Bomb Bomb": "밤밤|밤밤 카드", "RED MOON": "붉은 달|레드 문 카드", "Diamond": "다이아몬드|다이아몬드 트라이비", "O Sole Mio": "나의 태양|오 솔레 미오 에스에프나인", "너나 해 (Egotistic)": "이고티스틱|이고티스틱 너나해 마마무", "ANTIFRAGILE": "깨지지 않는|안티프래자일 르세라핌"});
 const SEED_FAVS=['大江戸ジュリアナイト|初音ミク、KAITO','バンブーディスコ|Yunomi feat.TORIENA'];
 
 // ===== 앱 =====
@@ -487,7 +552,7 @@ const ALLOWED=Object.values(GROUPS).flat();
 const ytId=u=>{u=String(u||'').trim();if(/^[\w-]{11}$/.test(u))return u;const m=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:''};
 const applyEdit=s=>{const k=key(s),e=edits[k];if(!e)return{...s,_k:k};if(e.hidden)return null;return{...s,...e,_k:k,edited:1}};
 const everything=()=>SONGS.concat(extra).map(applyEdit).filter(Boolean).map(norm).concat(mine.map(m=>norm({...m,mine:1,_k:key(m)})));
-const inView=s=>view==='fav'?favs.has(s._k):(s.st||'wa')===view;
+const inView=s=>view==='fav'?favs.has(s._k):view==='ref'?true:(s.st||'wa')===view;
 const find=k=>everything().find(s=>s._k===k);
 
 // 표지: 유튜브 썸네일 또는 곡 정보로 만든 그림
@@ -521,16 +586,16 @@ function drawPills(){const p=[...sel].map(x=>`<button type="button" class="pill"
   $('pills').innerHTML=p.length?p.join('')+'<button type="button" class="linkbtn" data-clr="1">모두 지우기</button>':'';
   const n=sel.size+((bMin>60||bMax<240)?1:0);$('fCount').hidden=!n;$('fCount').textContent=n}
 function drawList(){const res=results();
-  $('count').innerHTML=`<b>${res.length}곡</b> · ${view==='cn'?'차이나풍':view==='fav'?'즐겨찾기':'와풍'}`;
+  $('count').innerHTML=`<b>${res.length}곡</b> · ${view==='cn'?'차이나풍':view==='lat'?'라틴팝':view==='fav'?'즐겨찾기':'와풍'}`;
   $('list').innerHTML=res.length?res.map(s=>{const tg=s.g.filter(x=>!GROUPS['템포'].includes(x)).slice(0,3);const kr=(KR[s.t]||'').split('|')[0];
-    return `<div class="row${s._k===curK?' on':''}" role="listitem" tabindex="0" data-k="${esc(s._k)}"><img class="cov" src="${cover(s)}" data-fb="${gen(s)}" alt="" loading="lazy"><div class="tt"><b>${esc(s.t)}${s.bot?'<span class="badge">자동 발견</span>':s.mine?'<span class="badge">직접 추가</span>':''}</b><span>${esc(kr||s.a)}</span></div><div class="ar">${esc(s.a)}</div><div class="tg wide">${tg.map(x=>`<span class="${INST.includes(x)?'i':''}">${esc(x)}</span>`).join('')}</div><div class="bpm">${s.bpm||'–'}</div><div class="acts"><button type="button" class="pv${s._k===pvK?' on':''}" data-pv="${esc(s._k)}" aria-label="30초 미리듣기" title="30초 미리듣기">🎧</button><button type="button" class="fav" data-fav="${esc(s._k)}" aria-pressed="${favs.has(s._k)}" aria-label="즐겨찾기">${favs.has(s._k)?'★':'☆'}</button><button type="button" data-menu="${esc(s._k)}" aria-label="수정·삭제">⋯</button></div></div>`}).join('')
+    return `<div class="row${s._k===curK?' on':''}" role="listitem" tabindex="0" data-k="${esc(s._k)}"><img class="cov" src="${cover(s)}" data-fb="${gen(s)}" alt="" loading="lazy"><div class="tt"><b>${esc(s.t)}${s.bot?'<span class="badge">자동 발견</span>':''}</b><span>${esc(kr||(JPC.test(s.t)?kanaKo(s.t):''))}<i class="ma">${kr||JPC.test(s.t)?' · ':''}${esc(s.a)}</i></span></div><div class="ar">${esc(s.a)}</div><div class="tg wide">${tg.map(x=>`<span class="${INST.includes(x)?'i':''}">${esc(x)}</span>`).join('')}</div><div class="bpm">${s.bpm||'–'}</div><div class="acts"><button type="button" class="pv${s._k===pvK?' on':''}" data-pv="${esc(s._k)}" aria-label="30초 미리듣기" title="30초 미리듣기">🎧</button><button type="button" class="fav" data-fav="${esc(s._k)}" aria-pressed="${favs.has(s._k)}" aria-label="즐겨찾기">${favs.has(s._k)?'★':'☆'}</button><button type="button" data-menu="${esc(s._k)}" aria-label="수정·삭제">⋯</button></div></div>`}).join('')
     :`<div class="empty">${view==='fav'&&!favs.size?'아직 즐겨찾기한 곡이 없어요. 곡 옆의 ☆을 눌러 보세요.':'조건에 맞는 곡이 없어요. 필터를 하나 빼거나 아래에서 새 곡을 찾아보세요.'}</div>`;
   drawDisc()}
 function drawDisc(){const raw=$('q').value.trim(),box=$('disc');if(!sel.size&&!raw){box.hidden=true;return}box.hidden=false;
-  const kw=([...sel].map(x=>JP[x]??x).filter(Boolean).join(' ')+' '+raw+' '+(view==='cn'?'中華風':'和風')).trim();
+  const kw=([...sel].map(x=>JP[x]??x).filter(Boolean).join(' ')+' '+raw+' '+(view==='cn'?'中華風':view==='lat'?'latin pop':'和風')).trim();
   const g='https://www.google.com/search?q='+encodeURIComponent(kw+' 曲 おすすめ');
   box.innerHTML=`<div><b>이 조건으로 새 곡 찾기</b><span>${esc(kw)}</span></div><div class="lk"><a href="${g}" target="_blank" rel="noopener">구글</a><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(kw)}" target="_blank" rel="noopener">유튜브</a><a href="https://open.spotify.com/search/${encodeURIComponent(kw)}" target="_blank" rel="noopener">스포티파이</a></div>`}
-function drawDetail(){const box=$('detail'),s=curK&&find(curK);
+function drawDetail(){const box=$('detail'),s=curK&&find(curK);document.body.classList.toggle('dsel',!!s);
   if(!s){box.innerHTML=`<p class="hint" style="margin-top:40px;text-align:center">곡을 누르면 여기에 정보가 나오고<br>바로 들을 수 있어요.</p>`;box.hidden=window.innerWidth<=1100;return}
   box.hidden=false;const id=ytId(s.yt),kr=(KR[s.t]||'').split('|')[0];
   const sims=everything().filter(x=>x._k!==s._k&&(x.st||'wa')===(s.st||'wa')).map(x=>({x,v:sim(s,x).v})).filter(r=>r.v>0).sort((a,b)=>b.v-a.v).slice(0,5);
@@ -541,19 +606,20 @@ ${id?(playing?'':`<button type="button" class="big" data-play="1">▶ 바로 재
 <div><p class="hint" style="margin:0 0 6px">들을 영상을 찾았으면 주소를 붙여 넣어 두세요. 다음부터 여기서 바로 재생되고 표지도 바뀌어요.</p><div class="ytset"><input id="ytIn" placeholder="유튜브 주소 붙여넣기" aria-label="유튜브 주소"><button type="button" data-ytsave="1">저장</button></div></div>`}
 ${id?`<button type="button" class="radio" data-radio="${esc(s._k)}">📻 이 곡으로 라디오 (비슷한 곡 이어 듣기)</button><a class="src" href="${ytLink(s)}" target="_blank" rel="noopener">유튜브에서 열기 ↗</a>`:''}
 <button type="button" class="pvbig" data-pv="${esc(s._k)}">🎧 30초 미리듣기</button>
+<button type="button" class="pvbig" data-ref="${esc(s._k)}">🎛 레퍼런스에 담기</button>
 <div class="meta"><div>BPM<b>${s.bpm||'–'}</b></div><div>템포<b>${s.bpm?(s.half?'두 가지로 표기':tempoOf(s.bpm)):'–'}</b></div></div>
 <p class="desc">${esc(s.n||'설명이 아직 없어요.')}</p>
 <div class="dtags">${s.g.map(x=>`<button type="button" class="tag${INST.includes(x)?' i':''}" data-t="${esc(x)}">${esc(x)}</button>`).join('')}</div>
 ${sims.length?`<h3 class="simh">비슷한 곡</h3><div>${sims.map(r=>`<button type="button" class="simrow" data-k="${esc(r.x._k)}"><img class="cov" src="${cover(r.x)}" data-fb="${gen(r.x)}" alt=""><span>${esc(r.x.t)}<small>${esc(r.x.a)}${r.x.bpm?' · '+r.x.bpm:''}</small></span></button>`).join('')}</div>`:''}
 ${s.src?`<a class="src" href="${esc(s.src)}" target="_blank" rel="noopener">정보 출처 ↗</a>`:''}`}
-function drawNav(){const E=everything();$('cWa').textContent=E.filter(s=>(s.st||'wa')==='wa').length;$('cCn').textContent=E.filter(s=>s.st==='cn').length;$('cFav').textContent=favs.size||'';
+function drawNav(){const E=everything();$('cWa').textContent=E.filter(s=>(s.st||'wa')==='wa').length;$('cCn').textContent=E.filter(s=>s.st==='cn').length;$('cLat').textContent=E.filter(s=>s.st==='lat').length;$('cRef').textContent=refs.length||'';$('cFav').textContent=favs.size||'';
   document.querySelectorAll('[data-v]').forEach(a=>{if(a.dataset.v===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const n=Object.values(edits).filter(e=>e&&e.hidden).length;$('unhideBtn').hidden=!n;$('unhideTxt').textContent=`숨긴 곡 ${n}개 되돌리기`;
   $('title').innerHTML=view==='fav'?'즐겨찾기 <button type="button" class="pa ghost2" id="favYt" style="vertical-align:middle">＋ 유튜브 재생목록</button>':'둘러보기';$('tiles').hidden=view==='fav'}
-function draw(){drawNav();drawTiles();drawPills();drawList();drawDetail();drawFavRec()}
+function draw(){drawNav();if(view==='ref'){drawBoard();drawDetail();return}drawTiles();drawPills();drawList();drawDetail();drawFavRec()}
 
 // 화면 전환
-function setView(){view=location.hash==='#china'?'cn':location.hash==='#favs'?'fav':'wa';document.body.classList.toggle('cn',view==='cn');sel.clear();draw()}
+function setView(){const hs=location.hash;view=hs==='#china'?'cn':hs==='#latin'?'lat':hs==='#favs'?'fav':hs==='#refs'?'ref':'wa';document.body.classList.toggle('cn',view==='cn');document.body.classList.toggle('lat',view==='lat');sel.clear();$('browse').hidden=view==='ref';$('board').hidden=view!=='ref';$('main').querySelector('.top').hidden=view==='ref';document.body.classList.toggle('vref',view==='ref');draw()}
 addEventListener('hashchange',setView);
 
 // 필터 창
@@ -578,7 +644,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
     if(a==='edit')openEdit(k);else if(a==='del')delSong(k);
     else if(a==='fav'){favs.has(k)?favs.delete(k):favs.add(k);store('favs',[...favs]);draw();toast(favs.has(k)?`「${s.t}」을(를) 즐겨찾기에 넣었어요.`:`「${s.t}」을(를) 즐겨찾기에서 뺐어요.`)}
     else if(a==='play'){if(ytId(s.yt)){curK=k;playing=true;draw()}else window.open(ytLink(s),'_blank','noopener')}
-    else if(a==='radio')radio(s);else if(a==='pv')preview(s);return}
+    else if(a==='radio')radio(s);else if(a==='ref')openRef(k);else if(a==='pv')preview(s);return}
   const tg=t.closest('[data-t]');if(tg&&!t.closest('#fdlg')){const x=tg.dataset.t;sel.has(x)?sel.delete(x):sel.add(x);if(window.innerWidth<=1100&&tg.closest('#detail'))curK=null;draw();return}
   if(t.closest('[data-open]')){drawFilter();$('fdlg').showModal();return}
   if(t.closest('[data-fast]')){if(bMin>=150){bMin=60;bMax=240}else{bMin=150;bMax=240;bNo=false}draw();return}
@@ -596,7 +662,7 @@ $('q').addEventListener('input',()=>{drawList()});
 $('sort').onchange=e=>{sortBy=e.target.value;drawList()};
 
 // 수정·삭제·추가
-function openMenu(k,x,y){if(!k)return;menuK=k;const m=$('menu');const s=find(k);$('mFav').textContent=favs.has(k)?'★ 즐겨찾기에서 빼기':'☆ 즐겨찾기에 추가';m.hidden=false;m.style.left=Math.max(6,Math.min(x,innerWidth-190))+'px';m.style.top=Math.max(6,Math.min(y,innerHeight-270))+'px'}
+function openMenu(k,x,y){if(!k)return;menuK=k;const m=$('menu');const s=find(k);$('mFav').textContent=favs.has(k)?'★ 즐겨찾기에서 빼기':'☆ 즐겨찾기에 추가';m.hidden=false;m.style.left=Math.max(6,Math.min(x,innerWidth-190))+'px';m.style.top=Math.max(6,Math.min(y,innerHeight-310))+'px'}
 function setField(k,o){const m=mine.find(x=>key(x)===k);if(m){Object.assign(m,o);store('mine',mine)}else{edits[k]={...(edits[k]||{}),...o};store('edits',edits)}}
 let undoFn=null,tT=0;
 function toast(msg,undo){undoFn=undo||null;$('toastMsg').textContent=msg;$('toastUndo').hidden=!undo;$('toast').hidden=false;clearTimeout(tT);tT=setTimeout(()=>$('toast').hidden=true,8000)}
@@ -606,7 +672,7 @@ function delSong(k){const s=find(k);if(!s)return;if(curK===k)curK=null;
   const prev=edits[k];edits[k]={hidden:1};store('edits',edits);draw();toast(`「${s.t}」을(를) 숨겼어요.`,()=>{prev?edits[k]=prev:delete edits[k];store('edits',edits);draw()})}
 let editK=null;
 function openEdit(k){const s=k&&find(k);editK=k||null;$('eT').textContent=s?'정보 수정':'곡 추가';
-  $('eTi').value=s?.t||'';$('eA').value=s?.a||'';$('eS').value=s?.st||(view==='cn'?'cn':'wa');$('eG').value=s?(s.g.filter(x=>!(s.bpm&&GROUPS['템포'].includes(x)))).join(', '):'';
+  $('eTi').value=s?.t||'';$('eA').value=s?.a||'';$('eS').value=s?.st||(view==='cn'?'cn':view==='lat'?'lat':'wa');$('eG').value=s?(s.g.filter(x=>!(s.bpm&&GROUPS['템포'].includes(x)))).join(', '):'';
   $('ac').hidden=true;$('acNote').textContent=s?'':'곡명을 입력하면 iTunes·Deezer에서 후보를 찾고, 고르면 VocaDB·위키백과까지 뒤져 정보를 채워 줘요.';$('eB').value=s?.bpm||'';$('eY').value=s?.yt?'https://youtu.be/'+ytId(s.yt):'';$('eN').value=s?.n||'';$('eReset').hidden=!(s&&edits[k]);$('edlg').showModal()}
 $('eCancel').onclick=()=>$('edlg').close();
 $('eReset').onclick=()=>{delete edits[editK];store('edits',edits);$('edlg').close();draw()};
@@ -621,17 +687,17 @@ $('addBtn').onclick=()=>openEdit(null);
 $('unhideBtn').onclick=()=>{for(const k in edits)if(edits[k]?.hidden)delete edits[k];store('edits',edits);draw()};
 
 // ===== 연속 재생 · 라디오 (유튜브 기본 플레이어 + 메시지 연동) =====
-let Q=[],qi=0,qName='',ytFrame=null,ytState=-1;
+let Q=[],qi=0,qName='',ytFrame=null,ytState=-1,qStart=[],ytTime=0;
 const YTP={pauseVideo:()=>ytCmd('pauseVideo')};
 function ytCmd(f,a=[]){try{ytFrame&&ytFrame.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a}),'*')}catch(e){}}
 function loadAt(i){qi=i;const ids=Q.map(s=>ytId(s.yt));const rest=ids.slice(i+1).concat(ids.slice(0,i)).slice(0,49);
-  const src=`https://www.youtube.com/embed/${ids[i]}?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${rest.length?'&playlist='+rest.join(','):''}`;
+  const st0=qStart[i]?'&start='+Math.floor(qStart[i]):'';const src=`https://www.youtube.com/embed/${ids[i]}?autoplay=1${st0}&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${rest.length?'&playlist='+rest.join(','):''}`;
   const box=$('dockVideo');box.innerHTML=`<iframe src="${src}" title="재생 중인 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
   ytFrame=box.firstChild;ytState=-1;ytFrame.addEventListener('load',()=>{try{ytFrame.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*')}catch(e){}});drawDock()}
 addEventListener('message',e=>{if(!/youtube\.com$/.test(new URL(e.origin||'http://x').hostname))return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(err){return}
-  const info=d&&d.info;if(!info)return;if(typeof info.playerState==='number')ytState=info.playerState;
+  const info=d&&d.info;if(!info)return;if(typeof info.playerState==='number')ytState=info.playerState;if(typeof info.currentTime==='number')ytTime=info.currentTime;
   const vid=info.videoData&&info.videoData.video_id;if(vid){const i=Q.findIndex(s=>ytId(s.yt)===vid);if(i>=0&&i!==qi){qi=i}}drawDock()});
-function playQueue(list,name,start=0){AU.pause();pvK=null;pvQ=null;Q=list.filter(s=>ytId(s.yt));if(!Q.length){toast('재생할 수 있는 영상이 없어요.');return}
+function playQueue(list,name,start=0){qStart=[];ptQ=null;clearTimeout(ptTimer);AU.pause();pvK=null;pvQ=null;Q=list.filter(s=>ytId(s.yt));if(!Q.length){toast('재생할 수 있는 영상이 없어요.');return}
   qName=name;if(playing){playing=false;drawDetail()}$('dock').hidden=false;if($('pip').hidden&&innerWidth<=760)$('pip').classList.add('min');$('pip').hidden=false;document.body.classList.add('docked');loadAt(Math.max(0,Math.min(start,Q.length-1)))}
 function step(d){if(!Q.length)return;const n=qi+d;if(n<0||n>=Q.length){if(d>0)toast(`${qName} 재생이 끝났어요.`);return}loadAt(n)}
 function drawDock(){if(!Q.length)return;const s=Q[qi],pl=ytState===1||ytState===3;
@@ -675,7 +741,8 @@ $('eTi').addEventListener('input',()=>{if(editK)return;clearTimeout(acT);const q
 async function suggest(q){const box=$('ac');const have=everything().filter(s=>s.t.includes(q)).slice(0,3);
   const head=have.map(s=>`<div class="aci have">이미 목록에 있어요: <b>${esc(s.t)}</b> · ${esc(s.a)}</div>`).join('');
   box.hidden=false;box.innerHTML=head+'<div class="aci hint">iTunes·Deezer에서 찾는 중…</div>';
-  const [it,dz]=await Promise.allSettled([getJ('https://itunes.apple.com/search?country=JP&lang=ja_jp&entity=song&limit=6&term='+encodeURIComponent(q)),jsonp('https://api.deezer.com/search?limit=6&q='+encodeURIComponent(q))]);
+  const store=/[\uac00-\ud7a3]/.test(q)||view==='lat'?'country=KR':'country=JP&lang=ja_jp';
+  const [it,dz]=await Promise.allSettled([getJ('https://itunes.apple.com/search?'+store+'&entity=song&limit=6&term='+encodeURIComponent(q)),jsonp('https://api.deezer.com/search?limit=6&q='+encodeURIComponent(q))]);
   const items=[];const seen=new Set();
   if(it.status==='fulfilled')(it.value.results||[]).forEach(x=>{const k=loose2(x.trackName)+'|'+loose2(x.artistName);if(seen.has(k))return;seen.add(k);items.push({t:x.trackName,a:x.artistName,img:x.artworkUrl60,al:x.collectionName,src:'iTunes'})});
   if(dz.status==='fulfilled')((dz.value&&dz.value.data)||[]).forEach(x=>{const a=x.artist&&x.artist.name;if(items.some(y=>sameArtist(y.a,a)&&(loose2(y.t)===loose2(x.title))))return;items.push({t:x.title,a,img:x.album&&x.album.cover_small,al:x.album&&x.album.title,src:'Deezer'})});
@@ -733,7 +800,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
 
 // ===== 즐겨찾기와 비슷한 곡 추천 =====
 function drawFavRec(){const box=$('frec');const F=everything().filter(s=>favs.has(s._k));if(!F.length){box.hidden=true;return}
-  const vw=view==='fav'?null:view;
+  const vw=view==='fav'||view==='ref'?null:view;
   const sc=everything().filter(s=>!favs.has(s._k)&&!(edits[s._k]&&edits[s._k].hidden)&&(!vw||(s.st||'wa')===vw)).map(s=>{let best=null,tot=0;F.forEach(f=>{const r=sim(f,s);tot+=r.v;if(!best||r.v>best.v)best={v:r.v,f,sh:r.sh}});return{s,v:best.v*0.7+tot/F.length*0.3,best}}).filter(r=>r.best.v>0.25).sort((a,b)=>b.v-a.v).slice(0,8);
   if(!sc.length){box.hidden=true;return}box.hidden=false;
   box.innerHTML=`<div class="frh"><h2 id="frecT">★ 즐겨찾기와 비슷한 곡</h2><span class="hint">즐겨찾기 ${F.length}곡의 악기·장르·BPM을 바탕으로 골랐어요</span>${sc.some(r=>ytId(r.s.yt))?`<span class="frb"><button type="button" class="pa" id="frPlay">▶ 이어 듣기</button><button type="button" class="pa ghost2" id="frYt">＋ 유튜브 재생목록</button></span>`:''}</div>
@@ -750,15 +817,64 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
   if(t.closest('#frYt')){openYtList(window.__frec||[],'즐겨찾기 추천');return}
   if(t.closest('#favYt')){openYtList(everything().filter(s=>favs.has(s._k)),'즐겨찾기')}});
 
+// ===== 레퍼런스 보드 (와풍 · EDM · 라틴팝) =====
+const BOARDS=[{id:'wa',name:'와풍 레퍼런스',ic:'🌸',sub:'악기 · 음계 · 리듬',acc:'#ff7a59',asp:['악기 소리','음계·멜로디','리듬·장단','편곡']},
+ {id:'edm',name:'EDM 레퍼런스',ic:'⚡',sub:'드롭 · 신스 · 베이스 · 구성',acc:'#5ad1ff',asp:['드롭','빌드업','신스','베이스','믹스']},
+ {id:'lat',name:'라틴팝 레퍼런스',ic:'💃',sub:'리듬 · 기타 · 브라스 · 보컬',acc:'#ffd166',asp:['리듬(뎀보우·클라베)','기타','브라스·퍼커션','보컬','구성']}];
+const SEED_REFS=[['wa','起死回生','악기 소리','츠가루샤미센·와다이코 합주'],['wa','雪影ぼうし','악기 소리','고토와 샤쿠하치 음색'],['wa','凛として咲く花の如く','음계·멜로디','일본 음계 멜로디'],['wa','百鬼祭','리듬·장단','마츠리풍 리듬'],
+ ['edm','花と、雪と、ドラムンベース。','드롭','드럼앤베이스 드롭'],['edm','バンブーディスコ','신스','퓨처베이스 코드 신스'],['edm','極楽浄土','베이스','와풍 멜로디 아래 댄스 베이스'],['edm','ダブステ列島恋物語','베이스','와블 베이스와 와풍 소리 섞기'],
+ ['lat','Despacito','리듬(뎀보우·클라베)','레게톤 뎀보우 리듬'],['lat','La Bicicleta','리듬(뎀보우·클라베)','바예나토 리듬과 아코디언'],['lat','Bailando','기타','스패니시 기타 리프'],['lat','Vivir Mi Vida','브라스·퍼커션','살사 브라스와 퍼커션']];
+let refs=load('refs',null);
+if(!refs){refs=[];SEED_REFS.forEach(([b,t,asp,memo])=>{const s=SONGS.find(x=>x.t===t);if(s)refs.push({id:Math.random().toString(36).slice(2,9),b,k:key(s),pts:[{asp,sec:null,memo}]})});store('refs',refs)}
+const saveRefs=()=>store('refs',refs);
+let bTab='wa',bAsp={wa:'',edm:'',lat:''},ptQ=null,ptTimer=0;
+const fmt=s=>s==null?'':Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const parseT=v=>{v=String(v||'').trim();if(!v)return null;const m=v.match(/^(\d+):(\d{1,2})$/);if(m)return +m[1]*60+ +m[2];const n=parseFloat(v);return isFinite(n)?Math.round(n):null};
+function drawBoard(){const box=$('board');const cols=BOARDS.map(B=>{const list=refs.filter(r=>r.b===B.id).map(r=>({r,s:find(r.k)})).filter(x=>x.s);
+    const shown=list.filter(x=>!bAsp[B.id]||x.r.pts.some(p=>p.asp===bAsp[B.id]));
+    return `<section class="bcol${B.id===bTab?' on':''}" style="--a:${B.acc}" data-bcol="${B.id}"><div class="bch"><h2>${B.ic} ${esc(B.name)}</h2><span class="bn">${esc(B.sub)}</span><span style="flex:1"></span>${list.length?`<button type="button" class="pa ghost2 sm" data-bplay="${B.id}" title="담아 둔 구간을 30초씩 이어 들어요">⏱ 구간 이어 듣기</button>`:''}</div>
+<div class="bfl"><button type="button" data-basp="${B.id}|" aria-pressed="${!bAsp[B.id]}">전체 ${list.length}</button>${B.asp.map(a=>{const n=list.filter(x=>x.r.pts.some(p=>p.asp===a)).length;return n?`<button type="button" data-basp="${B.id}|${esc(a)}" aria-pressed="${bAsp[B.id]===a}">${esc(a)} ${n}</button>`:''}).join('')}</div>
+<div class="bgrid">${shown.map(({r,s})=>`<article class="bc" data-k="${esc(s._k)}"><div class="bth"><img src="${cover(s,1)}" data-fb="${gen(s)}" alt=""><button type="button" class="bpl" data-pt="${r.id}|0" aria-label="${esc(s.t)} 재생">▶</button><button type="button" class="brm" data-rrm="${r.id}" aria-label="보드에서 빼기" title="보드에서 빼기">✕</button></div>
+<div class="bcb"><b>${esc(s.t)}</b><small>${esc(s.a)}${s.bpm?' · BPM '+s.bpm:''}</small></div><div class="pts">${r.pts.map((p,i)=>`<button type="button" class="pt" data-pt="${r.id}|${i}"><em>${p.sec!=null?fmt(p.sec):'▶'}</em>${esc(p.asp)}${p.memo?' · '+esc(p.memo):''}<span class="px" data-prm="${r.id}|${i}" role="button" aria-label="이 구간 지우기">✕</span></button>`).join('')}<button type="button" class="padd" data-radd="${esc(s._k)}|${B.id}">＋ 구간 추가</button></div></article>`).join('')||`<p class="hint bempty">아직 담은 곡이 없어요. 곡을 우클릭하고 ‘🎛 레퍼런스에 담기’를 누르세요.</p>`}</div></section>`}).join('');
+  box.innerHTML=`<div class="bhd"><div><h1>레퍼런스 보드</h1><p class="sub">곡을 ‘무엇을 참고할지’와 함께 담아 두는 곳 · 구간을 누르면 그 시간부터 재생돼요</p></div><span style="flex:1"></span>${refs.length?'<button type="button" class="pa" data-bplay="all">⏱ 모든 구간 이어 듣기</button>':''}</div>
+<nav class="btabs" aria-label="보드">${BOARDS.map(B=>`<button type="button" data-btab="${B.id}" aria-pressed="${B.id===bTab}">${B.ic} ${B.name.replace(' 레퍼런스','')} ${refs.filter(r=>r.b===B.id).length}</button>`).join('')}</nav><div class="bcols">${cols}</div>`}
+function playPoints(list,name){if(!list.length){toast('재생할 수 있는 구간이 없어요.');return}clearTimeout(ptTimer);ptQ={list,i:0};Q=list.map(x=>x.s);qStart=list.map(x=>x.sec||0);qName=name;
+  AU.pause();pvK=null;pvQ=null;if(playing){playing=false;drawDetail()}$('dock').hidden=false;if($('pip').hidden&&innerWidth<=760)$('pip').classList.add('min');$('pip').hidden=false;document.body.classList.add('docked');loadAt(0);armPt()}
+function armPt(){clearTimeout(ptTimer);if(!ptQ)return;ptTimer=setTimeout(()=>{if(!ptQ)return;if(qi+1<Q.length)loadAt(qi+1);else{ptQ=null;toast('구간 이어 듣기를 마쳤어요.');ytCmd('pauseVideo');return}armPt()},30000)}
+function ptList(boardId){return refs.filter(r=>boardId==='all'||r.b===boardId).flatMap(r=>{const s=find(r.k);return s&&ytId(s.yt)?r.pts.filter(p=>boardId==='all'||!bAsp[boardId]||p.asp===bAsp[boardId]).map(p=>({s,sec:p.sec})):[]})}
+// 담기 창
+let rdK=null,rdEdit=null;
+function openRef(k,b){const s=find(k);if(!s)return;rdK=k;$('rdSong').textContent=s.t+' · '+s.a;rdB(b||(s.st==='lat'?'lat':s.g.includes('EDM·전자음')&&!s.g.some(x=>INST.includes(x))?'edm':'wa'));$('rdT').value=Q.length&&Q[qi]&&Q[qi]._k===k&&ytTime?fmt(ytTime):'';$('rdM').value='';$('rdlg').showModal()}
+function rdB(b){$('rdlg').dataset.b=b;document.querySelectorAll('[data-rdb]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.rdb===b));const B=BOARDS.find(x=>x.id===b);
+  $('rdAsp').innerHTML=B.asp.map((a,i)=>`<button type="button" class="chip" data-rda="${esc(a)}" aria-pressed="${i===0}">${esc(a)}</button>`).join('');$('rdSave').textContent=B.name+'에 담기'}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+  const rb=t.closest('[data-rdb]');if(rb){rdB(rb.dataset.rdb);return}
+  const ra=t.closest('[data-rda]');if(ra){document.querySelectorAll('[data-rda]').forEach(x=>x.setAttribute('aria-pressed',x===ra));return}
+  if(t.closest('#rdNow')){if(Q.length&&Q[qi]&&Q[qi]._k===rdK&&ytTime)$('rdT').value=fmt(ytTime);else toast('이 곡을 하단 플레이어로 재생 중일 때 쓸 수 있어요.');return}
+  if(t.closest('#rdCancel')){$('rdlg').close();return}
+  if(t.closest('#rdSave')){const b=$('rdlg').dataset.b,asp=(document.querySelector('[data-rda][aria-pressed=true]')||{}).dataset?.rda||'',sec=parseT($('rdT').value),memo=$('rdM').value.trim();
+    let r=refs.find(x=>x.k===rdK&&x.b===b);if(!r){r={id:Math.random().toString(36).slice(2,9),b,k:rdK,pts:[]};refs.push(r)}r.pts.push({asp,sec,memo});r.pts.sort((x,y)=>(x.sec??-1)-(y.sec??-1));saveRefs();$('rdlg').close();
+    const B=BOARDS.find(x=>x.id===b);toast(`${B.name}에 담았어요.`);if(view==='ref'){bTab=b;drawBoard()}return}
+  const bt=t.closest('[data-btab]');if(bt){bTab=bt.dataset.btab;drawBoard();return}
+  const ba=t.closest('[data-basp]');if(ba){const [b,a]=ba.dataset.basp.split('|');bAsp[b]=a;drawBoard();return}
+  const px=t.closest('[data-prm]');if(px){e.stopPropagation();const [id,i]=px.dataset.prm.split('|');const r=refs.find(x=>x.id===id);if(r){r.pts.splice(+i,1);if(!r.pts.length)refs=refs.filter(x=>x!==r);saveRefs();drawBoard()}return}
+  const pt=t.closest('[data-pt]');if(pt){const [id,i]=pt.dataset.pt.split('|');const r=refs.find(x=>x.id===id),s=r&&find(r.k);if(!s)return;if(!ytId(s.yt)){window.open(ytLink(s),'_blank','noopener');return}
+    const p=r.pts[+i]||r.pts[0];ptQ=null;clearTimeout(ptTimer);playPoints([{s,sec:p?p.sec:0}],'레퍼런스');ptQ=null;clearTimeout(ptTimer);return}
+  const rr=t.closest('[data-rrm]');if(rr){const i=refs.findIndex(x=>x.id===rr.dataset.rrm);if(i<0)return;const c=refs[i];refs.splice(i,1);saveRefs();drawBoard();toast('보드에서 뺐어요.',()=>{refs.splice(i,0,c);saveRefs();drawBoard()});return}
+  const rad=t.closest('[data-radd]');if(rad){const [k,b]=rad.dataset.radd.split('|');openRef(k,b);return}
+  const bp=t.closest('[data-bplay]');if(bp){const id=bp.dataset.bplay;playPoints(ptList(id),id==='all'?'모든 구간':BOARDS.find(x=>x.id===id).name);return}
+  const rf=t.closest('[data-ref]');if(rf){openRef(rf.dataset.ref);return}
+});
+
 // 백업
 $('backupBtn').onclick=()=>$('bdlg').showModal();$('bClose').onclick=()=>$('bdlg').close();
-$('bExport').onclick=()=>{const blob=new Blob([JSON.stringify({v:1,mine,edits,favs:[...favs]},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='wa-index-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
-$('bImport').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(Array.isArray(d.mine))mine=d.mine;if(d.edits&&typeof d.edits==='object')edits=d.edits;if(Array.isArray(d.favs))favs=new Set(d.favs.map(String));
+$('bExport').onclick=()=>{const blob=new Blob([JSON.stringify({v:2,mine,edits,favs:[...favs],refs},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='wa-index-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('bImport').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(Array.isArray(d.mine))mine=d.mine;if(d.edits&&typeof d.edits==='object')edits=d.edits;if(Array.isArray(d.favs))favs=new Set(d.favs.map(String));if(Array.isArray(d.refs)){refs=d.refs;saveRefs()}
   store('mine',mine);store('edits',edits);store('favs',[...favs]);hayCache.clear();$('bdlg').close();draw();toast('백업을 불러왔어요.')}catch(err){toast('백업 파일을 읽지 못했어요.')}e.target.value=''};
 
 // 자동 업데이트로 추가된 곡 (같은 폴더의 songs.json)
 fetch('songs.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(d=>{if(!Array.isArray(d))return;
-  extra=d.filter(x=>x&&x.t&&x.a).map(x=>({t:String(x.t),a:String(x.a),g:Array.isArray(x.g)?x.g.map(String):[],n:String(x.n||''),bpm:Number(x.bpm)||undefined,st:x.st==='cn'?'cn':'wa',src:/^https:\/\//.test(x.src||'')?x.src:undefined,yt:ytId(x.yt)||undefined,ts:Date.parse(x.found||'')||0,bot:true}));
+  extra=d.filter(x=>x&&x.t&&x.a).map(x=>({t:String(x.t),a:String(x.a),g:Array.isArray(x.g)?x.g.map(String):[],n:String(x.n||''),bpm:Number(x.bpm)||undefined,st:['cn','lat'].includes(x.st)?x.st:'wa',src:/^https:\/\//.test(x.src||'')?x.src:undefined,yt:ytId(x.yt)||undefined,ts:Date.parse(x.found||'')||0,bot:true}));
   const have=new Set(SONGS.map(s=>s.t));extra=extra.filter(x=>!have.has(x.t));
   if(extra.length){$('autoNote').textContent=`자동 검색으로 추가된 곡 ${extra.length}곡`;hayCache.clear();draw()}}).catch(()=>{});
 
