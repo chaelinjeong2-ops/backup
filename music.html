@@ -179,6 +179,30 @@ dialog::backdrop{background:rgba(5,7,15,.6)}
   .row .bpm{grid-column:3;grid-row:1;font-size:13px}.row .acts{grid-column:3;grid-row:2;margin-top:-10px}.row .tt{grid-row:1/3}.row .cov{grid-row:1/3}
   .detail{left:0;top:auto;width:auto;max-height:88vh;border-radius:20px 20px 0 0;border-left:none}
   dialog{width:100vw;max-height:92vh;margin:auto 0 0;border-radius:20px 20px 0 0}}
+/* 버튼 통일: 주 버튼(주황) · 보조 버튼(테두리) 두 가지만 */
+.pa,.ghost,.apply,.big,.pvbig,.radio,.ytset button,.toast button,.disc a,.pbtn,.plbtn{--h:40px;min-height:var(--h);height:auto;padding:0 16px;border-radius:999px;font-weight:700;font-size:14px;line-height:1.2;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,filter .15s}
+.pa,.apply,.big,.toast button{background:var(--acc);color:#fff}
+.pa:hover,.apply:hover,.big:hover,.toast button:hover{filter:brightness(1.08)}
+.ghost,.pa.ghost2,.pvbig,.radio,.ytset button,.disc a,.pbtn,.plbtn{background:var(--hi);color:var(--ink);border-color:var(--line)}
+.ghost:hover,.pa.ghost2:hover,.pvbig:hover,.radio:hover,.ytset button:hover,.disc a:hover,.pbtn:hover,.plbtn:hover{border-color:var(--acc);filter:none}
+.pvbig.on{background:#2a1c40;border-color:var(--acc)}
+.pa.sm,.plbtn.sm{--h:32px;font-size:12px;padding:0 12px}
+.apply,.big,.row2 .ghost{--h:46px;font-size:15px}.apply,.big{font-weight:800}
+.row2 .ghost,.row2 .apply{padding:0 22px!important}
+.pbtn{--h:48px}.toast button{--h:34px;padding:0 14px}
+.ytset button{--h:42px;border-radius:999px}
+@media (max-width:760px){.pbtn{--h:40px}}
+/* 재생목록 */
+.plbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:12px 0 6px}
+.plbar .chip{margin:0}.plbar .chip.new{background:none;border:1px dashed var(--line);color:var(--mut)}
+.nav.sub{padding-left:34px;font-size:14px;min-height:38px}
+.pll{display:grid;gap:6px;max-height:46vh;overflow-y:auto}
+.pli{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--hi);border:1px solid var(--line);text-align:left;color:var(--ink)}
+.pli .ck{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;flex:none}
+.pli[aria-pressed=true]{border-color:var(--acc)}.pli[aria-pressed=true] .ck{background:var(--acc);border-color:var(--acc);color:#fff}
+.pli small{margin-left:auto;color:var(--mut)}
+.plnew{display:flex;gap:8px}.plnew input{flex:1;height:42px;border-radius:999px;border:1px solid var(--line);background:var(--bg);padding:0 16px;font-size:16px;color:var(--ink)}
+.bact{display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 10px}
 </style>
 </head>
 <body>
@@ -189,6 +213,7 @@ dialog::backdrop{background:rgba(5,7,15,.6)}
     <a class="nav" href="#china" data-v="cn"><span class="ic">🏮</span>차이나풍<span class="ct" id="cCn"></span></a>
     <a class="nav" href="#latin" data-v="lat"><span class="ic">💃</span>라틴팝<span class="ct" id="cLat"></span></a>
     <a class="nav" href="#favs" data-v="fav"><span class="ic">★</span>즐겨찾기<span class="ct" id="cFav"></span></a>
+    <div id="plNav"></div>
     <p class="gl">작업 레퍼런스</p>
     <a class="nav" href="#refs" data-v="ref"><span class="ic">🎛</span>레퍼런스 보드<span class="ct" id="cRef"></span></a>
     <div class="sep"></div>
@@ -213,6 +238,7 @@ dialog::backdrop{background:rgba(5,7,15,.6)}
     <div id="browse">
     <h1 id="title">둘러보기</h1>
     <div class="sub" id="subt">타일을 누르면 바로 걸러져요 · 자세한 조건은 ‘필터’에서</div>
+    <div class="plbar" id="plbar" hidden></div>
     <div class="tiles" id="tiles"></div>
     <div class="pills" id="pills"></div>
     <div class="bar"><span id="count"></span><span class="pbar"><button type="button" class="pa" id="playAll">▶ 전체 재생</button><button type="button" class="pa ghost2" id="shuf">🔀 셔플</button><button type="button" class="pa ghost2" id="ytList" title="이 목록을 유튜브 재생목록으로 열기">＋ 유튜브 재생목록</button><button type="button" class="pa ghost2" id="skim" title="목록의 곡을 15초씩 이어서 미리 들어요">🎧 훑어 듣기</button></span></div>
@@ -229,6 +255,8 @@ dialog::backdrop{background:rgba(5,7,15,.6)}
 
 <div class="menu" id="menu" hidden role="menu">
   <button type="button" data-act="fav" role="menuitem" id="mFav">☆ 즐겨찾기에 추가</button>
+  <button type="button" data-act="pl" role="menuitem">📂 재생목록에 담기…</button>
+  <button type="button" data-act="plrm" role="menuitem" id="mPlRm" hidden>➖ 이 재생목록에서 빼기</button>
   <button type="button" data-act="play" role="menuitem">▶ 바로 재생</button>
   <button type="button" data-act="radio" role="menuitem">📻 이 곡으로 라디오</button>
   <button type="button" data-act="pv" role="menuitem">🎧 30초 미리듣기</button>
@@ -250,7 +278,7 @@ dialog::backdrop{background:rgba(5,7,15,.6)}
   <div class="dh"><h3 id="eT">정보 수정</h3></div>
   <label>곡명<input id="eTi" required autocomplete="off" placeholder="곡명을 입력하면 후보가 떠요"></label>
   <div class="ac" id="ac" hidden></div><p class="hint" id="acNote" style="margin:-4px 0 0"></p>
-  <label>가수<input id="eA" required></label>
+  <label>가수<input id="eA" required autocomplete="off" placeholder="가수까지 적으면 후보가 좁혀져요"></label>
   <label>화면<select id="eS"><option value="wa">와풍</option><option value="cn">차이나풍</option><option value="lat">라틴팝</option></select></label>
   <label>태그 (쉼표로 구분)<input id="eG" placeholder="예: 샤미센, EDM·전자음"></label>
   <label>BPM<input id="eB" inputmode="numeric"></label>
@@ -267,6 +295,17 @@ dialog::backdrop{background:rgba(5,7,15,.6)}
   <label>메모<input id="rdM" placeholder="예: 사이드체인 베이스가 멜로디를 받쳐 줌"></label></div>
   <div class="row2"><button type="button" class="ghost" id="rdCancel">취소</button><button type="button" class="apply" style="padding:0 22px" id="rdSave">담기</button></div>
 </div></dialog>
+<dialog id="pldlg" aria-labelledby="plH"><div class="dw">
+  <div class="dh"><h3 id="plH">재생목록에 담기</h3></div><p class="hint" id="plSong" style="margin:-6px 0 0"></p>
+  <div class="pll" id="plList"></div>
+  <div class="plnew"><input id="plNew" placeholder="새 재생목록 이름 (예: 작업용, 드라이브)" autocomplete="off"><button type="button" class="plbtn" id="plMake">＋ 만들기</button></div>
+  <div class="row2"><button type="button" class="apply" id="plDone">완료</button></div>
+</div></dialog>
+<dialog id="pndlg" aria-labelledby="pnH"><form class="dw form" id="pnForm" method="dialog">
+  <div class="dh"><h3 id="pnH">새 재생목록</h3></div>
+  <label>이름<input id="pnName" required autocomplete="off" placeholder="예: 작업용, 드라이브"></label>
+  <div class="row2"><button type="button" class="ghost" id="pnCancel">취소</button><button type="submit" class="apply">저장</button></div>
+</form></dialog>
 <dialog id="bdlg" aria-labelledby="bT"><div class="dw">
   <div class="dh"><h3 id="bT">백업 · 다른 기기로 옮기기</h3></div>
   <p class="hint" style="margin:0">즐겨찾기, 직접 추가한 곡, 수정·숨김, 유튜브 주소가 파일 하나에 담겨요. 다른 기기에서 ‘가져오기’로 불러오면 그대로 이어서 쓸 수 있어요.</p>
@@ -547,12 +586,14 @@ const LS='waIndexGH';
 const load=(k,d)=>{try{const v=localStorage.getItem(LS+k);return v?JSON.parse(v):d}catch(e){return d}};
 const store=(k,v)=>{try{localStorage.setItem(LS+k,JSON.stringify(v))}catch(e){}};
 let mine=load('mine',[]),edits=load('edits',{}),favs=new Set(load('favs',SEED_FAVS)),extra=[];
+let lists=load('lists',[]),curPl='fav';const saveLists=()=>store('lists',lists);const plOf=id=>lists.find(l=>l.id===id);
 const sel=new Set();let view='wa',bMin=60,bMax=240,bNo=true,sortBy='def',menuK=null,curK=null,playing=false;
 const ALLOWED=Object.values(GROUPS).flat();
 const ytId=u=>{u=String(u||'').trim();if(/^[\w-]{11}$/.test(u))return u;const m=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:''};
 const applyEdit=s=>{const k=key(s),e=edits[k];if(!e)return{...s,_k:k};if(e.hidden)return null;return{...s,...e,_k:k,edited:1}};
 const everything=()=>SONGS.concat(extra).map(applyEdit).filter(Boolean).map(norm).concat(mine.map(m=>norm({...m,mine:1,_k:key(m)})));
-const inView=s=>view==='fav'?favs.has(s._k):view==='ref'?true:(s.st||'wa')===view;
+const inPl=k=>curPl==='fav'?favs.has(k):(plOf(curPl)?.keys||[]).includes(k);
+const inView=s=>view==='fav'?inPl(s._k):view==='ref'?true:(s.st||'wa')===view;
 const find=k=>everything().find(s=>s._k===k);
 
 // 표지: 유튜브 썸네일 또는 곡 정보로 만든 그림
@@ -586,10 +627,10 @@ function drawPills(){const p=[...sel].map(x=>`<button type="button" class="pill"
   $('pills').innerHTML=p.length?p.join('')+'<button type="button" class="linkbtn" data-clr="1">모두 지우기</button>':'';
   const n=sel.size+((bMin>60||bMax<240)?1:0);$('fCount').hidden=!n;$('fCount').textContent=n}
 function drawList(){const res=results();
-  $('count').innerHTML=`<b>${res.length}곡</b> · ${view==='cn'?'차이나풍':view==='lat'?'라틴팝':view==='fav'?'즐겨찾기':'와풍'}`;
+  $('count').innerHTML=`<b>${res.length}곡</b> · ${view==='cn'?'차이나풍':view==='lat'?'라틴팝':view==='fav'?esc(curPl==='fav'?'즐겨찾기':plOf(curPl)?.name||''):'와풍'}`;
   $('list').innerHTML=res.length?res.map(s=>{const tg=s.g.filter(x=>!GROUPS['템포'].includes(x)).slice(0,3);const kr=(KR[s.t]||'').split('|')[0];
     return `<div class="row${s._k===curK?' on':''}" role="listitem" tabindex="0" data-k="${esc(s._k)}"><img class="cov" src="${cover(s)}" data-fb="${gen(s)}" alt="" loading="lazy"><div class="tt"><b>${esc(s.t)}${s.bot?'<span class="badge">자동 발견</span>':''}</b><span>${esc(kr||(JPC.test(s.t)?kanaKo(s.t):''))}<i class="ma">${kr||JPC.test(s.t)?' · ':''}${esc(s.a)}</i></span></div><div class="ar">${esc(s.a)}</div><div class="tg wide">${tg.map(x=>`<span class="${INST.includes(x)?'i':''}">${esc(x)}</span>`).join('')}</div><div class="bpm">${s.bpm||'–'}</div><div class="acts"><button type="button" class="pv${s._k===pvK?' on':''}" data-pv="${esc(s._k)}" aria-label="30초 미리듣기" title="30초 미리듣기">🎧</button><button type="button" class="fav" data-fav="${esc(s._k)}" aria-pressed="${favs.has(s._k)}" aria-label="즐겨찾기">${favs.has(s._k)?'★':'☆'}</button><button type="button" data-menu="${esc(s._k)}" aria-label="수정·삭제">⋯</button></div></div>`}).join('')
-    :`<div class="empty">${view==='fav'&&!favs.size?'아직 즐겨찾기한 곡이 없어요. 곡 옆의 ☆을 눌러 보세요.':'조건에 맞는 곡이 없어요. 필터를 하나 빼거나 아래에서 새 곡을 찾아보세요.'}</div>`;
+    :`<div class="empty">${view==='fav'&&curPl!=='fav'&&!(plOf(curPl)?.keys.length)?'이 재생목록은 비어 있어요. 곡을 우클릭하거나 ⋯를 누르고 ‘📂 재생목록에 담기’를 고르세요.':view==='fav'&&!favs.size?'아직 즐겨찾기한 곡이 없어요. 곡 옆의 ☆을 눌러 보세요.':'조건에 맞는 곡이 없어요. 필터를 하나 빼거나 아래에서 새 곡을 찾아보세요.'}</div>`;
   drawDisc()}
 function drawDisc(){const raw=$('q').value.trim(),box=$('disc');if(!sel.size&&!raw){box.hidden=true;return}box.hidden=false;
   const kw=([...sel].map(x=>JP[x]??x).filter(Boolean).join(' ')+' '+raw+' '+(view==='cn'?'中華風':view==='lat'?'latin pop':'和風')).trim();
@@ -606,7 +647,7 @@ ${id?(playing?'':`<button type="button" class="big" data-play="1">▶ 바로 재
 <div><p class="hint" style="margin:0 0 6px">들을 영상을 찾았으면 주소를 붙여 넣어 두세요. 다음부터 여기서 바로 재생되고 표지도 바뀌어요.</p><div class="ytset"><input id="ytIn" placeholder="유튜브 주소 붙여넣기" aria-label="유튜브 주소"><button type="button" data-ytsave="1">저장</button></div></div>`}
 ${id?`<button type="button" class="radio" data-radio="${esc(s._k)}">📻 이 곡으로 라디오 (비슷한 곡 이어 듣기)</button><a class="src" href="${ytLink(s)}" target="_blank" rel="noopener">유튜브에서 열기 ↗</a>`:''}
 <button type="button" class="pvbig" data-pv="${esc(s._k)}">🎧 30초 미리듣기</button>
-<button type="button" class="pvbig" data-ref="${esc(s._k)}">🎛 레퍼런스에 담기</button>
+<button type="button" class="pvbig" data-ref="${esc(s._k)}">🎛 레퍼런스에 담기</button><button type="button" class="pvbig" data-plopen="${esc(s._k)}">📂 재생목록에 담기</button>
 <div class="meta"><div>BPM<b>${s.bpm||'–'}</b></div><div>템포<b>${s.bpm?(s.half?'두 가지로 표기':tempoOf(s.bpm)):'–'}</b></div></div>
 <p class="desc">${esc(s.n||'설명이 아직 없어요.')}</p>
 <div class="dtags">${s.g.map(x=>`<button type="button" class="tag${INST.includes(x)?' i':''}" data-t="${esc(x)}">${esc(x)}</button>`).join('')}</div>
@@ -615,11 +656,18 @@ ${s.src?`<a class="src" href="${esc(s.src)}" target="_blank" rel="noopener">정�
 function drawNav(){const E=everything();$('cWa').textContent=E.filter(s=>(s.st||'wa')==='wa').length;$('cCn').textContent=E.filter(s=>s.st==='cn').length;$('cLat').textContent=E.filter(s=>s.st==='lat').length;$('cRef').textContent=refs.length||'';$('cFav').textContent=favs.size||'';
   document.querySelectorAll('[data-v]').forEach(a=>{if(a.dataset.v===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const n=Object.values(edits).filter(e=>e&&e.hidden).length;$('unhideBtn').hidden=!n;$('unhideTxt').textContent=`숨긴 곡 ${n}개 되돌리기`;
-  $('title').innerHTML=view==='fav'?'즐겨찾기 <button type="button" class="pa ghost2" id="favYt" style="vertical-align:middle">＋ 유튜브 재생목록</button>':'둘러보기';$('tiles').hidden=view==='fav'}
+  if(view==='fav'&&curPl!=='fav'&&!plOf(curPl))curPl='fav';
+  const pl=plOf(curPl);$('title').textContent=view==='fav'?(pl?'📂 '+pl.name:'★ 즐겨찾기'):'둘러보기';$('tiles').hidden=view==='fav';
+  $('subt').textContent=view==='fav'?'재생목록마다 따로 이어 듣거나 유튜브 재생목록으로 열 수 있어요':'타일을 누르면 바로 걸러져요 · 자세한 조건은 ‘필터’에서';
+  const EK=new Set(E.map(s=>s._k)),cnt=l=>l.keys.filter(k=>EK.has(k)).length;
+  $('plbar').hidden=view!=='fav';
+  $('plbar').innerHTML=`<button type="button" class="chip" data-pl="fav" aria-pressed="${curPl==='fav'}">★ 즐겨찾기 <small>${favs.size}</small></button>`+lists.map(l=>`<button type="button" class="chip" data-pl="${l.id}" aria-pressed="${curPl===l.id}">📂 ${esc(l.name)} <small>${cnt(l)}</small></button>`).join('')+`<button type="button" class="chip new" data-plnew="1">＋ 새 재생목록</button>`+(pl?`<span style="flex:1"></span><button type="button" class="plbtn sm" data-plren="1">✎ 이름 바꾸기</button><button type="button" class="plbtn sm" data-pldel="1">🗑 재생목록 삭제</button>`:'');
+  $('plNav').innerHTML=lists.map(l=>`<a class="nav sub" href="#pl-${l.id}"${view==='fav'&&curPl===l.id?' aria-current="page"':''}><span class="ic">📂</span>${esc(l.name)}<span class="ct">${cnt(l)||''}</span></a>`).join('');
+  if(view==='fav'&&curPl!=='fav')document.querySelectorAll('.side [data-v="fav"]').forEach(a=>a.removeAttribute('aria-current'))}
 function draw(){drawNav();if(view==='ref'){drawBoard();drawDetail();return}drawTiles();drawPills();drawList();drawDetail();drawFavRec()}
 
 // 화면 전환
-function setView(){const hs=location.hash;view=hs==='#china'?'cn':hs==='#latin'?'lat':hs==='#favs'?'fav':hs==='#refs'?'ref':'wa';document.body.classList.toggle('cn',view==='cn');document.body.classList.toggle('lat',view==='lat');sel.clear();$('browse').hidden=view==='ref';$('board').hidden=view!=='ref';$('main').querySelector('.top').hidden=view==='ref';document.body.classList.toggle('vref',view==='ref');draw()}
+function setView(){const hs=location.hash;view=hs==='#china'?'cn':hs==='#latin'?'lat':hs==='#favs'||hs.startsWith('#pl-')?'fav':hs==='#refs'?'ref':'wa';curPl=hs.startsWith('#pl-')?hs.slice(4):'fav';document.body.classList.toggle('cn',view==='cn');document.body.classList.toggle('lat',view==='lat');sel.clear();$('browse').hidden=view==='ref';$('board').hidden=view!=='ref';$('main').querySelector('.top').hidden=view==='ref';document.body.classList.toggle('vref',view==='ref');draw()}
 addEventListener('hashchange',setView);
 
 // 필터 창
@@ -644,7 +692,8 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
     if(a==='edit')openEdit(k);else if(a==='del')delSong(k);
     else if(a==='fav'){favs.has(k)?favs.delete(k):favs.add(k);store('favs',[...favs]);draw();toast(favs.has(k)?`「${s.t}」을(를) 즐겨찾기에 넣었어요.`:`「${s.t}」을(를) 즐겨찾기에서 뺐어요.`)}
     else if(a==='play'){if(ytId(s.yt)){curK=k;playing=true;draw()}else window.open(ytLink(s),'_blank','noopener')}
-    else if(a==='radio')radio(s);else if(a==='ref')openRef(k);else if(a==='pv')preview(s);return}
+    else if(a==='radio')radio(s);else if(a==='ref')openRef(k);else if(a==='pl')openPl(k);
+    else if(a==='plrm'){const l=plOf(curPl);if(!l)return;const i=l.keys.indexOf(k);l.keys.splice(i,1);saveLists();draw();toast(`「${s.t}」을(를) ‘${l.name}’에서 뺐어요.`,()=>{l.keys.splice(i,0,k);saveLists();draw()})}else if(a==='pv')preview(s);return}
   const tg=t.closest('[data-t]');if(tg&&!t.closest('#fdlg')){const x=tg.dataset.t;sel.has(x)?sel.delete(x):sel.add(x);if(window.innerWidth<=1100&&tg.closest('#detail'))curK=null;draw();return}
   if(t.closest('[data-open]')){drawFilter();$('fdlg').showModal();return}
   if(t.closest('[data-fast]')){if(bMin>=150){bMin=60;bMax=240}else{bMin=150;bMax=240;bNo=false}draw();return}
@@ -662,7 +711,7 @@ $('q').addEventListener('input',()=>{drawList()});
 $('sort').onchange=e=>{sortBy=e.target.value;drawList()};
 
 // 수정·삭제·추가
-function openMenu(k,x,y){if(!k)return;menuK=k;const m=$('menu');const s=find(k);$('mFav').textContent=favs.has(k)?'★ 즐겨찾기에서 빼기':'☆ 즐겨찾기에 추가';m.hidden=false;m.style.left=Math.max(6,Math.min(x,innerWidth-190))+'px';m.style.top=Math.max(6,Math.min(y,innerHeight-310))+'px'}
+function openMenu(k,x,y){if(!k)return;menuK=k;const m=$('menu');const s=find(k);$('mFav').textContent=favs.has(k)?'★ 즐겨찾기에서 빼기':'☆ 즐겨찾기에 추가';const cp=view==='fav'&&plOf(curPl);$('mPlRm').hidden=!(cp&&cp.keys.includes(k));m.hidden=false;m.style.left=Math.max(6,Math.min(x,innerWidth-190))+'px';m.style.top=Math.max(6,Math.min(y,innerHeight-310))+'px'}
 function setField(k,o){const m=mine.find(x=>key(x)===k);if(m){Object.assign(m,o);store('mine',mine)}else{edits[k]={...(edits[k]||{}),...o};store('edits',edits)}}
 let undoFn=null,tT=0;
 function toast(msg,undo){undoFn=undo||null;$('toastMsg').textContent=msg;$('toastUndo').hidden=!undo;$('toast').hidden=false;clearTimeout(tT);tT=setTimeout(()=>$('toast').hidden=true,8000)}
@@ -673,14 +722,14 @@ function delSong(k){const s=find(k);if(!s)return;if(curK===k)curK=null;
 let editK=null;
 function openEdit(k){const s=k&&find(k);editK=k||null;$('eT').textContent=s?'정보 수정':'곡 추가';
   $('eTi').value=s?.t||'';$('eA').value=s?.a||'';$('eS').value=s?.st||(view==='cn'?'cn':view==='lat'?'lat':'wa');$('eG').value=s?(s.g.filter(x=>!(s.bpm&&GROUPS['템포'].includes(x)))).join(', '):'';
-  $('ac').hidden=true;$('acNote').textContent=s?'':'곡명을 입력하면 iTunes·Deezer에서 후보를 찾고, 고르면 VocaDB·위키백과까지 뒤져 정보를 채워 줘요.';$('eB').value=s?.bpm||'';$('eY').value=s?.yt?'https://youtu.be/'+ytId(s.yt):'';$('eN').value=s?.n||'';$('eReset').hidden=!(s&&edits[k]);$('edlg').showModal()}
+  $('ac').hidden=true;$('acNote').textContent=s?'':'곡명을 입력하면 iTunes·Deezer에서 후보를 찾아요. 가수까지 적으면 그 가수 곡으로 좁혀지고, 고르면 VocaDB·위키백과까지 뒤져 정보를 채워 줘요.';$('eB').value=s?.bpm||'';$('eY').value=s?.yt?'https://youtu.be/'+ytId(s.yt):'';$('eN').value=s?.n||'';$('eReset').hidden=!(s&&edits[k]);$('edlg').showModal()}
 $('eCancel').onclick=()=>$('edlg').close();
 $('eReset').onclick=()=>{delete edits[editK];store('edits',edits);$('edlg').close();draw()};
 $('eForm').addEventListener('submit',e=>{e.preventDefault();const t=$('eTi').value.trim(),a=$('eA').value.trim();if(!t||!a)return;
   const b=parseInt($('eB').value,10),o={t,a,st:$('eS').value,g:[...new Set($('eG').value.split(/[,，、]/).map(x=>x.trim()).filter(Boolean))],n:$('eN').value.trim(),yt:ytId($('eY').value)||undefined,bpm:b>30&&b<400?b:undefined};
   const s=editK&&find(editK);
   if(!s){o.ts=Date.now();mine.push(o);store('mine',mine);curK=key(o)}
-  else if(s.mine){const m=mine.find(x=>key(x)===editK);Object.assign(m,o);store('mine',mine);if(favs.has(editK)){favs.delete(editK);favs.add(key(o));store('favs',[...favs])}curK=key(o)}
+  else if(s.mine){const m=mine.find(x=>key(x)===editK);Object.assign(m,o);store('mine',mine);if(favs.has(editK)){favs.delete(editK);favs.add(key(o));store('favs',[...favs])}lists.forEach(l=>{const i=l.keys.indexOf(editK);if(i>=0)l.keys[i]=key(o)});saveLists();curK=key(o)}
   else{o.half=o.bpm===s.bpm?s.half:0;edits[editK]=o;store('edits',edits)}
   hayCache.clear();$('edlg').close();draw()});
 $('addBtn').onclick=()=>openEdit(null);
@@ -721,7 +770,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
 });
 
 // ===== 곡 추가 자동 완성 (iTunes · Deezer · VocaDB · 위키백과) =====
-let acT=0,acN=0;
+let acT=0,acN=0,acSeq=0;
 const JPC=/[\u3040-\u30ff\u4e00-\u9fff]/;
 function jsonp(url){return new Promise((res,rej)=>{const cb='__dz'+(++acN);const s=document.createElement('script');const tm=setTimeout(()=>{cleanup();rej(new Error('timeout'))},8000);
   function cleanup(){clearTimeout(tm);delete window[cb];s.remove()}window[cb]=d=>{cleanup();res(d)};s.onerror=()=>{cleanup();rej(new Error('load'))};s.src=url+(url.includes('?')?'&':'?')+'output=jsonp&callback='+cb;document.body.appendChild(s)})}
@@ -737,17 +786,24 @@ const mapTags=list=>{const g=new Set();list.forEach(x=>TAGMAP.forEach(([re,tag])
 function guessTags(a,t){const g=new Set();everything().filter(x=>x.a===a).forEach(x=>x.g.filter(y=>!GROUPS['템포'].includes(y)&&!INST.includes(y)).forEach(y=>g.add(y)));
   if(/初音ミク|鏡音|巡音|重音テト|可不|GUMI|flower|結月ゆかり|IA\b|ずんだもん/i.test(a+' '+t))g.add('보카로');return [...g]}
 
-$('eTi').addEventListener('input',()=>{if(editK)return;clearTimeout(acT);const q=$('eTi').value.trim();if(q.length<2){$('ac').hidden=true;return}acT=setTimeout(()=>suggest(q),400)});
+const acGo=()=>{if(editK)return;clearTimeout(acT);const q=$('eTi').value.trim();if(q.length<2){$('ac').hidden=true;return}acT=setTimeout(()=>suggest(q),400)};
+$('eTi').addEventListener('input',acGo);$('eA').addEventListener('input',acGo);
 async function suggest(q){const box=$('ac');const have=everything().filter(s=>s.t.includes(q)).slice(0,3);
   const head=have.map(s=>`<div class="aci have">이미 목록에 있어요: <b>${esc(s.t)}</b> · ${esc(s.a)}</div>`).join('');
-  box.hidden=false;box.innerHTML=head+'<div class="aci hint">iTunes·Deezer에서 찾는 중…</div>';
+  const ar=$('eA').value.trim(),term=ar?q+' '+ar:q,my=++acSeq;
+  box.hidden=false;box.innerHTML=head+`<div class="aci hint">iTunes·Deezer에서 ${ar?'‘'+esc(ar)+'’의 곡으로 ':''}찾는 중…</div>`;
   const store=/[\uac00-\ud7a3]/.test(q)||view==='lat'?'country=KR':'country=JP&lang=ja_jp';
-  const [it,dz]=await Promise.allSettled([getJ('https://itunes.apple.com/search?'+store+'&entity=song&limit=6&term='+encodeURIComponent(q)),jsonp('https://api.deezer.com/search?limit=6&q='+encodeURIComponent(q))]);
+  const [it,dz,it2]=await Promise.allSettled([getJ('https://itunes.apple.com/search?'+store+'&entity=song&limit=10&term='+encodeURIComponent(term)),jsonp('https://api.deezer.com/search?limit=10&q='+encodeURIComponent(ar?`artist:"${ar}" track:"${q}"`:q)),ar?getJ('https://itunes.apple.com/search?'+store+'&entity=song&limit=15&term='+encodeURIComponent(q)):Promise.reject()]);
+  if(my!==acSeq)return;
   const items=[];const seen=new Set();
   if(it.status==='fulfilled')(it.value.results||[]).forEach(x=>{const k=loose2(x.trackName)+'|'+loose2(x.artistName);if(seen.has(k))return;seen.add(k);items.push({t:x.trackName,a:x.artistName,img:x.artworkUrl60,al:x.collectionName,src:'iTunes'})});
   if(dz.status==='fulfilled')((dz.value&&dz.value.data)||[]).forEach(x=>{const a=x.artist&&x.artist.name;if(items.some(y=>sameArtist(y.a,a)&&(loose2(y.t)===loose2(x.title))))return;items.push({t:x.title,a,img:x.album&&x.album.cover_small,al:x.album&&x.album.title,src:'Deezer'})});
+  if(it2.status==='fulfilled')(it2.value.results||[]).forEach(x=>{const k=loose2(x.trackName)+'|'+loose2(x.artistName);if(seen.has(k))return;seen.add(k);items.push({t:x.trackName,a:x.artistName,img:x.artworkUrl60,al:x.collectionName,src:'iTunes'})});
+  let narrowed=false;
+  if(ar){const la=loose2(ar),hit=x=>{const b=loose2(x.a);return sameArtist(x.a,ar)||b.includes(la)||la.includes(b)};const m=items.filter(hit);if(m.length){items.splice(0,items.length,...m);narrowed=true}}
   window.__ac=items.slice(0,8);
-  box.innerHTML=head+(window.__ac.length?window.__ac.map((x,i)=>`<button type="button" class="aci pick" data-aci="${i}">${x.img?`<img src="${esc(x.img)}" alt="">`:''}<span><b>${esc(x.t)}</b><small>${esc(x.a)} · ${esc(x.al||'')} · ${x.src}</small></span></button>`).join(''):'<div class="aci hint">찾은 곡이 없어요. 그대로 직접 입력해도 돼요.</div>')}
+  const nNote=ar?`<div class="aci hint">${narrowed?`가수 ‘${esc(ar)}’로 좁힌 결과예요.`:`‘${esc(ar)}’와 이름이 같은 가수를 못 찾아 곡명으로 찾은 결과예요. 가수를 영어나 원어로 적어 보세요.`}</div>`:'';
+  box.innerHTML=head+nNote+(window.__ac.length?window.__ac.map((x,i)=>`<button type="button" class="aci pick" data-aci="${i}">${x.img?`<img src="${esc(x.img)}" alt="">`:''}<span><b>${esc(x.t)}</b><small>${esc(x.a)} · ${esc(x.al||'')} · ${x.src}</small></span></button>`).join(''):'<div class="aci hint">찾은 곡이 없어요. 그대로 직접 입력해도 돼요.</div>')}
 $('ac').addEventListener('click',async e=>{const b=e.target.closest('[data-aci]');if(!b)return;const x=window.__ac[+b.dataset.aci];
   const typed=$('eTi').value.trim();const t=(JPC.test(typed)&&!JPC.test(x.t))?typed:x.t,a=x.a;
   $('eTi').value=t;$('eA').value=a;$('ac').hidden=true;
@@ -832,15 +888,16 @@ const fmt=s=>s==null?'':Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2
 const parseT=v=>{v=String(v||'').trim();if(!v)return null;const m=v.match(/^(\d+):(\d{1,2})$/);if(m)return +m[1]*60+ +m[2];const n=parseFloat(v);return isFinite(n)?Math.round(n):null};
 function drawBoard(){const box=$('board');const cols=BOARDS.map(B=>{const list=refs.filter(r=>r.b===B.id).map(r=>({r,s:find(r.k)})).filter(x=>x.s);
     const shown=list.filter(x=>!bAsp[B.id]||x.r.pts.some(p=>p.asp===bAsp[B.id]));
-    return `<section class="bcol${B.id===bTab?' on':''}" style="--a:${B.acc}" data-bcol="${B.id}"><div class="bch"><h2>${B.ic} ${esc(B.name)}</h2><span class="bn">${esc(B.sub)}</span><span style="flex:1"></span>${list.length?`<button type="button" class="pa ghost2 sm" data-bplay="${B.id}" title="담아 둔 구간을 30초씩 이어 들어요">⏱ 구간 이어 듣기</button>`:''}</div>
+    return `<section class="bcol${B.id===bTab?' on':''}" style="--a:${B.acc}" data-bcol="${B.id}"><div class="bch"><h2>${B.ic} ${esc(B.name)}</h2><span class="bn">${esc(B.sub)}</span><span style="flex:1"></span></div>${list.length?`<div class="bact"><button type="button" class="pa sm" data-bq="${B.id}" title="이 보드의 곡을 처음부터 이어 들어요">▶ 전체</button><button type="button" class="pa ghost2 sm" data-bplay="${B.id}" title="담아 둔 구간을 30초씩 이어 들어요">⏱ 구간만</button><button type="button" class="pa ghost2 sm" data-byt="${B.id}" title="유튜브 재생목록으로 열기">＋ 유튜브</button><button type="button" class="pa ghost2 sm" data-bsave="${B.id}" title="이 보드의 곡으로 내 재생목록을 만들어요">📂 저장</button></div>`:''}
 <div class="bfl"><button type="button" data-basp="${B.id}|" aria-pressed="${!bAsp[B.id]}">전체 ${list.length}</button>${B.asp.map(a=>{const n=list.filter(x=>x.r.pts.some(p=>p.asp===a)).length;return n?`<button type="button" data-basp="${B.id}|${esc(a)}" aria-pressed="${bAsp[B.id]===a}">${esc(a)} ${n}</button>`:''}).join('')}</div>
 <div class="bgrid">${shown.map(({r,s})=>`<article class="bc" data-k="${esc(s._k)}"><div class="bth"><img src="${cover(s,1)}" data-fb="${gen(s)}" alt=""><button type="button" class="bpl" data-pt="${r.id}|0" aria-label="${esc(s.t)} 재생">▶</button><button type="button" class="brm" data-rrm="${r.id}" aria-label="보드에서 빼기" title="보드에서 빼기">✕</button></div>
 <div class="bcb"><b>${esc(s.t)}</b><small>${esc(s.a)}${s.bpm?' · BPM '+s.bpm:''}</small></div><div class="pts">${r.pts.map((p,i)=>`<button type="button" class="pt" data-pt="${r.id}|${i}"><em>${p.sec!=null?fmt(p.sec):'▶'}</em>${esc(p.asp)}${p.memo?' · '+esc(p.memo):''}<span class="px" data-prm="${r.id}|${i}" role="button" aria-label="이 구간 지우기">✕</span></button>`).join('')}<button type="button" class="padd" data-radd="${esc(s._k)}|${B.id}">＋ 구간 추가</button></div></article>`).join('')||`<p class="hint bempty">아직 담은 곡이 없어요. 곡을 우클릭하고 ‘🎛 레퍼런스에 담기’를 누르세요.</p>`}</div></section>`}).join('');
-  box.innerHTML=`<div class="bhd"><div><h1>레퍼런스 보드</h1><p class="sub">곡을 ‘무엇을 참고할지’와 함께 담아 두는 곳 · 구간을 누르면 그 시간부터 재생돼요</p></div><span style="flex:1"></span>${refs.length?'<button type="button" class="pa" data-bplay="all">⏱ 모든 구간 이어 듣기</button>':''}</div>
+  box.innerHTML=`<div class="bhd"><div><h1>레퍼런스 보드</h1><p class="sub">곡을 ‘무엇을 참고할지’와 함께 담아 두는 곳 · 구간을 누르면 그 시간부터 재생돼요</p></div><span style="flex:1"></span>${refs.length?'<span class="bact" style="margin:0"><button type="button" class="pa" data-bplay="all">⏱ 모든 구간 이어 듣기</button><button type="button" class="pa ghost2" data-byt="all">＋ 유튜브 재생목록</button><button type="button" class="pa ghost2" data-bsave="all">📂 재생목록으로 저장</button></span>':''}</div>
 <nav class="btabs" aria-label="보드">${BOARDS.map(B=>`<button type="button" data-btab="${B.id}" aria-pressed="${B.id===bTab}">${B.ic} ${B.name.replace(' 레퍼런스','')} ${refs.filter(r=>r.b===B.id).length}</button>`).join('')}</nav><div class="bcols">${cols}</div>`}
 function playPoints(list,name){if(!list.length){toast('재생할 수 있는 구간이 없어요.');return}clearTimeout(ptTimer);ptQ={list,i:0};Q=list.map(x=>x.s);qStart=list.map(x=>x.sec||0);qName=name;
   AU.pause();pvK=null;pvQ=null;if(playing){playing=false;drawDetail()}$('dock').hidden=false;if($('pip').hidden&&innerWidth<=760)$('pip').classList.add('min');$('pip').hidden=false;document.body.classList.add('docked');loadAt(0);armPt()}
 function armPt(){clearTimeout(ptTimer);if(!ptQ)return;ptTimer=setTimeout(()=>{if(!ptQ)return;if(qi+1<Q.length)loadAt(qi+1);else{ptQ=null;toast('구간 이어 듣기를 마쳤어요.');ytCmd('pauseVideo');return}armPt()},30000)}
+function boardSongs(id){const seen=new Set();return refs.filter(r=>id==='all'||r.b===id).map(r=>find(r.k)).filter(s=>s&&!seen.has(s._k)&&seen.add(s._k))}
 function ptList(boardId){return refs.filter(r=>boardId==='all'||r.b===boardId).flatMap(r=>{const s=find(r.k);return s&&ytId(s.yt)?r.pts.filter(p=>boardId==='all'||!bAsp[boardId]||p.asp===bAsp[boardId]).map(p=>({s,sec:p.sec})):[]})}
 // 담기 창
 let rdK=null,rdEdit=null;
@@ -862,14 +919,37 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
     const p=r.pts[+i]||r.pts[0];ptQ=null;clearTimeout(ptTimer);playPoints([{s,sec:p?p.sec:0}],'레퍼런스');ptQ=null;clearTimeout(ptTimer);return}
   const rr=t.closest('[data-rrm]');if(rr){const i=refs.findIndex(x=>x.id===rr.dataset.rrm);if(i<0)return;const c=refs[i];refs.splice(i,1);saveRefs();drawBoard();toast('보드에서 뺐어요.',()=>{refs.splice(i,0,c);saveRefs();drawBoard()});return}
   const rad=t.closest('[data-radd]');if(rad){const [k,b]=rad.dataset.radd.split('|');openRef(k,b);return}
+  const bq=t.closest('[data-bq]'),byt=t.closest('[data-byt]'),bsv=t.closest('[data-bsave]');
+  if(bq||byt||bsv){const id=(bq||byt||bsv).dataset.bq||(bq||byt||bsv).dataset.byt||(bq||byt||bsv).dataset.bsave;const songs=boardSongs(id),nm=id==='all'?'레퍼런스 전체':BOARDS.find(x=>x.id===id).name;
+    if(bq)playQueue(songs,nm);else if(byt)openYtList(songs,nm);else{let l=lists.find(x=>x.name===nm);const isNew=!l;if(!l){l={id:'p'+Date.now().toString(36),name:nm,keys:[]};lists.push(l)}l.keys=songs.map(s=>s._k);saveLists();drawNav();toast(`‘${nm}’ 재생목록을 ${isNew?'만들었어요':'최신 내용으로 바꿨어요'} (${songs.length}곡). 즐겨찾기 아래에서 볼 수 있어요.`)}return}
   const bp=t.closest('[data-bplay]');if(bp){const id=bp.dataset.bplay;playPoints(ptList(id),id==='all'?'모든 구간':BOARDS.find(x=>x.id===id).name);return}
   const rf=t.closest('[data-ref]');if(rf){openRef(rf.dataset.ref);return}
 });
 
+// ===== 재생목록 =====
+let plK=null,pnMode=null;
+function drawPlDlg(){const k=plK;$('plList').innerHTML=`<button type="button" class="pli" data-plt="fav" aria-pressed="${favs.has(k)}"><span class="ck">${favs.has(k)?'✓':''}</span>★ 즐겨찾기<small>${favs.size}곡</small></button>`+lists.map(l=>{const on=l.keys.includes(k);return `<button type="button" class="pli" data-plt="${l.id}" aria-pressed="${on}"><span class="ck">${on?'✓':''}</span>📂 ${esc(l.name)}<small>${l.keys.length}곡</small></button>`}).join('')}
+function openPl(k){const s=find(k);if(!s)return;plK=k;$('plSong').textContent=s.t+' · '+s.a;$('plNew').value='';drawPlDlg();$('pldlg').showModal()}
+function newPl(name){name=name.trim();if(!name)return null;const l={id:'p'+Date.now().toString(36),name,keys:[]};lists.push(l);saveLists();return l}
+$('plList').addEventListener('click',e=>{const b=e.target.closest('[data-plt]');if(!b)return;const id=b.dataset.plt,k=plK;
+  if(id==='fav'){favs.has(k)?favs.delete(k):favs.add(k);store('favs',[...favs])}else{const l=plOf(id);const i=l.keys.indexOf(k);i>=0?l.keys.splice(i,1):l.keys.push(k);saveLists()}drawPlDlg()});
+const makeFromInput=()=>{const l=newPl($('plNew').value);if(!l){$('plNew').focus();return}l.keys.push(plK);saveLists();$('plNew').value='';drawPlDlg()};
+$('plMake').onclick=makeFromInput;$('plNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();makeFromInput()}});
+$('plDone').onclick=()=>$('pldlg').close();$('pldlg').addEventListener('close',()=>draw());
+$('pnCancel').onclick=()=>$('pndlg').close();
+$('pnForm').addEventListener('submit',e=>{e.preventDefault();const n=$('pnName').value.trim();if(!n)return;
+  if(pnMode==='ren'){const l=plOf(curPl);if(l){l.name=n;saveLists()}$('pndlg').close();draw()}
+  else{const l=newPl(n);$('pndlg').close();location.hash='#pl-'+l.id}});
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+  const pb=t.closest('[data-pl]');if(pb){location.hash=pb.dataset.pl==='fav'?'#favs':'#pl-'+pb.dataset.pl;return}
+  if(t.closest('[data-plnew]')){pnMode='new';$('pnH').textContent='새 재생목록';$('pnName').value='';$('pndlg').showModal();return}
+  if(t.closest('[data-plren]')){const l=plOf(curPl);if(!l)return;pnMode='ren';$('pnH').textContent='이름 바꾸기';$('pnName').value=l.name;$('pndlg').showModal();return}
+  if(t.closest('[data-pldel]')){const i=lists.findIndex(l=>l.id===curPl);if(i<0)return;const l=lists[i];lists.splice(i,1);saveLists();location.hash='#favs';toast(`‘${l.name}’ 재생목록을 지웠어요.`,()=>{lists.splice(i,0,l);saveLists();location.hash='#pl-'+l.id});return}
+  const po=t.closest('[data-plopen]');if(po){openPl(po.dataset.plopen);return}});
 // 백업
 $('backupBtn').onclick=()=>$('bdlg').showModal();$('bClose').onclick=()=>$('bdlg').close();
-$('bExport').onclick=()=>{const blob=new Blob([JSON.stringify({v:2,mine,edits,favs:[...favs],refs},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='wa-index-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
-$('bImport').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(Array.isArray(d.mine))mine=d.mine;if(d.edits&&typeof d.edits==='object')edits=d.edits;if(Array.isArray(d.favs))favs=new Set(d.favs.map(String));if(Array.isArray(d.refs)){refs=d.refs;saveRefs()}
+$('bExport').onclick=()=>{const blob=new Blob([JSON.stringify({v:2,mine,edits,favs:[...favs],refs,lists},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='wa-index-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('bImport').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(Array.isArray(d.mine))mine=d.mine;if(d.edits&&typeof d.edits==='object')edits=d.edits;if(Array.isArray(d.favs))favs=new Set(d.favs.map(String));if(Array.isArray(d.refs)){refs=d.refs;saveRefs()}if(Array.isArray(d.lists)){lists=d.lists;saveLists()}
   store('mine',mine);store('edits',edits);store('favs',[...favs]);hayCache.clear();$('bdlg').close();draw();toast('백업을 불러왔어요.')}catch(err){toast('백업 파일을 읽지 못했어요.')}e.target.value=''};
 
 // 자동 업데이트로 추가된 곡 (같은 폴더의 songs.json)
